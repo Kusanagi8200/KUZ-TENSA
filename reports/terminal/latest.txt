@@ -1,47 +1,66 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-24T21:45:46Z
-SOURCE_COMMIT=f378af6f00e3b82320593a6faeb6e3baa28b0689
+TIMESTAMP_UTC=2026-12-24T21:50:46Z
+SOURCE_COMMIT=d6a211aa2b082a2fe13b062703808c885602199d
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-04A-EXTENSA-CONFIGURATION
+STEP_ID=KUZ-TENSA-04B-NATIVE-BUILD
 UPSTREAM_COMMIT=77dec51a85e1c1587d9c4db0708aba0745175ed7
-SOURCE_PATH=/opt/KUZ-TENSA/extensa
-UPSTREAM_CLONE=PASS
-=== UPSTREAM VERSION ===
-v0.8.1-68-g77dec51
-77dec51 2026-12-24 11:18:08 +0100 refactor: remove inkling2_mini model target
-=== BUILD CONFIGURATION ===
-cxx = /usr/bin/g++
-nvcc = /usr/local/cuda-13.2/bin/nvcc
-cxxflags = -std=c++20 -O3 -march=native -mavx2 -mfma -mf16c -mavxvnni -fstack-protector-strong -D_FORTIFY_SOURCE=2 -Wall -Wextra -Wno-unused-parameter -fno-rtti -Iinclude -I/usr/local/cuda-13.2/include -DEXTENSA_MODEL_QWEN4_MOE=1
-nvccflags = -std=c++20 -O3 --use_fast_math -gencode arch=compute_120a,code=sm_120a --expt-relaxed-constexpr -Iinclude -I/usr/local/cuda-13.2/include -DEXTENSA_MODEL_QWEN4_MOE=1
-ldflags = -Wl,-z,relro,-z,now -L/usr/local/cuda-13.2/lib64 -Wl,-rpath,/usr/local/cuda-13.2/lib64 -lcudart -lcublas -lcublasLt -luring -lpcre2-8 -lpthread -ldl -lm
-=== BUILD TARGETS ===
-build/extensa: link
-build/extensa-test: link
-=== CONFIGURATION INTEGRITY ===
-b31447a770b96d1dfd6c37a63807de3773da42928705419d27ff56bf91384530  /opt/KUZ-TENSA/extensa/configure.py
-31d9ab10e6da73f5b01d53acc39b6a2c7320720a965b5ab2720f95cfed703286  /opt/KUZ-TENSA/extensa/build.ninja
+BUILD_LOG=/opt/KUZ-TENSA/logs/build-20261224T214932Z.log
+BUILD_DURATION_SECONDS=73
+BUILD_STATUS=PASS
+LINK_STATUS=PASS
+=== EXECUTABLES ===
+-rwx------ 1 root root 21M déc.  24 22:50 /opt/KUZ-TENSA/extensa/build/extensa
+-rwx------ 1 root root 24M déc.  24 22:50 /opt/KUZ-TENSA/extensa/build/extensa-test
+=== SHA256 ===
+91720f8746de693c80e9fc90ac7582cec2583e552c913966850d29ecbe843e37  /opt/KUZ-TENSA/extensa/build/extensa
+feb8cddf2aff3fefea6fee38338f96cde2b82bfa95da4eca4ffe395bd26a1c28  /opt/KUZ-TENSA/extensa/build/extensa-test
+=== DYNAMIC LIBRARIES ===
+	linux-vdso.so.1 (0x000073d9be613000)
+	libcudart.so.13 => /usr/local/cuda-13.2/lib64/libcudart.so.13 (0x000073d9bce00000)
+	libcublas.so.13 => /usr/local/cuda-13.2/lib64/libcublas.so.13 (0x000073d9b9800000)
+	libcublasLt.so.13 => /usr/local/cuda-13.2/lib64/libcublasLt.so.13 (0x000073d995200000)
+	liburing.so.2 => /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/liburing.so.2 (0x000073d9be603000)
+	libpcre2-8.so.0 => /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x000073d9be569000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000073d994e00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000073d9bd117000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000073d9be52b000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000073d994a00000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x000073d9be526000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x000073d9be521000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x000073d9be51a000)
+	/lib64/ld-linux-x86-64.so.2 (0x000073d9be615000)
+	linux-vdso.so.1 (0x000070389c52f000)
+	libcudart.so.13 => /usr/local/cuda-13.2/lib64/libcudart.so.13 (0x000070389aa00000)
+	libcublas.so.13 => /usr/local/cuda-13.2/lib64/libcublas.so.13 (0x0000703897400000)
+	libcublasLt.so.13 => /usr/local/cuda-13.2/lib64/libcublasLt.so.13 (0x0000703872e00000)
+	liburing.so.2 => /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/liburing.so.2 (0x000070389c51f000)
+	libpcre2-8.so.0 => /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x000070389c485000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000703872a00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000070389ad17000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000070389c447000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000703872600000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x000070389c442000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x000070389c43d000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x000070389c436000)
+	/lib64/ld-linux-x86-64.so.2 (0x000070389c531000)
 === MODEL DOWNLOAD ===
 24K	/opt/KUZ-TENSA/models/qwen4-35b-a3b-dflash2
-23G	/opt/KUZ-TENSA/models/qwen4-35b-a3b-nvfp4
+36G	/opt/KUZ-TENSA/models/qwen4-35b-a3b-nvfp4
 TARGET_DOWNLOAD=NOT_CONFIRMED
 DRAFT_DOWNLOAD=NOT_CONFIRMED
 DOWNLOAD_STATUS=NOT_CONFIRMED
-NINJA_CONFIGURATION=PASS
-NINJA_DRY_RUN=PASS
-CUDA_ARCH=SM120A
-EXTENSA_SOURCE_CLONED=1
-EXTENSA_COMPILATION_STARTED=0
-LLAMA_CPP_ACTIVE=1
-GLOBAL_APT_INSTALLATION=0
+=== EXISTING SERVICE ===
+active
 CUDA_MODIFIED=0
 DRIVER_MODIFIED=0
+GLOBAL_APT_INSTALLATION=0
 EXISTING_SERVICES_MODIFIED=0
+GPU_EXECUTION_STARTED=0
 INTEGRATION_AUTHORIZED=0
 TRAINING_STARTED=0
 V87_STARTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=COMPILE_EXTENSA_NATIVE
+NEXT_ACTION=EXTENSA_CPU_TESTS
