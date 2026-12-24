@@ -1,4 +1,8 @@
-# KUZ-TENSA
+#### **`KUZ-TENSA`**
+
+[![GITHUB](https://img.shields.io/badge/GITHUB-555555?style=flat-square&logo=github&logoColor=white)](https://github.com/Kusanagi8200/KUZ-TENSA)&#8202;![KUZ-TENSA](https://img.shields.io/badge/KUZ--TENSA-FFFFFF?style=flat-square)&#8202;![LOCAL AI](https://img.shields.io/badge/LOCAL%20AI-555555?style=flat-square)&#8202;![MOE INFERENCE](https://img.shields.io/badge/MOE%20INFERENCE-555555?style=flat-square)&#8202;![CUDA](https://img.shields.io/badge/CUDA-555555?style=flat-square)&#8202;![RESEARCH](https://img.shields.io/badge/RESEARCH-555555?style=flat-square)&#8202;![STATUS](https://img.shields.io/badge/STATUS-EXPERIMENTAL-555555?style=flat-square)
+
+##### **`BUILD LOCAL. KEEP CONTROL. OWN THE STACK.`**
 
 Experimental local MoE inference laboratory within THE KUZ NETWORK. Evaluates Extensa independently of the existing llama.cpp infrastructure.
 
@@ -35,8 +39,6 @@ Upstream: https://github.com/dialectmaterial/extensa (Apache-2.0). Models: Radix
 
 No production integration, training or Mini-Kuzai V87 launch is authorized.
 
-**THE KUZ NETWORK**
+---
 
-BUILD LOCAL. KEEP CONTROL. OWN THE STACK.
-
-https://github.com/Kusanagi8200
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
