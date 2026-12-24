@@ -1,71 +1,40 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-24T21:43:44Z
-SOURCE_COMMIT=dc55235d430bc55145f18a114a691793f21f2e12
+TIMESTAMP_UTC=2026-12-24T21:44:33Z
+SOURCE_COMMIT=858e21f02f069ae3fadf677b21ca5e6ec667f86c
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-03C-01-DEPENDENCY-DIAGNOSTIC
-=== PACKAGE INTEGRITY ===
-./libpcre2-16-0_10.42-4ubuntu2.2_amd64.deb: Réussi
-./libpcre2-32-0_10.42-4ubuntu2.2_amd64.deb: Réussi
-./libpcre2-8-0_10.42-4ubuntu2.2_amd64.deb: Réussi
-./libpcre2-dev_10.42-4ubuntu2.2_amd64.deb: Réussi
-./libpcre2-posix3_10.42-4ubuntu2.2_amd64.deb: Réussi
-./liburing2_2.5-1build1_amd64.deb: Réussi
-./liburing-dev_2.5-1build1_amd64.deb: Réussi
-=== EXTRACTED HEADERS AND LIBRARIES ===
-d /opt/KUZ-TENSA/deps/root/usr/share/doc/liburing-dev ->
-d /opt/KUZ-TENSA/deps/root/usr/share/doc/liburing2 ->
-f /opt/KUZ-TENSA/deps/root/usr/include/liburing.h ->
-d /opt/KUZ-TENSA/deps/root/usr/include/liburing ->
-f /opt/KUZ-TENSA/deps/root/usr/include/pcre2.h ->
-f /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/pkgconfig/liburing.pc ->
-f /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/pkgconfig/liburing-ffi.pc ->
-l /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/liburing-ffi.so -> liburing-ffi.so.2.5
-f /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-posix.so.3.0.4 ->
-l /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/liburing-ffi.so.2 -> liburing-ffi.so.2.5
-l /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-32.so -> libpcre2-32.so.0.11.2
-l /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-posix.so.3 -> libpcre2-posix.so.3.0.4
-f /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.11.2 ->
-l /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-16.so.0 -> libpcre2-16.so.0.11.2
-l /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-32.so.0 -> libpcre2-32.so.0.11.2
-l /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-8.so -> libpcre2-8.so.0.11.2
-f /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/liburing-ffi.a ->
-l /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0 -> libpcre2-8.so.0.11.2
-f /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-16.so.0.11.2 ->
-l /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-16.so -> libpcre2-16.so.0.11.2
-f /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/liburing-ffi.so.2.5 ->
-f /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/liburing.so.2.5 ->
-l /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/liburing.so -> liburing.so.2.5
-f /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/liburing.a ->
-l /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/liburing.so.2 -> liburing.so.2.5
-l /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-posix.so -> libpcre2-posix.so.3.0.4
-f /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-32.so.0.11.2 ->
-=== EXPECTED FILES ===
-/opt/KUZ-TENSA/deps/root/usr/include/liburing.h=PRESENT
-/opt/KUZ-TENSA/deps/root/usr/include/pcre2.h=PRESENT
-/opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/liburing.so=PRESENT
-/opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-8.so=PRESENT
-/opt/KUZ-TENSA/deps/probe.cpp=PRESENT
-/opt/KUZ-TENSA/deps/probe=PRESENT
-/opt/KUZ-TENSA/deps/probe.ldd=PRESENT
-=== PROBE LINKAGE ===
-	linux-vdso.so.1 (0x000070e9db91c000)
-	libpcre2-8.so.0 => /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x000070e9db875000)
-	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000070e9db600000)
-	/lib64/ld-linux-x86-64.so.2 (0x000070e9db91e000)
-=== BACKUP ===
-/root/KUZ-TENSA-backups/20261224T214253Z-03C-0nqwJR
-/root/KUZ-TENSA-backups/20261224T214253Z-03C-0nqwJR/dpkg.status
-/root/KUZ-TENSA-backups/20261224T214253Z-03C-0nqwJR/SHA256SUMS
+STEP_ID=KUZ-TENSA-03C-02-DEPENDENCY-VALIDATION
+BACKUP_PATH=/root/KUZ-TENSA-backups/20261224T214431Z-03C-02-LxpyHz
+BACKUP_INTEGRITY=PASS
+PACKAGE_SHA256=PASS
+ISOLATED_EXTRACTION=PASS
+CPP20_COMPILATION=PASS
+LIBURING_BINDING=PASS
+PCRE2_BINDING=PASS
+DEPENDENCY_PROBE=PASS
+DPKG_STATUS_UNCHANGED=1
+=== DYNAMIC LIBRARIES ===
+	linux-vdso.so.1 (0x00007cc066d6e000)
+	liburing.so.2 => /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/liburing.so.2 (0x00007cc066d59000)
+	libpcre2-8.so.0 => /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x00007cc066cbf000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007cc066a00000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007cc066d70000)
 === MODEL DOWNLOAD ===
 24K	/opt/KUZ-TENSA/models/qwen4-35b-a3b-dflash2
-22G	/opt/KUZ-TENSA/models/qwen4-35b-a3b-nvfp4
-=== EXISTING SERVICE ===
-active
-DIAGNOSTIC_COMPLETE=1
-CORRECTION_APPLIED=0
+23G	/opt/KUZ-TENSA/models/qwen4-35b-a3b-nvfp4
+TARGET_DOWNLOAD=NOT_CONFIRMED
+DRAFT_DOWNLOAD=NOT_CONFIRMED
+DOWNLOAD_STATUS=NOT_CONFIRMED
+LLAMA_CPP_ACTIVE=1
+GLOBAL_APT_INSTALLATION=0
+CUDA_MODIFIED=0
+DRIVER_MODIFIED=0
+EXISTING_SERVICES_MODIFIED=0
+EXTENSA_INSTALLATION_STARTED=0
+INTEGRATION_AUTHORIZED=0
 TRAINING_STARTED=0
 V87_STARTED=0
-NEXT_ACTION=REVIEW_EXTRACTED_DEPENDENCIES
+STEP_STATUS=PASS
+NEXT_ACTION=AUDIT_EXTENSA_BUILD_CONFIGURATION
