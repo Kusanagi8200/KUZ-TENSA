@@ -1,73 +1,71 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-24T21:40:37Z
-SOURCE_COMMIT=5b31aecb1ed9ad94e8b5f1900209f6bbcf29f865
+TIMESTAMP_UTC=2026-12-24T21:43:44Z
+SOURCE_COMMIT=dc55235d430bc55145f18a114a691793f21f2e12
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-03B-CUDA-COMPILER-TEST
-=== SM120A COMPILATION ===
-SM120A_COMPILATION=PASS
-=== APT PACKAGE CANDIDATES ===
-liburing-dev:
-  Installé : (aucun)
-  Candidat : 2.5-1build1
- Table de version :
-     2.5-1build1 500
-        500 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages
-libpcre2-dev:
-  Installé : (aucun)
-  Candidat : 10.42-4ubuntu2.2
- Table de version :
-     10.42-4ubuntu2.2 500
-        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
-        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
-     10.42-4ubuntu2 500
-        500 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages
-=== APT SIMULATION ===
-Lecture des listes de paquets…
-Construction de l'arbre des dépendances…
-Lecture des informations d'état…
-Les paquets suivants ont été installés automatiquement et ne sont plus nécessaires :
-  nsight-compute-2026.1.0 nvidia-firmware-580-580.126.09
-Veuillez utiliser « apt autoremove » pour les supprimer.
-Les paquets supplémentaires suivants seront installés :
-  libpcre2-16-0 libpcre2-32-0 libpcre2-8-0 libpcre2-posix3 liburing2
-Les NOUVEAUX paquets suivants seront installés :
-  libpcre2-16-0 libpcre2-32-0 libpcre2-dev libpcre2-posix3 liburing-dev
-  liburing2
-Les paquets suivants seront mis à jour :
-  libpcre2-8-0
-1 mis à jour, 6 nouvellement installés, 0 à enlever et 64 non mis à jour.
-Inst libpcre2-8-0 [10.42-4ubuntu2.1] (10.42-4ubuntu2.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
-Conf libpcre2-8-0 (10.42-4ubuntu2.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
-Inst libpcre2-16-0 (10.42-4ubuntu2.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
-Inst libpcre2-32-0 (10.42-4ubuntu2.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
-Inst libpcre2-posix3 (10.42-4ubuntu2.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
-Inst libpcre2-dev (10.42-4ubuntu2.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
-Inst liburing2 (2.5-1build1 Ubuntu:24.04/noble [amd64])
-Inst liburing-dev (2.5-1build1 Ubuntu:24.04/noble [amd64])
-Conf libpcre2-16-0 (10.42-4ubuntu2.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
-Conf libpcre2-32-0 (10.42-4ubuntu2.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
-Conf libpcre2-posix3 (10.42-4ubuntu2.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
-Conf libpcre2-dev (10.42-4ubuntu2.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
-Conf liburing2 (2.5-1build1 Ubuntu:24.04/noble [amd64])
-Conf liburing-dev (2.5-1build1 Ubuntu:24.04/noble [amd64])
-=== DOWNLOAD PROGRESS ===
+STEP_ID=KUZ-TENSA-03C-01-DEPENDENCY-DIAGNOSTIC
+=== PACKAGE INTEGRITY ===
+./libpcre2-16-0_10.42-4ubuntu2.2_amd64.deb: Réussi
+./libpcre2-32-0_10.42-4ubuntu2.2_amd64.deb: Réussi
+./libpcre2-8-0_10.42-4ubuntu2.2_amd64.deb: Réussi
+./libpcre2-dev_10.42-4ubuntu2.2_amd64.deb: Réussi
+./libpcre2-posix3_10.42-4ubuntu2.2_amd64.deb: Réussi
+./liburing2_2.5-1build1_amd64.deb: Réussi
+./liburing-dev_2.5-1build1_amd64.deb: Réussi
+=== EXTRACTED HEADERS AND LIBRARIES ===
+d /opt/KUZ-TENSA/deps/root/usr/share/doc/liburing-dev ->
+d /opt/KUZ-TENSA/deps/root/usr/share/doc/liburing2 ->
+f /opt/KUZ-TENSA/deps/root/usr/include/liburing.h ->
+d /opt/KUZ-TENSA/deps/root/usr/include/liburing ->
+f /opt/KUZ-TENSA/deps/root/usr/include/pcre2.h ->
+f /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/pkgconfig/liburing.pc ->
+f /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/pkgconfig/liburing-ffi.pc ->
+l /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/liburing-ffi.so -> liburing-ffi.so.2.5
+f /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-posix.so.3.0.4 ->
+l /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/liburing-ffi.so.2 -> liburing-ffi.so.2.5
+l /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-32.so -> libpcre2-32.so.0.11.2
+l /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-posix.so.3 -> libpcre2-posix.so.3.0.4
+f /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.11.2 ->
+l /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-16.so.0 -> libpcre2-16.so.0.11.2
+l /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-32.so.0 -> libpcre2-32.so.0.11.2
+l /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-8.so -> libpcre2-8.so.0.11.2
+f /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/liburing-ffi.a ->
+l /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0 -> libpcre2-8.so.0.11.2
+f /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-16.so.0.11.2 ->
+l /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-16.so -> libpcre2-16.so.0.11.2
+f /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/liburing-ffi.so.2.5 ->
+f /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/liburing.so.2.5 ->
+l /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/liburing.so -> liburing.so.2.5
+f /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/liburing.a ->
+l /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/liburing.so.2 -> liburing.so.2.5
+l /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-posix.so -> libpcre2-posix.so.3.0.4
+f /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-32.so.0.11.2 ->
+=== EXPECTED FILES ===
+/opt/KUZ-TENSA/deps/root/usr/include/liburing.h=PRESENT
+/opt/KUZ-TENSA/deps/root/usr/include/pcre2.h=PRESENT
+/opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/liburing.so=PRESENT
+/opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-8.so=PRESENT
+/opt/KUZ-TENSA/deps/probe.cpp=PRESENT
+/opt/KUZ-TENSA/deps/probe=PRESENT
+/opt/KUZ-TENSA/deps/probe.ldd=PRESENT
+=== PROBE LINKAGE ===
+	linux-vdso.so.1 (0x000070e9db91c000)
+	libpcre2-8.so.0 => /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x000070e9db875000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000070e9db600000)
+	/lib64/ld-linux-x86-64.so.2 (0x000070e9db91e000)
+=== BACKUP ===
+/root/KUZ-TENSA-backups/20261224T214253Z-03C-0nqwJR
+/root/KUZ-TENSA-backups/20261224T214253Z-03C-0nqwJR/dpkg.status
+/root/KUZ-TENSA-backups/20261224T214253Z-03C-0nqwJR/SHA256SUMS
+=== MODEL DOWNLOAD ===
 24K	/opt/KUZ-TENSA/models/qwen4-35b-a3b-dflash2
-17G	/opt/KUZ-TENSA/models/qwen4-35b-a3b-nvfp4
-TARGET_DOWNLOAD=NOT_CONFIRMED
-DRAFT_DOWNLOAD=NOT_CONFIRMED
-DOWNLOAD_STATUS=NOT_CONFIRMED
+22G	/opt/KUZ-TENSA/models/qwen4-35b-a3b-nvfp4
 === EXISTING SERVICE ===
 active
-CUDA_COMPILER_STATUS=PASS
-APT_SIMULATION_STATUS=PASS
-GPU_EXECUTION_STARTED=0
-CUDA_MODIFIED=0
-DRIVER_MODIFIED=0
-EXISTING_SERVICES_MODIFIED=0
+DIAGNOSTIC_COMPLETE=1
+CORRECTION_APPLIED=0
 TRAINING_STARTED=0
 V87_STARTED=0
-STEP_STATUS=PASS
-NEXT_ACTION=REVIEW_DEPENDENCY_INSTALLATION
+NEXT_ACTION=REVIEW_EXTRACTED_DEPENDENCIES
