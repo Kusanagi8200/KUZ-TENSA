@@ -1,40 +1,47 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-24T21:44:33Z
-SOURCE_COMMIT=858e21f02f069ae3fadf677b21ca5e6ec667f86c
+TIMESTAMP_UTC=2026-12-24T21:45:46Z
+SOURCE_COMMIT=f378af6f00e3b82320593a6faeb6e3baa28b0689
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-03C-02-DEPENDENCY-VALIDATION
-BACKUP_PATH=/root/KUZ-TENSA-backups/20261224T214431Z-03C-02-LxpyHz
-BACKUP_INTEGRITY=PASS
-PACKAGE_SHA256=PASS
-ISOLATED_EXTRACTION=PASS
-CPP20_COMPILATION=PASS
-LIBURING_BINDING=PASS
-PCRE2_BINDING=PASS
-DEPENDENCY_PROBE=PASS
-DPKG_STATUS_UNCHANGED=1
-=== DYNAMIC LIBRARIES ===
-	linux-vdso.so.1 (0x00007cc066d6e000)
-	liburing.so.2 => /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/liburing.so.2 (0x00007cc066d59000)
-	libpcre2-8.so.0 => /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x00007cc066cbf000)
-	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007cc066a00000)
-	/lib64/ld-linux-x86-64.so.2 (0x00007cc066d70000)
+STEP_ID=KUZ-TENSA-04A-EXTENSA-CONFIGURATION
+UPSTREAM_COMMIT=77dec51a85e1c1587d9c4db0708aba0745175ed7
+SOURCE_PATH=/opt/KUZ-TENSA/extensa
+UPSTREAM_CLONE=PASS
+=== UPSTREAM VERSION ===
+v0.8.1-68-g77dec51
+77dec51 2026-12-24 11:18:08 +0100 refactor: remove inkling2_mini model target
+=== BUILD CONFIGURATION ===
+cxx = /usr/bin/g++
+nvcc = /usr/local/cuda-13.2/bin/nvcc
+cxxflags = -std=c++20 -O3 -march=native -mavx2 -mfma -mf16c -mavxvnni -fstack-protector-strong -D_FORTIFY_SOURCE=2 -Wall -Wextra -Wno-unused-parameter -fno-rtti -Iinclude -I/usr/local/cuda-13.2/include -DEXTENSA_MODEL_QWEN4_MOE=1
+nvccflags = -std=c++20 -O3 --use_fast_math -gencode arch=compute_120a,code=sm_120a --expt-relaxed-constexpr -Iinclude -I/usr/local/cuda-13.2/include -DEXTENSA_MODEL_QWEN4_MOE=1
+ldflags = -Wl,-z,relro,-z,now -L/usr/local/cuda-13.2/lib64 -Wl,-rpath,/usr/local/cuda-13.2/lib64 -lcudart -lcublas -lcublasLt -luring -lpcre2-8 -lpthread -ldl -lm
+=== BUILD TARGETS ===
+build/extensa: link
+build/extensa-test: link
+=== CONFIGURATION INTEGRITY ===
+b31447a770b96d1dfd6c37a63807de3773da42928705419d27ff56bf91384530  /opt/KUZ-TENSA/extensa/configure.py
+31d9ab10e6da73f5b01d53acc39b6a2c7320720a965b5ab2720f95cfed703286  /opt/KUZ-TENSA/extensa/build.ninja
 === MODEL DOWNLOAD ===
 24K	/opt/KUZ-TENSA/models/qwen4-35b-a3b-dflash2
 23G	/opt/KUZ-TENSA/models/qwen4-35b-a3b-nvfp4
 TARGET_DOWNLOAD=NOT_CONFIRMED
 DRAFT_DOWNLOAD=NOT_CONFIRMED
 DOWNLOAD_STATUS=NOT_CONFIRMED
+NINJA_CONFIGURATION=PASS
+NINJA_DRY_RUN=PASS
+CUDA_ARCH=SM120A
+EXTENSA_SOURCE_CLONED=1
+EXTENSA_COMPILATION_STARTED=0
 LLAMA_CPP_ACTIVE=1
 GLOBAL_APT_INSTALLATION=0
 CUDA_MODIFIED=0
 DRIVER_MODIFIED=0
 EXISTING_SERVICES_MODIFIED=0
-EXTENSA_INSTALLATION_STARTED=0
 INTEGRATION_AUTHORIZED=0
 TRAINING_STARTED=0
 V87_STARTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=AUDIT_EXTENSA_BUILD_CONFIGURATION
+NEXT_ACTION=COMPILE_EXTENSA_NATIVE
