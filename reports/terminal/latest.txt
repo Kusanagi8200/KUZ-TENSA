@@ -1,25 +1,89 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-24T21:31:38Z
-SOURCE_COMMIT=1aa7e8a9440e4c945c57d73105772c1f247db5ce
+TIMESTAMP_UTC=2026-12-24T21:37:02Z
+SOURCE_COMMIT=d9162274831dfaab9c5ee905132d34e797c60485
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-05A-DOWNLOAD-START
-PREFLIGHT=PASS
-UPSTREAM_ACCESS=PASS
-ISOLATED_PYTHON_ENV=PASS
-DOWNLOAD_PREFLIGHT=PASS
-AVAILABLE_BYTES=891222110208
-DOWNLOAD_PID=7028
-DOWNLOAD_LOG=/opt/KUZ-TENSA/logs/download-20261224T213132Z.log
-MODEL_DOWNLOAD_STARTED=1
-MODEL_DOWNLOAD_COMPLETED=0
-LLAMA_CPP_ACTIVE=1
-EXTENSA_INSTALLATION_STARTED=0
+STEP_ID=KUZ-TENSA-02A-RUNTIME-INVENTORY
+=== DOWNLOAD STATUS ===
+DOWNLOAD_PROCESS_PRESENT=1
+24K	/opt/KUZ-TENSA/models/qwen4-35b-a3b-dflash2
+5,7G	/opt/KUZ-TENSA/models/qwen4-35b-a3b-nvfp4
+Sys. de fichiers Taille Utilisé Dispo Uti% Monté sur
+/dev/nvme0n1p2     937G     65G  825G   8% /
+TARGET_DOWNLOAD=NOT_CONFIRMED
+DRAFT_DOWNLOAD=NOT_CONFIRMED
+DOWNLOAD_STATUS=NOT_CONFIRMED
+=== OPERATING SYSTEM ===
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+7.0.0-38-generic
+glibc 2.39
+=== CPU ===
+Architecture :                            x86_64
+Thread(s) par cœur :                      2
+Socket(s) :                               1
+CPU_avx2=PRESENT
+CPU_fma=PRESENT
+CPU_f16c=PRESENT
+CPU_avx_vnni=PRESENT
+=== MEMORY ===
+               total       utilisé      libre     partagé tamp/cache   disponible
+Mem:            31Gi       5,2Gi        14Gi       109Mi        11Gi        25Gi
+Échange:       8,0Gi          0B       8,0Gi
+=== NVIDIA ===
+name, driver_version, memory.total [MiB], memory.used [MiB], memory.free [MiB], temperature.gpu, power.limit [W]
+NVIDIA GeForce RTX 5060 Laptop GPU, 580.178.04, 8151 MiB, 6040 MiB, 1667 MiB, 39, [N/A]
+=== CUDA TOOLKIT ===
+/usr/local/cuda/bin/nvcc
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Fri_May_08_10:53:34_AM_PDT_2026
+Cuda compilation tools, release 13.2, V13.2.86
+Build cuda_13.2.r13.2/compiler.37953736_0
+/usr/local/cuda-13.2/bin/nvcc
+=== COMPILATION TOOLS ===
+/usr/bin/gcc
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+/usr/bin/g++
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+/usr/bin/ninja
+1.11.1
+/usr/bin/cmake
+cmake version 3.28.3
+
+/usr/bin/python3
+Python 3.12.3
+/usr/bin/pkg-config
+1.8.1
+=== SYSTEM DEPENDENCIES ===
+ninja-build 1.11.1-2 install ok installed
+liburing-dev=ABSENT
+libpcre2-dev=ABSENT
+=== CUDA LIBRARIES ===
+	libcudart.so.13 (libc6,x86-64) => /usr/local/cuda/targets/x86_64-linux/lib/libcudart.so.13
+	libcudart.so (libc6,x86-64) => /usr/local/cuda/targets/x86_64-linux/lib/libcudart.so
+	libcuda.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libcuda.so.1
+	libcuda.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libcuda.so
+	libcublas.so.13 (libc6,x86-64) => /usr/local/cuda/targets/x86_64-linux/lib/libcublas.so.13
+	libcublas.so (libc6,x86-64) => /usr/local/cuda/targets/x86_64-linux/lib/libcublas.so
+=== EXPERIMENTAL API PORT ===
+PORT_8087=AVAILABLE
+=== EXISTING INFERENCE ===
+active
+=== GIT ===
+## main...origin/main
+d9162274831dfaab9c5ee905132d34e797c60485
+INVENTORY_STATUS=PASS
 EXISTING_SERVICES_MODIFIED=0
+CUDA_MODIFIED=0
+EXTENSA_INSTALLATION_STARTED=0
+INTEGRATION_AUTHORIZED=0
 TRAINING_STARTED=0
 V87_STARTED=0
-INTEGRATION_AUTHORIZED=0
 STEP_STATUS=PASS
-NEXT_ACTION=DOCUMENTATION_AND_UPSTREAM_AUDIT
+NEXT_ACTION=QUALIFY_EXTENSA_BUILD_STRATEGY
