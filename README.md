@@ -23,6 +23,18 @@ Qwen4-35B-A3B NVFP4 with DFlash2 on an RTX 5060 Laptop GPU (8151 MiB), 32 GB sys
 
 The first response was truncated by its token budget, including reasoning tokens. Functional response quality and reproducible benchmark performance remain unqualified. The 140-150 tok/s decode target is not yet reached. Existing llama.cpp service was restored and its health endpoint passed.
 
+## Extended inference (STEP 06D, 2026-12-24)
+
+| Metric | 512 tokens | 2048 tokens |
+|---|---:|---:|
+| Prefill (tok/s) | 146.4 | 317.0 |
+| Decode (tok/s) | 116.55 | 134.63 |
+| Decode cache hit | 81.7% | 89.9% |
+| DFlash2 acceptance | 48.2% | 47.0% |
+| Warm expert slots | 0 | 3274 |
+
+Decode increased by 15.51%, under different cache conditions. Both runs exhausted their token budgets. The extended French response remains incomplete and contains technical inaccuracies. Runtime PASS; functional qualification PARTIAL. The 140-150 tok/s target remains unverified. Next: STEP 06D-04, controlled concise response qualification, not yet started.
+
 ## Documentation
 
 - [Installation](docs/INSTALLATION.md)
@@ -31,6 +43,7 @@ The first response was truncated by its token budget, including reasoning tokens
 - [Benchmarks](docs/BENCHMARKS.md)
 - [Governance](docs/GOVERNANCE.md)
 - [Roadmap](docs/ROADMAP.md)
+- [Resume checkpoint](docs/RESUME.md)
 - [GOGIT](GOGIT.md)
 - [Reproduction scripts](scripts/README.md)
 - [Test procedures](tests/README.md)

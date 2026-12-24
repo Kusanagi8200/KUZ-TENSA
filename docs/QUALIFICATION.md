@@ -17,6 +17,13 @@
 | 06B | First inference exit 0, total 14 s; restoration and HTTP health PASS |
 | 06C | DFlash2 confirmed; output truncated, functional qualification pending |
 
+| 06D-01 | Git sync, model and executable integrity, llama.cpp health PASS |
+| 06D-02 | Extended inference exit 0, 2048 tokens, 26 s total; restoration and HTTP health PASS |
+| 06D-03 | Raw log reviewed: DFlash2 ON, French response incomplete, technical accuracy partial; API reasoning separation untested |
+
+Extended log SHA-256: 4e37c1c35efccc84cc90ad2fe6e185a486e516e5680ce3d0adc9d59927a26cb9.
+The output stopped before the swap section. Errors include the four-level x86-64 page-table hierarchy, obsolete nopage callback, inverted NUMA/zone relationship, and inaccurate reverse mapping and XArray descriptions. These are output observations, not proof of an engine defect. No raw log published.
+
 Binary SHA-256:
 - extensa: 91720f8746de693c80e9fc90ac7582cec2583e552c913966850d29ecbe843e37
 - extensa-test: feb8cddf2aff3fefea6fee38338f96cde2b82bfa95da4eca4ffe395bd26a1c28
