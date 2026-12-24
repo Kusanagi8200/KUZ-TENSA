@@ -1,0 +1,13 @@
+*.gguf
+*.safetensors
+*.deb
+*.log
+.env
+.venv/
+__pycache__/
+.cache/
+models/
+build/
+deps/
+runtime-cache/
+logs/
