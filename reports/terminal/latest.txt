@@ -1,66 +1,32 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-24T21:50:46Z
-SOURCE_COMMIT=d6a211aa2b082a2fe13b062703808c885602199d
+TIMESTAMP_UTC=2026-12-24T21:53:01Z
+SOURCE_COMMIT=c6d98beef6d3ff1cca8b018a50448690dc09757f
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-04B-NATIVE-BUILD
-UPSTREAM_COMMIT=77dec51a85e1c1587d9c4db0708aba0745175ed7
-BUILD_LOG=/opt/KUZ-TENSA/logs/build-20261224T214932Z.log
-BUILD_DURATION_SECONDS=73
-BUILD_STATUS=PASS
-LINK_STATUS=PASS
-=== EXECUTABLES ===
--rwx------ 1 root root 21M déc.  24 22:50 /opt/KUZ-TENSA/extensa/build/extensa
--rwx------ 1 root root 24M déc.  24 22:50 /opt/KUZ-TENSA/extensa/build/extensa-test
-=== SHA256 ===
-91720f8746de693c80e9fc90ac7582cec2583e552c913966850d29ecbe843e37  /opt/KUZ-TENSA/extensa/build/extensa
-feb8cddf2aff3fefea6fee38338f96cde2b82bfa95da4eca4ffe395bd26a1c28  /opt/KUZ-TENSA/extensa/build/extensa-test
-=== DYNAMIC LIBRARIES ===
-	linux-vdso.so.1 (0x000073d9be613000)
-	libcudart.so.13 => /usr/local/cuda-13.2/lib64/libcudart.so.13 (0x000073d9bce00000)
-	libcublas.so.13 => /usr/local/cuda-13.2/lib64/libcublas.so.13 (0x000073d9b9800000)
-	libcublasLt.so.13 => /usr/local/cuda-13.2/lib64/libcublasLt.so.13 (0x000073d995200000)
-	liburing.so.2 => /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/liburing.so.2 (0x000073d9be603000)
-	libpcre2-8.so.0 => /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x000073d9be569000)
-	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000073d994e00000)
-	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000073d9bd117000)
-	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000073d9be52b000)
-	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000073d994a00000)
-	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x000073d9be526000)
-	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x000073d9be521000)
-	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x000073d9be51a000)
-	/lib64/ld-linux-x86-64.so.2 (0x000073d9be615000)
-	linux-vdso.so.1 (0x000070389c52f000)
-	libcudart.so.13 => /usr/local/cuda-13.2/lib64/libcudart.so.13 (0x000070389aa00000)
-	libcublas.so.13 => /usr/local/cuda-13.2/lib64/libcublas.so.13 (0x0000703897400000)
-	libcublasLt.so.13 => /usr/local/cuda-13.2/lib64/libcublasLt.so.13 (0x0000703872e00000)
-	liburing.so.2 => /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/liburing.so.2 (0x000070389c51f000)
-	libpcre2-8.so.0 => /opt/KUZ-TENSA/deps/root/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x000070389c485000)
-	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000703872a00000)
-	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000070389ad17000)
-	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000070389c447000)
-	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000703872600000)
-	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x000070389c442000)
-	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x000070389c43d000)
-	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x000070389c436000)
-	/lib64/ld-linux-x86-64.so.2 (0x000070389c531000)
+STEP_ID=KUZ-TENSA-04C-01-CPU-TEST-RECEIPT
+EXECUTABLE_SHA256=PASS
+CPU_TEST_STATUS=PASS
+CPU_TEST_PASS_COUNT=38
+CPU_TEST_FAIL_COUNT=0
+CPU_TEST_LOG=/opt/KUZ-TENSA/logs/cpu-tests-20261224T215200Z.log
+CPU_TEST_LOG_SHA256=b30f2c3a2613c77032e43581eb77eb541b8593952bfb13efc3ecfe8629d8c0ef
+CPU_TESTS_REEXECUTED=0
+RAW_LOG_PUBLICATION=0
+GOGIT_FILTER_PRESERVED=1
 === MODEL DOWNLOAD ===
 24K	/opt/KUZ-TENSA/models/qwen4-35b-a3b-dflash2
-36G	/opt/KUZ-TENSA/models/qwen4-35b-a3b-nvfp4
+41G	/opt/KUZ-TENSA/models/qwen4-35b-a3b-nvfp4
 TARGET_DOWNLOAD=NOT_CONFIRMED
 DRAFT_DOWNLOAD=NOT_CONFIRMED
 DOWNLOAD_STATUS=NOT_CONFIRMED
-=== EXISTING SERVICE ===
-active
+LLAMA_CPP_ACTIVE=1
 CUDA_MODIFIED=0
 DRIVER_MODIFIED=0
-GLOBAL_APT_INSTALLATION=0
 EXISTING_SERVICES_MODIFIED=0
-GPU_EXECUTION_STARTED=0
 INTEGRATION_AUTHORIZED=0
 TRAINING_STARTED=0
 V87_STARTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=EXTENSA_CPU_TESTS
+NEXT_ACTION=QUALIFY_GPU_RUNTIME_AND_MODEL_INTEGRITY
