@@ -1,29 +1,73 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-24T21:39:40Z
-SOURCE_COMMIT=7046959386ab02e5d678cc6c32efbfd825ebf54c
+TIMESTAMP_UTC=2026-12-24T21:40:37Z
+SOURCE_COMMIT=5b31aecb1ed9ad94e8b5f1900209f6bbcf29f865
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-03A-DEPENDENCY-PREFLIGHT
-=== CUDA TOOLKIT ===
-/usr/local/cuda-13.2
-nvcc: NVIDIA (R) Cuda compiler driver
-Copyright (c) 2005-2026 NVIDIA Corporation
-Built on Fri_May_08_10:53:34_AM_PDT_2026
-Cuda compilation tools, release 13.2, V13.2.86
-Build cuda_13.2.r13.2/compiler.37953736_0
-=== CUDA ARCHITECTURES ===
-sm_75
-sm_80
-sm_86
-sm_87
-sm_88
-sm_89
-sm_90
-sm_100
-sm_110
-sm_103
-sm_120
-sm_121
-=== BLACKWELL SUPPORT ===
+STEP_ID=KUZ-TENSA-03B-CUDA-COMPILER-TEST
+=== SM120A COMPILATION ===
+SM120A_COMPILATION=PASS
+=== APT PACKAGE CANDIDATES ===
+liburing-dev:
+  Installé : (aucun)
+  Candidat : 2.5-1build1
+ Table de version :
+     2.5-1build1 500
+        500 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages
+libpcre2-dev:
+  Installé : (aucun)
+  Candidat : 10.42-4ubuntu2.2
+ Table de version :
+     10.42-4ubuntu2.2 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+     10.42-4ubuntu2 500
+        500 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages
+=== APT SIMULATION ===
+Lecture des listes de paquets…
+Construction de l'arbre des dépendances…
+Lecture des informations d'état…
+Les paquets suivants ont été installés automatiquement et ne sont plus nécessaires :
+  nsight-compute-2026.1.0 nvidia-firmware-580-580.126.09
+Veuillez utiliser « apt autoremove » pour les supprimer.
+Les paquets supplémentaires suivants seront installés :
+  libpcre2-16-0 libpcre2-32-0 libpcre2-8-0 libpcre2-posix3 liburing2
+Les NOUVEAUX paquets suivants seront installés :
+  libpcre2-16-0 libpcre2-32-0 libpcre2-dev libpcre2-posix3 liburing-dev
+  liburing2
+Les paquets suivants seront mis à jour :
+  libpcre2-8-0
+1 mis à jour, 6 nouvellement installés, 0 à enlever et 64 non mis à jour.
+Inst libpcre2-8-0 [10.42-4ubuntu2.1] (10.42-4ubuntu2.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Conf libpcre2-8-0 (10.42-4ubuntu2.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Inst libpcre2-16-0 (10.42-4ubuntu2.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Inst libpcre2-32-0 (10.42-4ubuntu2.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Inst libpcre2-posix3 (10.42-4ubuntu2.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Inst libpcre2-dev (10.42-4ubuntu2.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Inst liburing2 (2.5-1build1 Ubuntu:24.04/noble [amd64])
+Inst liburing-dev (2.5-1build1 Ubuntu:24.04/noble [amd64])
+Conf libpcre2-16-0 (10.42-4ubuntu2.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Conf libpcre2-32-0 (10.42-4ubuntu2.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Conf libpcre2-posix3 (10.42-4ubuntu2.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Conf libpcre2-dev (10.42-4ubuntu2.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Conf liburing2 (2.5-1build1 Ubuntu:24.04/noble [amd64])
+Conf liburing-dev (2.5-1build1 Ubuntu:24.04/noble [amd64])
+=== DOWNLOAD PROGRESS ===
+24K	/opt/KUZ-TENSA/models/qwen4-35b-a3b-dflash2
+17G	/opt/KUZ-TENSA/models/qwen4-35b-a3b-nvfp4
+TARGET_DOWNLOAD=NOT_CONFIRMED
+DRAFT_DOWNLOAD=NOT_CONFIRMED
+DOWNLOAD_STATUS=NOT_CONFIRMED
+=== EXISTING SERVICE ===
+active
+CUDA_COMPILER_STATUS=PASS
+APT_SIMULATION_STATUS=PASS
+GPU_EXECUTION_STARTED=0
+CUDA_MODIFIED=0
+DRIVER_MODIFIED=0
+EXISTING_SERVICES_MODIFIED=0
+TRAINING_STARTED=0
+V87_STARTED=0
+STEP_STATUS=PASS
+NEXT_ACTION=REVIEW_DEPENDENCY_INSTALLATION
