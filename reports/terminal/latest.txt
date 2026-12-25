@@ -1,98 +1,52 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T17:48:05Z
-SOURCE_COMMIT=ecc921d2c82148c88ac9dee3bbc4483c4af43ab4
+TIMESTAMP_UTC=2026-12-25T17:49:12Z
+SOURCE_COMMIT=70f7224acf9da6362f8c1b19ef67dff108df9895
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-07D-04F-R2-DYNAMIC-SOURCE-EXTRACTION
+STEP_ID=KUZ-TENSA-07D-05-DOCUMENTATION
 GIT_PREFLIGHT=PASS
 REFERENCE_INTEGRITY=PASS
 EXCLUSIVE_GATE=PASS
-SEMANTIC_REVIEW_PATH=/opt/KUZ-TENSA/logs/20261225T174803Z-07D-04F-R2-Kx4AmX
-SOURCE_FILES_SCANNED=101
-KV_SPILL_MATCHES=5
-KV_SPILL_REF=include/extensa/models/qwen4_moe/engine.hpp:572
-KV_SPILL_REF=include/extensa/server/engine_iface.hpp:238
-KV_SPILL_REF=include/extensa/server/engine_iface.hpp:37
-KV_SPILL_REF=src/models/qwen4_moe/engine_cache.cpp:339
-KV_SPILL_REF=src/server/http_server.cpp:3051
-KV_PAGE_ACCOUNTING_MATCHES=51
-KV_PAGE_ACCOUNTING_REF=include/extensa/models/qwen4_moe/engine.hpp:579
-KV_PAGE_ACCOUNTING_REF=include/extensa/models/qwen4_moe/engine.hpp:582
-KV_PAGE_ACCOUNTING_REF=include/extensa/models/qwen4_moe/engine.hpp:583
-KV_PAGE_ACCOUNTING_REF=include/extensa/models/qwen4_moe/engine.hpp:922
-KV_PAGE_ACCOUNTING_REF=include/extensa/models/qwen4_moe/engine.hpp:923
-KV_PAGE_ACCOUNTING_REF=include/extensa/models/qwen4_moe/engine.hpp:927
-KV_PAGE_ACCOUNTING_REF=src/models/qwen4_moe/engine_cache.cpp:341
-KV_PAGE_ACCOUNTING_REF=src/models/qwen4_moe/engine_cache.cpp:359
-KV_VRAM_CAPACITY_MATCHES=7
-KV_VRAM_CAPACITY_REF=include/extensa/models/qwen4_moe/engine.hpp:580
-KV_VRAM_CAPACITY_REF=include/extensa/server/engine_iface.hpp:239
-KV_VRAM_CAPACITY_REF=include/extensa/server/engine_iface.hpp:41
-KV_VRAM_CAPACITY_REF=src/models/qwen4_moe/engine_init.cpp:981
-KV_VRAM_CAPACITY_REF=src/server/http_server.cpp:1048
-KV_VRAM_CAPACITY_REF=src/server/http_server.cpp:1049
-KV_VRAM_CAPACITY_REF=src/server/http_server.cpp:1050
-RADIX_MEMORY_MATCHES=10
-RADIX_MEMORY_REF=include/extensa/core/radix_prefix_cache.hpp:415
-RADIX_MEMORY_REF=include/extensa/core/radix_prefix_cache.hpp:418
-RADIX_MEMORY_REF=include/extensa/core/radix_prefix_cache.hpp:80
-RADIX_MEMORY_REF=include/extensa/core/radix_prefix_cache.hpp:81
-RADIX_MEMORY_REF=src/server/http_server.cpp:3092
-RADIX_MEMORY_REF=src/server/http_server.cpp:3093
-RADIX_MEMORY_REF=src/server/http_server.cpp:3094
-RADIX_MEMORY_REF=src/server/http_server.cpp:3095
-HOST_NVME_MIGRATION_MATCHES=3
-HOST_NVME_MIGRATION_REF=include/extensa/models/qwen4_moe/engine.hpp:245
-HOST_NVME_MIGRATION_REF=src/models/qwen4_moe/engine_init.cpp:1783
-HOST_NVME_MIGRATION_REF=src/models/qwen4_moe/engine_init.cpp:638
-TOKEN_ACCOUNTING_MATCHES=9
-TOKEN_ACCOUNTING_REF=include/extensa/models/qwen4_moe/engine.hpp:55
-TOKEN_ACCOUNTING_REF=include/extensa/server/engine_iface.hpp:227
-TOKEN_ACCOUNTING_REF=include/extensa/server/engine_iface.hpp:27
-TOKEN_ACCOUNTING_REF=src/main.cpp:907
-TOKEN_ACCOUNTING_REF=src/main.cpp:908
-TOKEN_ACCOUNTING_REF=src/models/qwen4_moe/engine_decode.cpp:3185
-TOKEN_ACCOUNTING_REF=src/models/qwen4_moe/engine_decode.cpp:880
-TOKEN_ACCOUNTING_REF=src/server/http_server.cpp:3060
-CONTEXT_POSITION_MATCHES=13
-CONTEXT_POSITION_REF=include/extensa/models/qwen4_moe/engine.hpp:573
-CONTEXT_POSITION_REF=include/extensa/server/engine_iface.hpp:109
-CONTEXT_POSITION_REF=include/extensa/server/engine_iface.hpp:199
-CONTEXT_POSITION_REF=src/models/qwen4_moe/vision.cpp:1661
-CONTEXT_POSITION_REF=src/models/qwen4_moe/vision.cpp:1668
-CONTEXT_POSITION_REF=src/models/qwen4_moe/vision.cpp:1669
-CONTEXT_POSITION_REF=src/models/qwen4_moe/vision.cpp:1670
-CONTEXT_POSITION_REF=src/models/qwen4_moe/vision.cpp:1696
-KV_SPILL_DEFINITION_SYMBOL=allocated_kv_pages_
-KV_SPILL_DEFINITION_OPERATOR=SUBTRACTION
-KV_SPILL_DEFINITION_OPERATOR=ADDITION
-KV_SPILL_DEFINITION_OPERATOR=GREATER_THAN
-KV_SPILL_DEFINITIONS_FOUND=1
-SOURCE_GROUPS_EXTRACTED=7/7
-DYNAMIC_SOURCE_EXTRACTION=PASS
-SOURCE_EXCERPTS_LOCAL_ONLY=1
-RUNTIME_PAGE_BALANCE=PASS
-PREFILL_INTERMEDIATE_VISIBILITY=NOT_OBSERVED
-EXACT_SPILL_ONSET=NOT_DETERMINED
-PHYSICAL_KV_PLACEMENT_DIRECTLY_MEASURED=0
-NVME_PLACEMENT_PROVEN=0
-SEMANTIC_REVIEW_COMPLETE=0
-b8a2971ee5a4ccdc12a1fbcf36b35fe03c5e183c699a1a511aab0df6cdaabc41  SHA256SUMS
-SEMANTIC_ARTIFACT_INTEGRITY=PASS
+BACKUP_PATH=/root/KUZ-TENSA-backups/20261225T174909Z-07D-05-5mhPIa
+BACKUP_INTEGRITY=PASS
+DOCUMENT_UPDATED=README.md
+DOCUMENT_UPDATED=docs/BENCHMARKS.md
+DOCUMENT_UPDATED=docs/QUALIFICATION.md
+DOCUMENT_UPDATED=docs/ROADMAP.md
+DOCUMENT_UPDATED=docs/RESUME.md
+DOCUMENTS_UPDATED=5
+BRANDING_FOOTERS_PRESERVED=PASS
+DOCUMENTATION_CONTENT_CHECK=PASS
+GIT_DIFF_CHECK=PASS
+ README.md             | 53 ++++++++++++++++++++++++++++++++++++++++++
+ docs/BENCHMARKS.md    | 48 ++++++++++++++++++++++++++++++++++++++
+ docs/QUALIFICATION.md | 64 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ docs/RESUME.md        | 60 +++++++++++++++++++++++++++++++++++++++++++++++
+ docs/ROADMAP.md       | 58 ++++++++++++++++++++++------------------------
+ 5 files changed, 253 insertions(+), 30 deletions(-)
+STAGED_SCOPE=PASS
+[main 70f7224] docs: consolidate STEP 07D native API and KV telemetry
+ 5 files changed, 253 insertions(+), 30 deletions(-)
+To https://github.com/Kusanagi8200/KUZ-TENSA.git
+   c4808df..70f7224  main -> main
+DOCUMENTATION_COMMIT=70f7224acf9da6362f8c1b19ef67dff108df9895
+DOCUMENTATION_REMOTE_SYNC=PASS
+COMMITTED_CONTENT_VERIFICATION=PASS
+BACKUP_FINAL_INTEGRITY=PASS
 EXCLUSIVE_GATE=PASS
-ENGINE_SOURCE_UNCHANGED=PASS
-ENGINE_BINARY_UNCHANGED=PASS
+SERIES_07D_OPERATIONAL_STATUS=CLOSED_WITH_RESERVATIONS
+SERIES_07D_SCIENTIFIC_STATUS=PARTIAL
+MAX_VALIDATED_CONTEXT=131072
 LLAMA_CPP_ACTIVE=0
 LLAMA_CPP_ENABLED=0
-SERIES_07D_EVIDENCE_COLLECTION=PASS
+DOCUMENTATION_STATUS=PASS
 EXIT_CODE=0
 ENGINE_MODIFIED=0
 NEW_API_START=0
-NEW_INFERENCE_STARTED=0
 LLAMA_CPP_START_REQUESTED=0
 TRAINING_STARTED=0
 V87_STARTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=FINALIZE_07D_DOCUMENTATION
+NEXT_ACTION=PREPARE_07E_RESUME
