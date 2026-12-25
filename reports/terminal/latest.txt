@@ -1,456 +1,118 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T14:30:39Z
-SOURCE_COMMIT=e44494afa02191f934fce6057b7fe040a28d9ef8
+TIMESTAMP_UTC=2026-12-25T14:31:17Z
+SOURCE_COMMIT=4db87f50de65cd32f5ba022dfa9ce4779cc4803e
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-07A-02-NATIVE-BENCHMARK-QUALIFICATION
-SOURCE_REPORT_INTEGRITY=PASS
-SOURCE_REPORT_BYTES=67919
-GOGIT_LIMIT_BYTES=65536
-PREVIOUS_FAILURE=REPORT_SIZE_LIMIT
-=== BENCH_AB RELEVANT SOURCE ===
-noise-floor runs via --aa) with GPU idle/thermal cooldown checks, parses per-stage
-computes paired B - A median/min/max deltas (canceling linear thermal drift) and
-import subprocess
-    r"(?:\s*\|\s*dflash2=([0-9.]+)\s+tok/round\s+\(accept\s+([0-9.]+)%,\s*(\d+)\s+rounds)?"
-    r"\[dflash2\s+ms/round\]\s+draft=([0-9.]+)\s+verify=([0-9.]+)\s+"
-    r"\[dflash2-wall\s+ms/round\]\s+draft=([0-9.]+)\s+target_fwd=([0-9.]+)\s+"
-class RunMetrics:
-    profiled: bool = False
-    dflash_draft_ms: Optional[float] = None
-    dflash_target_fwd_ms: Optional[float] = None
-    dflash_accept_ms: Optional[float] = None
-    dflash_verify_ms: Optional[float] = None
-    dflash_rollback_ms: Optional[float] = None
-    dflash_commit_ms: Optional[float] = None
-    dflash_total_ms: Optional[float] = None
-            "dflash_draft_ms": self.dflash_draft_ms,
-            "dflash_target_fwd_ms": self.dflash_target_fwd_ms,
-            "dflash_accept_ms": self.dflash_accept_ms,
-            "dflash_verify_ms": self.dflash_verify_ms,
-            "dflash_rollback_ms": self.dflash_rollback_ms,
-            "dflash_commit_ms": self.dflash_commit_ms,
-            "dflash_total_ms": self.dflash_total_ms,
-def parse_extensa_output(stderr_text: str, label: str = "A", run_idx: int = 0) -> RunMetrics:
-        m.profiled = True
-        m.dflash_draft_ms = float(df.group(1))
-        m.dflash_verify_ms = float(df.group(2))
-        m.dflash_rollback_ms = float(df.group(3))
-        m.dflash_commit_ms = float(df.group(4))
-        m.dflash_total_ms = float(df.group(5))
-        m.dflash_draft_ms = float(dw.group(1))
-        m.dflash_target_fwd_ms = float(dw.group(2))
-        m.dflash_accept_ms = float(dw.group(3))
-        m.dflash_verify_ms = float(dw.group(4))
-        m.dflash_rollback_ms = float(dw.group(5))
-        m.dflash_commit_ms = float(dw.group(6))
-        m.dflash_total_ms = float(dw.group(7))
-    if m.decode_round_ms is None and m.dflash_total_ms is not None:
-        m.decode_round_ms = m.dflash_total_ms
-        m.profiled = True
-        m.profiled = True
-def _opt_float(token: str) -> Optional[float]:
-def _opt_int(token: str) -> Optional[int]:
-def parse_gpu_query_line(line: str) -> Tuple[int, int]:
-    """Parse one `nvidia-smi --query-gpu=temperature.gpu,memory.used` CSV line.
-    Newer NVIDIA drivers (e.g. 620.x) may report `temperature.gpu` as a float
-def parse_gpu_telemetry_line(line: str) -> Dict[str, Any]:
-    temperature.gpu,memory.used,power.draw,power.limit,clocks.sm,clocks.mem,
-def query_gpu_telemetry() -> Optional[Dict[str, Any]]:
-    """Sample power, clocks, PCIe gen/width, temperature, and memory via nvidia-smi."""
-        out = subprocess.check_output(
-                "--query-gpu=temperature.gpu,memory.used,power.draw,power.limit,"
-            stderr=subprocess.DEVNULL,
-def query_gpu_state() -> Tuple[Optional[int], Optional[int], List[str]]:
-        out = subprocess.check_output(
-                "--query-gpu=temperature.gpu,memory.used",
-            stderr=subprocess.DEVNULL,
-        pout = subprocess.check_output(
-            stderr=subprocess.DEVNULL,
-def wait_for_gpu_ready(
-                    f"[bench_ab] GPU remained busy past cooldown timeout "
-                f"[bench_ab] warning: cooldown timeout reached "
-                f"[bench_ab] waiting for GPU cooldown/idle "
-def parse_env_overrides(items: List[str]) -> Dict[str, str]:
-def prepare_frozen_profile_copy(src_path: str) -> str:
-    """Copy a frozen expert profile to a fresh temp file for one isolated process run."""
-    fd, tmp_path = tempfile.mkstemp(prefix="extensa-frozen-profile-", suffix=".bin")
-def resolve_sides(args: argparse.Namespace) -> Dict[str, Tuple[str, str]]:
-    """Per-side (drafter dir, extra CLI args): --dflash-a/-b override --dflash, --extra-args-a/-b
-    append to --extra-args. In --aa mode B is A, so B-side options are rejected."""
-    if args.aa and (args.dflash_b is not None or args.extra_args_b):
-        raise ValueError("--dflash-b/--extra-args-b contradict --aa (B runs the A tuple)")
-    def side(dflash: Optional[str], extra: str) -> Tuple[str, str]:
-        return (args.dflash if dflash is None else dflash, " ".join(x for x in (args.extra_args, extra) if x))
-    a = side(args.dflash_a, args.extra_args_a)
-    return {"A": a, "W": a, "B": a if args.aa else side(args.dflash_b, args.extra_args_b)}
-def build_command(
-    frozen_profile_copy: Optional[str] = None,
-    dflash, extra_args = side if side is not None else (args.dflash, args.extra_args)
-    if dflash:
-        cmd += ["--dflash", dflash]
-        "--seed",
-        str(args.seed),
-    if frozen_profile_copy:
-        cmd += ["--expert-profile", frozen_profile_copy, "--prefix-cache-disk-mib", "0"]
-    if not getattr(args, "no_profile", False):
-        cmd.append("--profile")
-    if extra_args:
-        cmd += shlex.split(extra_args)
-def run_once(
-            args.cooldown_timeout_s,
-            args.cooldown_sec if run_idx > 0 else 0.0,
-    frozen_copy: Optional[str] = None
-        if getattr(args, "frozen_profile", ""):
-            frozen_copy = prepare_frozen_profile_copy(args.frozen_profile)
-        cmd = build_command(bin_path, args, frozen_profile_copy=frozen_copy, side=sides[label] if sides else None)
-        proc = subprocess.run(
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-        if frozen_copy and os.path.exists(frozen_copy):
-                os.unlink(frozen_copy)
-def pair_abba_runs(runs: List[RunMetrics]) -> List[Tuple[RunMetrics, RunMetrics]]:
-    In each ABBA quad, (B1 - A1) and (B2 - A2) have opposite linear time-drift signs
-    (+dt and -dt), so their average/median cancels linear thermal or cache drift.
-        raise ValueError(f"expected a multiple of 4 ABBA runs, got {len(runs)}")
-                f"expected ABBA quad at index {base}, got {[r.label for r in (a1, b1, b2, a2)]}"
-def compute_ratio_of_sums(runs: List[RunMetrics]) -> Dict[str, Optional[float]]:
-def summarize_paired_metric(
-        "a_med": statistics.median(a_vals),
-        "b_med": statistics.median(b_vals),
-        "delta_med": statistics.median(deltas),
-        "abs_delta_med": statistics.median(abs(d) for d in deltas),
-        "pct_med": statistics.median(pct_deltas) if pct_deltas else 0.0,
-def format_report(
-        ("dflash_draft_ms", "df_draft", "ms"),
-        ("dflash_target_fwd_ms", "df_tgt_fwd", "ms"),
-        ("dflash_accept_ms", "df_accept", "ms"),
-        ("dflash_verify_ms", "df_verify", "ms"),
-        ("dflash_rollback_ms", "df_rollback", "ms"),
-        ("dflash_commit_ms", "df_commit", "ms"),
-        ("dflash_total_ms", "dflash_round", "ms"),
-            f"\nA/A Noise Floor (prefill_total): median |B-A| = {s['abs_delta_med']:.2f} ms, "
-                f"A/A Noise Floor (decode_round):  median |B-A| = {rs['abs_delta_med']:.3f} ms, "
-                f"A/A Noise Floor (decode_tok/s):  median |B-A| = {ds['abs_delta_med']:.2f} tok/s, "
-def evaluate_kill_lines(
-def run_self_test() -> int:
-    # 1. Profiled telemetry parser + ABBA linear drift cancellation
-[extensa] decode: 64 tok in 0.450s (142.22 tok/s | cache hit 78.0% | ple_io 1.0ms | miss_cpu 12.0ms) | dflash2=4.10 tok/round (accept 52.0%, 15 rounds)
-[dflash2 ms/round] draft=1.72 verify=21.40 rollback=0.05 commit=0.12 total=23.29
-    assert r0.profiled is True
-    assert abs((r0.dflash_draft_ms or 0.0) - 1.72) < 1e-6
-    assert abs((r0.dflash_verify_ms or 0.0) - 21.40) < 1e-6
-    assert abs((r0.dflash_rollback_ms or 0.0) - 0.05) < 1e-6
-    assert abs((r0.dflash_commit_ms or 0.0) - 0.12) < 1e-6
-    # 2. Unprofiled wall telemetry parser
-[extensa] decode: 256 tok in 1.546s (165.59 tok/s | cache hit 86.2% | ple_io 61.0ms | miss_cpu 220.0ms) | dflash2=2.91 tok/round (accept 62.1%, 100 rounds)
-[dflash2-wall ms/round] draft=1.65 target_fwd=12.40 accept=0.32 verify=12.72 rollback=0.06 commit=0.11 total=14.54 miss_cpu=2.20 decode_hit=86.2% pcie_split=0.8/r inplace=0.4/r accepted=191 drafted=307
-    assert rw.profiled is False
-    assert abs((rw.dflash_target_fwd_ms or 0.0) - 12.40) < 1e-6
-    assert abs((rw.dflash_accept_ms or 0.0) - 0.32) < 1e-6
-            "[extensa] decode: 20 tok in 0.200s (100.0 tok/s) | dflash2=2.00 tok/round (accept 50.0%, 10 rounds)\n"
-            "[dflash2-wall ms/round] draft=1.0 target_fwd=10.0 accept=0.2 verify=10.2 rollback=0.1 commit=0.1 total=11.4 miss_cpu=1.0 decode_hit=80.0% pcie_split=0.0/r inplace=0.0/r accepted=10 drafted=20\n",
-            "[extensa] decode: 270 tok in 0.900s (300.0 tok/s) | dflash2=4.00 tok/round (accept 75.0%, 90 rounds)\n"
-            "[dflash2-wall ms/round] draft=1.0 target_fwd=8.0 accept=0.2 verify=8.2 rollback=0.1 commit=0.1 total=9.4 miss_cpu=1.0 decode_hit=90.0% pcie_split=0.0/r inplace=0.0/r accepted=270 drafted=360\n",
-    # 4. --no-profile & --frozen-profile command building and temp-copy isolation
-        orig_prof = os.path.join(td, "frozen.bin")
-            dflash="D",
-            seed=100,
-            no_profile=False,
-            frozen_profile="",
-            extra_args="",
-        assert "--profile" in cmd_prof
-        assert "--expert-profile" not in cmd_prof
-        ns_unprof.no_profile = True
-        ns_unprof.frozen_profile = orig_prof
-        tmp_copy = prepare_frozen_profile_copy(orig_prof)
-        cmd_unprof = build_command("./extensa", ns_unprof, frozen_profile_copy=tmp_copy)
-        assert "--profile" not in cmd_unprof
-        idx_ep = cmd_unprof.index("--expert-profile")
-        idx_pc = cmd_unprof.index("--prefix-cache-disk-mib")
-                "assert '--profile' not in args, f'unexpected --profile in {args}'\n"
-                "ep = args[args.index('--expert-profile') + 1]\n"
-                "pc = args[args.index('--prefix-cache-disk-mib') + 1]\n"
-                "sys.stderr.write('[extensa] decode: 10 tok in 0.100s (100.0 tok/s) | dflash2=2.00 tok/round (accept 50.0%, 10 rounds)\\n')\n"
-        assert not os.path.exists(used_tmp), "temp frozen profile copy was not cleaned up"
-    # 4b. Per-side drafter / extra args: recorded explicitly instead of hidden in wrapper scripts
-    for k, v in dict(aa=False, dflash="D", dflash_a=None, dflash_b="D2", extra_args="--kv-mode int8",
-                     extra_args_a="", extra_args_b="--lora 'my adapter'").items():
-    assert cmd_b[cmd_b.index("--dflash") + 1] == "D2" and cmd_b[-2:] == ["--lora", "my adapter"]
-    assert cmd_a[cmd_a.index("--dflash") + 1] == "D" and "--lora" not in cmd_a
-    ns_side.dflash_a = ""  # explicit empty disables the drafter on A only
-    assert resolve_sides(ns_side)["A"][0] == "" and "--dflash" not in build_command("./extensa", ns_side,
-    ns_side.dflash_b, ns_side.extra_args_b = None, ""
-    assert suite["temperature"] == 0.7
-    assert [p["seed"] for p in suite["prompts"]] == [100, 101, 102, 103, 104, 105]
-        "[PASS] bench_ab.py self-test (parser, wall/joins telemetry, --no-profile, "
-        "--frozen-profile cleanup, per-side drafter/extra args, ratio-of-sums, decode_round_ms kill-line, nvidia-smi telemetry, suite manifest)"
-def main(argv: Optional[List[str]] = None) -> int:
-    ap.add_argument("--bin-a", help="Incumbent extensa binary path")
-    ap.add_argument("--bin-b", help="Candidate extensa binary path (omitted in --aa mode)")
-    ap.add_argument("--aa", action="store_true", help="Run A/A noise-floor measurement using --bin-a")
-    ap.add_argument("--model", default=DEFAULT_MODEL, help="Model directory path")
-    ap.add_argument("--dflash", default="", help="Optional DFlash2 drafter directory (both sides)")
-    ap.add_argument("--dflash-a", default=None, help="Drafter directory for A only (overrides --dflash; '' = none)")
-    ap.add_argument("--dflash-b", default=None, help="Drafter directory for B only (overrides --dflash; '' = none)")
-    ap.add_argument("--prompt-file", default="", help="Prompt file path")
-    ap.add_argument("--prompt-ids-file", default="", help="Optional pre-tokenized IDs file")
-    ap.add_argument("--prompt", default=None, help="Optional inline prompt text")
-    ap.add_argument("--kv-mode", default="int4", choices=("int4", "int8", "auto"))
-    ap.add_argument("--ctx", type=int, default=131072)
-    ap.add_argument("--effort", default="off")
-    ap.add_argument("--temp", type=float, default=0.0)
-    ap.add_argument("--max-tokens", type=int, default=64)
-    ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument(
-        help="Number of ABBA quads (1 quad = A,B,B,A = 2 paired measurements; default 1)",
-    ap.add_argument("--warmup", action="store_true", help="Run one discarded A warmup before ABBA")
-    ap.add_argument(
-        "--no-profile",
-        help="Omit --profile so unprofiled production paths (overlap/probing/deferred combine) are measured",
-    ap.add_argument(
-        "--frozen-profile",
-        help="Copy PATH to a fresh temp file per run, passing --expert-profile <tmp> --prefix-cache-disk-mib 0",
-    ap.add_argument(
-        help="Metric checked by --min-gain-ms (prefill_total_ms, decode_round_ms, qsa, gdn, moe, hc, ple, restore, dflash_total_ms, verify_lm_head_ms, etc.)",
-    ap.add_argument(
-        help="Kill line: require median (A - B) >= X ms on --stage-metric (exit 1 if missed)",
-    ap.add_argument(
-        help="Kill line: require median decode tok/s gain >= X%% (exit 1 if missed)",
-    ap.add_argument(
-        help="Regression guard: fail if median decode tok/s drops by more than X%%",
-    ap.add_argument("--max-gpu-temp", type=int, default=60, help="Wait until GPU temp <= C before each run")
-    ap.add_argument("--max-gpu-mem-mib", type=int, default=600, help="Wait until GPU mem <= MiB and 0 compute apps")
-    ap.add_argument("--cooldown-timeout-s", type=float, default=90.0, help="Max wait seconds for GPU cooldown")
-    ap.add_argument("--cooldown-sec", type=float, default=3.0, help="Min pause seconds between runs")
-    ap.add_argument("--no-gpu-wait", action="store_true", help="Skip nvidia-smi cooldown/idle wait")
-    ap.add_argument(
-        help="Proceed with a warning instead of failing if compute apps still hold GPU memory after cooldown timeout",
-    ap.add_argument("--cuda-lib-dir", default="/opt/cuda/lib64", help="Prepended to LD_LIBRARY_PATH if present")
-    ap.add_argument("--env-a", action="append", default=[], help="Extra KEY=VAL env for A (repeatable)")
-    ap.add_argument("--env-b", action="append", default=[], help="Extra KEY=VAL env for B (repeatable)")
-    ap.add_argument("--extra-args", default="", help="Extra CLI args forwarded to both binaries")
-    ap.add_argument("--extra-args-a", default="", help="Extra CLI args for A only, after --extra-args")
-    ap.add_argument("--extra-args-b", default="", help="Extra CLI args for B only, after --extra-args (e.g. '--lora DIR')")
-    ap.add_argument("--json-out", default="", help="Optional path to write full JSON results")
-    ap.add_argument("--self-test", action="store_true", help="Run built-in non-GPU parser/math self-test and exit")
-    if args.frozen_profile and not os.path.isfile(args.frozen_profile):
-        ap.error(f"--frozen-profile not found: {args.frozen_profile}")
-            "no_profile": args.no_profile,
-            "frozen_profile": args.frozen_profile,
-            "dflash": args.dflash,
-            "extra_args": args.extra_args,
-            "dflash_a": args.sides["A"][0],
-            "dflash_b": args.sides["B"][0],
-            "extra_args_a": args.sides["A"][1],
-            "extra_args_b": args.sides["B"][1],
-            "seed": args.seed,
-=== BENCH_SUITE OPTIONS ===
-15:--frozen-profile PATH is read, validated (EXWP0001 header, sample count, exact
-18:--expert-profile plus --prefix-cache-disk-mib 0, so runs cannot warm or
-20:--flags are parsed with the engine's option arity, so --expert-profile belongs
-21:to --frozen-profile only and a value never passes for an option.
-51:    "--dflash", "--spec-window", "--expert-profile", "--effort", "--max-tokens", "--temp", "--top-p", "--top-k",
-84:    """Read and validate an expert profile once; return (snapshot path, sha256, header facts)."""
-87:        raise ValueError(f"--frozen-profile {src}: no {PROFILE_MAGIC.decode()} header (empty or not a profile)")
-90:        raise ValueError(f"--frozen-profile {src}: {len(data)} bytes does not match {experts} experts (truncated?)")
-92:        raise ValueError(f"--frozen-profile {src}: zero routing samples (a cold profile)")
-93:    snap = Path(dest_dir) / "frozen-profile.bin"
-95:    return snap, hashlib.sha256(data).hexdigest(), dict(experts=experts, samples=samples, bytes=len(data))
-98:def engine(binary, model, version, quant, flags, gpu, clocks, seed, ctx, frozen_profile=None):
-108:    if "--expert-profile" in opts:
-109:        raise ValueError("pass expert profiles with --frozen-profile (snapshotted and hashed once), not in flags")
-111:    if frozen_profile:
-113:            raise ValueError("--frozen-profile owns the disk prefix cache; drop it from flags")
-114:        isolation = ["--expert-profile", str(frozen_profile), "--prefix-cache-disk-mib", "0"]
-155:    for key, pinned in (("temperature", 0.7), ("max_tokens", 256), ("ctx", ctx)):
-192:    """Return (cmd, run_dir): the --expert-profile value becomes a fresh copy in its own temp
-195:    hits = [i + 3 for i, opt, _ in parse_flags(cmd[3:]) if opt == "--expert-profile"]
-197:        raise ValueError("--expert-profile appears more than once")
-201:    copy = str(Path(run_dir) / "expert-profile.bin")
-242:            row = dict(name=entry["name"], sha256=hashlib.sha256(data).hexdigest(),
-312:    manifest = {"name": "chat_6prompt", "temperature": 0.7, "max_tokens": 256, "effort": "off",
-321:    for bad in ({"temperature": 0.7}, {**manifest, "temperature": 0.5}, {**manifest, "max_tokens": 128},
-348:    # --frozen-profile: fresh temp copy per run, disk prefix cache off, source never touched or leaked.
-351:        prof.write_bytes(b"frozen-profile-bytes")
-352:        frozen = engine("new", *args, frozen_profile=str(prof))
-354:        assert fcmd[fcmd.index("--expert-profile") + 1] == str(prof)
-356:        assert f"--expert-profile {prof}" in frozen[1]
-357:        assert reseed(frozen, 7)[0][-4:] == ["--expert-profile", str(prof), "--prefix-cache-disk-mib", "0"]
-358:        for clash in ("--expert-profile x", "--prefix-cache-disk-mib 64", "--prefix-cache-dir d"):
-360:                engine("new", "model", "abc", "NVFP4", clash, *args[4:], frozen_profile=str(prof))
-364:                raise AssertionError(f"frozen-profile conflict accepted: {clash}")
-368:            used = argv[argv.index("--expert-profile") + 1]
-369:            assert used != str(prof) and Path(used).read_bytes() == b"frozen-profile-bytes"
-380:        assert prof.read_bytes() == b"frozen-profile-bytes"
-383:            seen.append(argv[argv.index("--expert-profile") + 1])
-393:        assert plain_tmp is None and plain_cmd == a[0] and "--expert-profile" not in a[0]
-394:        # A model directory literally named --expert-profile is positional, not an option.
-395:        odd = engine("new", "--expert-profile", *args[1:])
-396:        assert isolate_profile(odd[0])[1] is None and reseed(odd, 5)[0][2] == "--expert-profile"
-405:        assert sha == hashlib.sha256(good).hexdigest() and info == dict(experts=4, samples=9, bytes=36)
-410:            seen.append(Path(argv[argv.index("--expert-profile") + 1]).read_bytes())
-414:            measure(engine("new", *args, frozen_profile=str(snap))[0], "input")
-423:            raise AssertionError(f"bad frozen profile accepted: {bad[:24]!r}")
-430:    for bad_flags in ("--lora", "--lora --kv-mode int4", "--expert-profile p", "--model-dir x", "stray",
-439:    print("PASS six chats + long probe, JSON, Markdown, inline baseline config, separate means, frozen profile "
-445:    parser.add_argument("--self-test", action="store_true")
-446:    parser.add_argument("--bin", default="./build/extensa")
-447:    parser.add_argument("--flags", default="--kv-mode int4")
-450:        parser.add_argument("--" + option)
-451:    parser.add_argument("--ctx", type=int, default=131072)
-452:    parser.add_argument("--seed", type=int, default=42)
-453:    parser.add_argument("--prompts", type=Path)
-454:    parser.add_argument("--frozen-profile", type=Path,
-455:                        help="Copy PATH to a fresh temp file per run, passing --expert-profile <tmp> "
-457:    parser.add_argument("--long-file", type=Path)
-458:    parser.add_argument("--out", type=Path, default=Path("bench-suite"), help="JSON and Markdown output stem")
-466:        if args.frozen_profile:
-467:            frozen, frozen_sha, frozen_info = snapshot_profile(args.frozen_profile, snap_dir.name)
-474:            prompt_sha = hashlib.sha256(raw).hexdigest()
-486:                              args.baseline_quant, baseline_flags, *hardware, frozen_profile=frozen)
-487:        primary = engine(args.bin, args.model, args.version, args.quant, flags, *hardware, frozen_profile=frozen)
-490:        if frozen and hashlib.sha256(frozen.read_bytes()).hexdigest() != frozen_sha:
-491:            raise RuntimeError("frozen profile snapshot changed during the suite")
-498:        report["prompts_sha256"] = prompt_sha
-500:        report.update(frozen_profile=str(args.frozen_profile), frozen_profile_sha256=frozen_sha,
-501:                      frozen_profile_header=frozen_info)
-=== CACHE PATH IMPLEMENTATION ===
-#pragma once
+STEP_ID=KUZ-TENSA-07A-03A-NATIVE-SELFTEST
+=== PROFILE INTEGRITY BEFORE ===
+/opt/KUZ-TENSA/runtime-cache/extensa/warm-cache/qwen4-35b-a3b-nvfp4-2db6ba5fd8cc4656.bin: Réussi
+=== BENCH_AB SELFTEST ===
+[PASS] bench_ab.py self-test (parser, wall/joins telemetry, --no-profile, --frozen-profile cleanup, per-side drafter/extra args, ratio-of-sums, decode_round_ms kill-line, nvidia-smi telemetry, suite manifest)
+BENCH_AB_SELFTEST=PASS
+=== BENCH_SUITE SELFTEST ===
+PASS six chats + long probe, JSON, Markdown, inline baseline config, separate means, frozen profile snapshot/validation/per-run dir, option arity
+BENCH_SUITE_SELFTEST=PASS
+=== BENCH_AB CLI ===
+usage: bench_ab.py [-h] [--bin-a BIN_A] [--bin-b BIN_B] [--aa] [--model MODEL]
+                   [--dflash DFLASH] [--dflash-a DFLASH_A]
+                   [--dflash-b DFLASH_B] [--prompt-file PROMPT_FILE]
+                   [--prompt-ids-file PROMPT_IDS_FILE] [--prompt PROMPT]
+                   [--kv-mode {int4,int8,auto}] [--ctx CTX] [--effort EFFORT]
+                   [--temp TEMP] [--max-tokens MAX_TOKENS] [--seed SEED]
+                   [--pairs PAIRS] [--warmup] [--no-profile]
+                   [--frozen-profile FROZEN_PROFILE]
+                   [--stage-metric STAGE_METRIC] [--min-gain-ms MIN_GAIN_MS]
+                   [--min-decode-gain-pct MIN_DECODE_GAIN_PCT]
+                   [--max-decode-regress-pct MAX_DECODE_REGRESS_PCT]
+                   [--max-gpu-temp MAX_GPU_TEMP]
+                   [--max-gpu-mem-mib MAX_GPU_MEM_MIB]
+                   [--cooldown-timeout-s COOLDOWN_TIMEOUT_S]
+                   [--cooldown-sec COOLDOWN_SEC] [--no-gpu-wait]
+                   [--allow-busy-gpu] [--cuda-lib-dir CUDA_LIB_DIR]
+                   [--env-a ENV_A] [--env-b ENV_B] [--extra-args EXTRA_ARGS]
+                   [--extra-args-a EXTRA_ARGS_A] [--extra-args-b EXTRA_ARGS_B]
+                   [--json-out JSON_OUT] [--self-test]
 
-#include <cstdint>
-#include <cstdio>
-#include <cstdlib>
-#include <filesystem>
-#include <string>
+Interleaved A/B/B/A benchmark judge for Extensa (stdlib-only, dev-only).
 
-namespace extensa {
-
-enum class WarmAccess { Read, Write };
-
-struct WarmCacheEnv {
-    const char* xdg = std::getenv("XDG_CACHE_HOME");
-#ifdef _WIN32
-    const char* home = std::getenv("USERPROFILE");
-    const char* local = std::getenv("LOCALAPPDATA");
-#else
-    const char* home = std::getenv("HOME");
-    const char* local = nullptr;
-#endif
-};
-
-// Shared per-user cache root for every extensa cache (warm profiles, prefix cache, expert store fallback).
-// Only absolute roots count: $XDG_CACHE_HOME (any platform), then %LOCALAPPDATA% (Windows), then
-// $HOME/.cache or %USERPROFILE%\.cache. Returns an empty path when nothing absolute is configured.
-inline std::filesystem::path extensa_cache_root(const WarmCacheEnv& env = {}) {
-    namespace fs = std::filesystem;
-    if (env.xdg && fs::path(env.xdg).is_absolute()) return env.xdg;
-    if (env.local && fs::path(env.local).is_absolute()) return env.local;
-    if (env.home && fs::path(env.home).is_absolute()) return fs::path(env.home) / ".cache";
-    return {};
-}
-
-// create_directories(dir) and restrict every directory it creates at or below `root`/extensa to the
-// owner (0700, POSIX). Existing user-managed directories keep their permissions.
-inline bool create_private_cache_dirs(const std::filesystem::path& dir, std::error_code& ec) {
-    namespace fs = std::filesystem;
-    ec.clear();
-    fs::path missing;
-    for (fs::path p = dir; !p.empty() && !fs::exists(p, ec) && !ec; p = p.parent_path()) {
-        missing = p;
-        if (p == p.parent_path()) break;
-    }
-    if (ec) return false;
-    fs::create_directories(dir, ec);
-    if (ec) return false;
-#ifndef _WIN32
-    if (!missing.empty()) {
-        for (fs::path p = dir;; p = p.parent_path()) {
-            std::error_code pec;
-            fs::permissions(p, fs::perms::owner_all, fs::perm_options::replace, pec);
-            if (p == missing || p == p.parent_path()) break;
-        }
-    }
-#endif
-    return true;
-}
-
-// Profile key: canonical model dir plus optional LoRA adapter dir. Adapters route experts differently,
-// so each (model, adapter) pair keeps its own profile. Empty `lora_dir` keeps the pre-LoRA file name.
-inline std::string warm_cache_path(const std::string& model_dir, const std::string& expert_profile,
-                                   WarmAccess access, WarmCacheEnv env = {}, const std::string& lora_dir = {}) {
-    namespace fs = std::filesystem;
-    if (!expert_profile.empty()) return expert_profile;
-
-    const fs::path root = extensa_cache_root(env);
-    std::error_code ec;
-    const auto model = fs::canonical(model_dir, ec);
-    fs::path path;
-    if (!root.empty() && !ec) {
-        const auto sanitize = [](std::string name, size_t max_len) {
-            name = name.substr(0, max_len);
-            for (char& c : name) {
-                if (!(c >= 'a' && c <= 'z') && !(c >= 'A' && c <= 'Z') &&
-                    !(c >= '0' && c <= '9') && c != '_' && c != '-') c = '-';
-            }
-            return name;
-        };
-        std::string key = model.generic_string();
-        auto name = sanitize(model.filename().string(), 64);
-        if (!lora_dir.empty()) {
-            std::error_code lec;
-            fs::path lora = fs::canonical(lora_dir, lec);
-            if (lec) lora = fs::absolute(lora_dir, lec).lexically_normal();
-            key.push_back('\0');
-            key += lora.generic_string();
-            name += "_" + sanitize(lora.filename().string(), 32);
-        }
-        // Stable FNV-1a over the full key distinguishes same-named models and unifies aliases.
-        uint64_t hash = 14695981039346656037ULL;
-        for (unsigned char c : key) hash = (hash ^ c) * 1099511628211ULL;
-        char suffix[24];
-        std::snprintf(suffix, sizeof(suffix), "-%016llx.bin", static_cast<unsigned long long>(hash));
-        path = root / "extensa" / "warm-cache" / (name + suffix);
-    }
-
-    const auto legacy = fs::path(model_dir) / ".extensa-warm-cache.bin";
-    if (access == WarmAccess::Read) {
-        if (path.empty() || (!fs::exists(path, ec) && !ec)) {
-            if (fs::is_regular_file(legacy, ec)) {
-                std::fprintf(stderr, "[extensa] using legacy warm profile: %s\n", legacy.string().c_str());
-                return legacy.string();
-            }
-        }
-    } else if (path.empty()) {
-        std::fprintf(stderr, "[extensa] cannot resolve warm cache path, skipping save\n");
-    } else {
-        if (!create_private_cache_dirs(path.parent_path(), ec)) {
-            std::fprintf(stderr, "[extensa] cannot create warm cache directory: %s\n", ec.message().c_str());
-            return {};
-        }
-        // First save after migration: seed the new profile from the legacy one so the merge keeps its
-        // hit history instead of restarting decay from zero. The legacy file is left in place.
-        if (!fs::exists(path, ec) && !ec && fs::is_regular_file(legacy, ec)) {
-            std::error_code cec;
-            fs::copy_file(legacy, path, fs::copy_options::skip_existing, cec);
-        }
-    }
-    return path.string();
-}
-
-}  // namespace extensa
-=== EXPERT PROFILE ===
-40980 bytes | 600 | root:root | /opt/KUZ-TENSA/runtime-cache/extensa/warm-cache/qwen4-35b-a3b-nvfp4-2db6ba5fd8cc4656.bin
-c2c31a182bbd42e1fb7761534910eca94fd6f21e68794bc7e5c625f5543695bf  /opt/KUZ-TENSA/runtime-cache/extensa/warm-cache/qwen4-35b-a3b-nvfp4-2db6ba5fd8cc4656.bin
+options:
+  -h, --help            show this help message and exit
+  --bin-a BIN_A         Incumbent extensa binary path
+  --bin-b BIN_B         Candidate extensa binary path (omitted in --aa mode)
+  --aa                  Run A/A noise-floor measurement using --bin-a
+  --model MODEL         Model directory path
+  --dflash DFLASH       Optional DFlash2 drafter directory (both sides)
+  --dflash-a DFLASH_A   Drafter directory for A only (overrides --dflash; '' =
+                        none)
+  --dflash-b DFLASH_B   Drafter directory for B only (overrides --dflash; '' =
+                        none)
+  --prompt-file PROMPT_FILE
+                        Prompt file path
+  --prompt-ids-file PROMPT_IDS_FILE
+                        Optional pre-tokenized IDs file
+  --prompt PROMPT       Optional inline prompt text
+  --kv-mode {int4,int8,auto}
+  --ctx CTX
+  --effort EFFORT
+  --temp TEMP
+  --max-tokens MAX_TOKENS
+  --seed SEED
+  --pairs PAIRS         Number of ABBA quads (1 quad = A,B,B,A = 2 paired
+                        measurements; default 1)
+  --warmup              Run one discarded A warmup before ABBA
+  --no-profile          Omit --profile so unprofiled production paths
+                        (overlap/probing/deferred combine) are measured
+  --frozen-profile FROZEN_PROFILE
+                        Copy PATH to a fresh temp file per run, passing
+                        --expert-profile <tmp> --prefix-cache-disk-mib 0
+  --stage-metric STAGE_METRIC
+                        Metric checked by --min-gain-ms (prefill_total_ms,
+                        decode_round_ms, qsa, gdn, moe, hc, ple, restore,
+                        dflash_total_ms, verify_lm_head_ms, etc.)
+  --min-gain-ms MIN_GAIN_MS
+                        Kill line: require median (A - B) >= X ms on --stage-
+                        metric (exit 1 if missed)
+  --min-decode-gain-pct MIN_DECODE_GAIN_PCT
+                        Kill line: require median decode tok/s gain >= X%
+                        (exit 1 if missed)
+  --max-decode-regress-pct MAX_DECODE_REGRESS_PCT
+                        Regression guard: fail if median decode tok/s drops by
+                        more than X%
+  --max-gpu-temp MAX_GPU_TEMP
+                        Wait until GPU temp <= C before each run
+  --max-gpu-mem-mib MAX_GPU_MEM_MIB
+                        Wait until GPU mem <= MiB and 0 compute apps
+  --cooldown-timeout-s COOLDOWN_TIMEOUT_S
+                        Max wait seconds for GPU cooldown
+  --cooldown-sec COOLDOWN_SEC
+                        Min pause seconds between runs
+  --no-gpu-wait         Skip nvidia-smi cooldown/idle wait
+  --allow-busy-gpu      Proceed with a warning instead of failing if compute
+                        apps still hold GPU memory after cooldown timeout
+  --cuda-lib-dir CUDA_LIB_DIR
+                        Prepended to LD_LIBRARY_PATH if present
+  --env-a ENV_A         Extra KEY=VAL env for A (repeatable)
+  --env-b ENV_B         Extra KEY=VAL env for B (repeatable)
+  --extra-args EXTRA_ARGS
+                        Extra CLI args forwarded to both binaries
+  --extra-args-a EXTRA_ARGS_A
+                        Extra CLI args for A only, after --extra-args
+  --extra-args-b EXTRA_ARGS_B
+                        Extra CLI args for B only, after --extra-args (e.g. '
+                        --lora DIR')
+  --json-out JSON_OUT   Optional path to write full JSON results
+  --self-test           Run built-in non-GPU parser/math self-test and exit
+=== PROFILE INTEGRITY AFTER ===
+/opt/KUZ-TENSA/runtime-cache/extensa/warm-cache/qwen4-35b-a3b-nvfp4-2db6ba5fd8cc4656.bin: Réussi
+EXPERT_PROFILE_INTEGRITY=PASS
 === PRODUCTION HEALTH ===
 active
 {"status":"ok"}
 NEW_INFERENCE_STARTED=0
-CACHE_MODIFIED=0
 SERVICE_STOPPED=0
 TRAINING_STARTED=0
 V87_STARTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=VALIDATE_NATIVE_AB_PROTOCOL
+NEXT_ACTION=PREPARE_CONTROLLED_AB_EXECUTION
