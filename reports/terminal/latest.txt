@@ -1,168 +1,65 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T18:39:49Z
-SOURCE_COMMIT=3edb64472ff6a610f11b8a27c20d208ecf642bb4
+TIMESTAMP_UTC=2026-12-25T18:41:33Z
+SOURCE_COMMIT=71d5fe6f210baac4b44ce99822a2895f3e7d5e8d
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-INT-04-05F
+STEP_ID=KUZ-TENSA-INT-04-05G
 SOURCE_INTEGRITY=PASS
-SOURCE=supervisor.py
-FUNCTION=request_stop
-def request_stop(self, signum, frame):
-    self.stop_requested = True
-FUNCTION=read_metrics
-def read_metrics(self):
-    raw = subprocess.check_output(['[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]'], text=True, timeout=3).strip()
-    total, used, temp = [int(x.strip()) for x in raw.split('[REDACTED]')]
-    meminfo = {}
-    for line in Path('[REDACTED]').read_text().splitlines():
-        key, value = line.split('[REDACTED]', 1)
-        meminfo[key] = int(value.split()[0])
-    return {'[REDACTED]': total, '[REDACTED]': used, '[REDACTED]': temp, '[REDACTED]': meminfo['[REDACTED]'] / 1024, '[REDACTED]': shutil.disk_usage(self.storage_path).free / 1024 ** 3}
-FUNCTION=terminate_group
-def terminate_group(self, process):
-    pgid = process.pid
-    if self.group_exists(pgid):
-        try:
-            os.killpg(pgid, signal.SIGTERM)
-        except ProcessLookupError:
-            pass
-    deadline = time.monotonic() + 3
-    while time.monotonic() < deadline:
-        process.poll()
-        if not self.group_exists(pgid):
-            break
-        time.sleep(0.05)
-    if self.group_exists(pgid):
-        try:
-            os.killpg(pgid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
-    process.wait(timeout=5)
-    deadline = time.monotonic() + 5
-    while self.group_exists(pgid):
-        if time.monotonic() >= deadline:
-            raise RuntimeError('[REDACTED]')
-        time.sleep(0.05)
-FUNCTION=run
-def run(self, command, telemetry_path, restore, metrics_reader=None, timeout_seconds=30, enforce_start_gate=True, stdout_path=None, stderr_path=None):
-    reader = metrics_reader or self.read_metrics
-    interval = self.policy['[REDACTED]'] / 1000
-    process = None
-    reason = '[REDACTED]'
-    samples = 0
-    restored = False
-    returncode = None
-    self.stop_requested = False
-    previous_term = signal.signal(signal.SIGTERM, self.request_stop)
-    previous_int = signal.signal(signal.SIGINT, self.request_stop)
-    started = time.monotonic()
-    try:
-        with Path(telemetry_path).open('[REDACTED]') as telemetry:
-            try:
-                initial = reader()
-                gate = self.start_gate(initial) if enforce_start_gate else self.evaluate(initial)
-            except Exception:
-                gate = 'ABORT_TELEMETRY'
-            if gate not in ('[REDACTED]', 'CONTINUE'):
-                reason = gate
-            elif self.stop_requested:
-                reason = 'ABORT_SIGNAL'
-            else:
-                from contextlib import ExitStack
-                with ExitStack() as stack:
-                    stdout = stack.enter_context(Path(stdout_path).open('[REDACTED]')) if stdout_path is not None else subprocess.DEVNULL
-                    stderr = stack.enter_context(Path(stderr_path).open('[REDACTED]')) if stderr_path is not None else subprocess.DEVNULL
-                    process = subprocess.Popen(command, start_new_session=True, stdout=stdout, stderr=stderr)
-                while True:
-                    if self.stop_requested:
-                        reason = 'ABORT_SIGNAL'
-                        break
-                    if time.monotonic() - started >= timeout_seconds:
-                        reason = 'ABORT_TIMEOUT'
-                        break
-                    try:
-                        metrics = reader()
-                        verdict = self.evaluate(metrics)
-                        telemetry.write(json.dumps({'[REDACTED]': time.time_ns(), '[REDACTED]': time.monotonic() - started, '[REDACTED]': metrics, '[REDACTED]': verdict}, allow_nan=False) + '[REDACTED]')
-                        telemetry.flush()
-                        samples += 1
-                    except Exception:
-                        reason = 'ABORT_TELEMETRY'
-                        break
-                    if verdict != 'CONTINUE':
-                        reason = verdict
-                        break
-                    returncode = process.poll()
-                    if returncode is not None:
-                        reason = 'COMPLETED' if returncode == 0 else 'ABORT_PROCESS_EXIT'
-                        break
-                    time.sleep(interval)
-    finally:
-        try:
-            if process is not None:
-                self.terminate_group(process)
-                returncode = process.returncode
-        finally:
-            try:
-                restore()
-                restored = True
-            finally:
-                signal.signal(signal.SIGTERM, previous_term)
-                signal.signal(signal.SIGINT, previous_int)
-    return {'reason': reason, 'samples': samples, 'returncode': returncode, 'restore_called': restored, 'process_group_gone': process is None or not self.group_exists(process.pid)}
-SOURCE=api_execution.py
-FUNCTION=exclusive_gate
-def exclusive_gate():
-    assert query('[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]') == 'inactive'
-    assert query('[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]') == 'disabled'
-    assert not query('[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]')
-    assert not list((BASE / '[REDACTED]').glob('[REDACTED]'))
-FUNCTION=shutdown_accepted
-def shutdown_accepted(result, controlled_stop):
-    if result.get('process_group_gone') is not True:
-        return False
-    reason = result.get('reason')
-    code = result.get('returncode')
-    if reason == 'COMPLETED' and code == 0:
-        return True
-    return controlled_stop is True and reason == 'ABORT_SIGNAL' and (code in (-15, 0))
-FUNCTION=controlled_stop_requested
-def controlled_stop_requested(session):
-    marker = session / '[REDACTED]'
-    if not marker.is_file() or marker.is_symlink():
-        return False
-    info = marker.stat()
-    return info.st_uid == 0 and info.st_mode & 63 == 0 and (marker.read_text().strip() == '[REDACTED]')
-FUNCTION=guarded_metrics
-def guarded_metrics():
-    exclusive_gate()
-    return supervisor.read_metrics()
-CONTROL_FLOW_EXTRACTION=PASS
-=== SYSTEMD JOURNAL CLASSIFICATION ===
-SIGTERM_COUNT=0
-SIGKILL_COUNT=0
-STOPPING_COUNT=1
-STOPPED_COUNT=1
-EXIT_CODE_COUNT=1
-TELEMETRY_ABORT_COUNT=0
-SIGNAL_ABORT_COUNT=0
-CALLED_PROCESS_ERROR_COUNT=0
-TIMEOUT_EXPIRED_COUNT=0
-PROCESS_LOOKUP_ERROR_COUNT=0
-PERMISSION_ERROR_COUNT=0
-OS_ERROR_COUNT=0
-ASSERTION_ERROR_COUNT=0
-TRACEBACK_COUNT=0
-=== FINAL GUARDS ===
-PORTS_FREE=PASS
+EXCLUSIVE_GATE=PASS
+BACKUP_PATH=/root/KUZ-TENSA-backups/20261225T184044Z-INT-05G-NvOP9u
+BACKUP_INTEGRITY=PASS
+FAILED_STATE_CLEARED=PASS
+=== CYCLE_1 ===
+SESSION_PATH=/opt/KUZ-TENSA/logs/07D-API-INT05G-rsb4vbv8
+SYSTEMD_KILL_MODE=mixed
+API_READY=PASS
+MODEL_ID=qwen4-35b-a3b
+INFERENCE_TESTS_PASS=3
+SYSTEMCTL_STOP_RC=0
+SHUTDOWN_REASON=ABORT_SIGNAL
+SHUTDOWN_ACCEPTED=1
+TELEMETRY_SAMPLES=21
+GPU_USED_AFTER_MIB=2
+CYCLE_1_STATUS=PASS
+=== CYCLE_2 ===
+SESSION_PATH=/opt/KUZ-TENSA/logs/07D-API-INT05G-m_lzjhww
+SYSTEMD_KILL_MODE=mixed
+API_READY=PASS
+MODEL_ID=qwen4-35b-a3b
+INFERENCE_TESTS_PASS=3
+SYSTEMCTL_STOP_RC=0
+SHUTDOWN_REASON=ABORT_SIGNAL
+SHUTDOWN_ACCEPTED=1
+TELEMETRY_SAMPLES=22
+GPU_USED_AFTER_MIB=2
+CYCLE_2_STATUS=PASS
+=== CYCLE_3 ===
+SESSION_PATH=/opt/KUZ-TENSA/logs/07D-API-INT05G-9xoqjnbi
+SYSTEMD_KILL_MODE=mixed
+API_READY=PASS
+MODEL_ID=qwen4-35b-a3b
+INFERENCE_TESTS_PASS=3
+SYSTEMCTL_STOP_RC=0
+SHUTDOWN_REASON=ABORT_SIGNAL
+SHUTDOWN_ACCEPTED=1
+TELEMETRY_SAMPLES=22
+GPU_USED_AFTER_MIB=2
+CYCLE_3_STATUS=PASS
+CYCLES_EXPECTED=3
+CYCLES_PASS=3
+CONTROLLED_SHUTDOWN_REGRESSION=PASS
+INFERENCE_REGRESSION=PASS
+FINAL_SOURCE_INTEGRITY=PASS
 ENGINE_MODIFIED=0
 SUPERVISOR_MODIFIED=0
+TELEMETRY_POLICY_MODIFIED=0
 APPLICATION_CONFIG_MODIFIED=0
-EXTENSA_START_REQUESTED=0
+PERMANENT_SERVICE_CREATED=0
+LLAMA_CPP_START_REQUESTED=0
 TRAINING_STARTED=0
 BLIND_ACCESS=0
 V87_STARTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=SUPERVISOR_PATCH_AND_REGRESSION
+NEXT_ACTION=PERMANENT_BACKEND_IMPLEMENTATION
