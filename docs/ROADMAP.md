@@ -4,7 +4,9 @@ Completed: repository registration, hardware preflight, isolated dependencies, n
 
 Next:
 - 06D-01 through 06D-03: completed, runtime PASS; response completeness FAIL and technical accuracy PARTIAL
-- 06D-04: proposed controlled concise response, up to 4096 tokens, context 16384, temperature 0, DFlash2 ON, KV INT8; not started. API reasoning separation remains for 08B.
+- 06D-04/05: completed; CLI sample functional PASS, technical accuracy PARTIAL; marker detector false negative identified. API reasoning separation remains for 08B.
+- 06D-06: documentation consolidation; detector correction specified, implementation pending.
+- 07A: next, qualify CLI and cache controls before authorized paired DFlash2 benchmark.
 - 07A-E: DFlash2 A/B, KV quantization, context sweep, cold/warm and telemetry
 - 08A-B: isolated REST API, SSE and tool calling
 - 09: stability and restoration
