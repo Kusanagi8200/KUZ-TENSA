@@ -1,151 +1,123 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T17:35:46Z
-SOURCE_COMMIT=f060c17a96bbaa6cd1f3c1effdb5d91efc4537c4
+TIMESTAMP_UTC=2026-12-25T17:36:35Z
+SOURCE_COMMIT=c9f3447ea01bd6069cf8e3d6fe617ffbeab826bc
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-07D-03G-API-RUNTIME-16K
+STEP_ID=KUZ-TENSA-07D-04A-NATIVE-METRICS-ANALYSIS
 GIT_PREFLIGHT=PASS
 REFERENCE_INTEGRITY=PASS
-MODEL_INTEGRITY=PASS
-API_EXECUTION_PLAN=PASS
-EXCLUSIVE_STATE=PASS
-SESSION_PATH=/opt/KUZ-TENSA/logs/07D-API-20261225T173529Z-nbO0FR
-SYSTEMD_SYNTAX=PASS
-LIVE_START_GATE=PASS
-SYSTEMD_START=PASS
-HTTP_HEALTH=PASS
-LOOPBACK_BINDING=PASS
-HTTP_MODELS=PASS
-HTTP_METRICS_BEFORE=PASS
-MODEL_DISCOVERY=PASS
-CHAT_REQUEST_BUILD=PASS
-CHAT_RESPONSE_SCHEMA=PASS
-CHAT_RESPONSE_CHARACTERS=12
-CHAT_MARKER=PASS
+EXCLUSIVE_GATE=PASS
+ANALYSIS_PATH=/opt/KUZ-TENSA/logs/20261225T173634Z-07D-04A-kBo4lz
+METRICS_BEFORE_COUNT=45
+METRICS_AFTER_COUNT=46
+
+=== NATIVE METRICS COMPARISON ===
+active_expert_slots BEFORE=3274 AFTER=3267 DELTA=-7
+capabilities.kv_page_tokens BEFORE=1024 AFTER=1024 DELTA=0
+capabilities.kv_vram_cap_pages BEFORE=16 AFTER=16 DELTA=0
+capabilities.version BEFORE=1 AFTER=1 DELTA=0
+cuda_healthy BEFORE=1 AFTER=1 DELTA=0
+current_pos BEFORE=0 AFTER=130 DELTA=130
+expert_cache.decode_hit_rate_pct BEFORE=0 AFTER=76.09 DELTA=76.09
+expert_cache.decode_hits BEFORE=0 AFTER=35307 DELTA=35307
+expert_cache.decode_misses BEFORE=0 AFTER=11093 DELTA=11093
+expert_cache.hit_rate_pct BEFORE=0 AFTER=69.4 DELTA=69.4
+expert_cache.hits BEFORE=0 AFTER=39531 DELTA=39531
+expert_cache.misses BEFORE=0 AFTER=17429 DELTA=17429
+host_pin_ratio BEFORE=1 AFTER=1 DELTA=0
+kv_spill_pages BEFORE=0 AFTER=0 DELTA=0
+kv_vram_cap_pages BEFORE=16 AFTER=16 DELTA=0
+max_ctx BEFORE=16384 AFTER=16384 DELTA=0
+radix_prefix_cache.checkpoints BEFORE=0 AFTER=2 DELTA=2
+radix_prefix_cache.dedup_saved_mib BEFORE=0 AFTER=0 DELTA=0
+radix_prefix_cache.disk_budget_mib BEFORE=0 AFTER=0 DELTA=0
+radix_prefix_cache.disk_checkpoints BEFORE=0 AFTER=0 DELTA=0
+radix_prefix_cache.disk_corrupt_deleted BEFORE=0 AFTER=0 DELTA=0
+radix_prefix_cache.disk_enabled BEFORE=0 AFTER=0 DELTA=0
+radix_prefix_cache.disk_evictions BEFORE=0 AFTER=0 DELTA=0
+radix_prefix_cache.disk_hits BEFORE=0 AFTER=0 DELTA=0
+radix_prefix_cache.disk_mib BEFORE=0 AFTER=0 DELTA=0
+radix_prefix_cache.disk_saves BEFORE=0 AFTER=0 DELTA=0
+radix_prefix_cache.disk_skipped_low_space BEFORE=0 AFTER=0 DELTA=0
+radix_prefix_cache.evictions BEFORE=0 AFTER=0 DELTA=0
+radix_prefix_cache.hits BEFORE=0 AFTER=0 DELTA=0
+radix_prefix_cache.logical_kv_pages BEFORE=0 AFTER=2 DELTA=2
+radix_prefix_cache.logical_ram_mib BEFORE=0 AFTER=97.95 DELTA=97.95
+radix_prefix_cache.misses BEFORE=0 AFTER=1 DELTA=1
+radix_prefix_cache.nodes BEFORE=1 AFTER=3 DELTA=2
+radix_prefix_cache.tokens_saved BEFORE=0 AFTER=0 DELTA=0
+radix_prefix_cache.unique_kv_pages BEFORE=0 AFTER=2 DELTA=2
+radix_prefix_cache.unique_ram_mib BEFORE=0 AFTER=97.95 DELTA=97.95
+requests_total BEFORE=0 AFTER=1 DELTA=1
+speculative.accepted BEFORE=0 AFTER=61 DELTA=61
+speculative.avg_tokens_per_round BEFORE=0 AFTER=2.694 DELTA=2.694
+speculative.branch_b_wins BEFORE=0 AFTER=0 DELTA=0
+speculative.drafted BEFORE=0 AFTER=101 DELTA=101
+speculative.enabled BEFORE=1 AFTER=1 DELTA=0
+speculative.grammar_forced_tokens BEFORE=0 AFTER=0 DELTA=0
+speculative.rounds BEFORE=0 AFTER=36 DELTA=36
+tokens_processed BEFORE=0 AFTER=178 DELTA=178
+NEW_FIELD=prefix_cache_hit_ratio VALUE=0
+REQUIRED_METRICS_PRESENT=PASS
+API_CONTEXT_16K=PASS
+DFLASH_RUNTIME_ENABLED=PASS
+CUDA_HEALTH=PASS
+REQUESTS_DELTA=1
+TOKENS_PROCESSED_DELTA=178
+DFLASH_ACCEPTED_DELTA=61
+DFLASH_DRAFTED_DELTA=101
+DFLASH_ROUNDS_DELTA=36
+DFLASH_ACCEPTANCE_PERCENT=60.3960
+KV_PAGE_TOKENS=1024
+KV_VRAM_CAP_PAGES=16
+KV_VRAM_CAP_TOKENS=16384
+KV_SPILL_PAGES_BEFORE=0
+KV_SPILL_PAGES_AFTER=0
+
+=== API USAGE ===
 PROMPT_TOKENS=33
 COMPLETION_TOKENS=97
 TOTAL_TOKENS=130
-API_INFERENCE_RESPONSE=PASS
-HTTP_METRICS_AFTER=PASS
-METRICS_BEFORE_FORMAT=JSON
-METRICS_BEFORE_FIELDS=45
-METRIC_FIELD=active_expert_slots
-METRIC_FIELD=capabilities.kv_page_tokens
-METRIC_FIELD=capabilities.kv_vram_cap_pages
-METRIC_FIELD=capabilities.version
-METRIC_FIELD=cuda_healthy
-METRIC_FIELD=current_pos
-METRIC_FIELD=expert_cache.decode_hit_rate_pct
-METRIC_FIELD=expert_cache.decode_hits
-METRIC_FIELD=expert_cache.decode_misses
-METRIC_FIELD=expert_cache.hit_rate_pct
-METRIC_FIELD=expert_cache.hits
-METRIC_FIELD=expert_cache.misses
-METRIC_FIELD=host_pin_ratio
-METRIC_FIELD=kv_spill_pages
-METRIC_FIELD=kv_vram_cap_pages
-METRIC_FIELD=max_ctx
-METRIC_FIELD=radix_prefix_cache.checkpoints
-METRIC_FIELD=radix_prefix_cache.dedup_saved_mib
-METRIC_FIELD=radix_prefix_cache.disk_budget_mib
-METRIC_FIELD=radix_prefix_cache.disk_checkpoints
-METRIC_FIELD=radix_prefix_cache.disk_corrupt_deleted
-METRIC_FIELD=radix_prefix_cache.disk_enabled
-METRIC_FIELD=radix_prefix_cache.disk_evictions
-METRIC_FIELD=radix_prefix_cache.disk_hits
-METRIC_FIELD=radix_prefix_cache.disk_mib
-METRIC_FIELD=radix_prefix_cache.disk_saves
-METRIC_FIELD=radix_prefix_cache.disk_skipped_low_space
-METRIC_FIELD=radix_prefix_cache.evictions
-METRIC_FIELD=radix_prefix_cache.hits
-METRIC_FIELD=radix_prefix_cache.logical_kv_pages
-METRIC_FIELD=radix_prefix_cache.logical_ram_mib
-METRIC_FIELD=radix_prefix_cache.misses
-METRIC_FIELD=radix_prefix_cache.nodes
-METRIC_FIELD=radix_prefix_cache.tokens_saved
-METRIC_FIELD=radix_prefix_cache.unique_kv_pages
-METRIC_FIELD=radix_prefix_cache.unique_ram_mib
-METRIC_FIELD=requests_total
-METRIC_FIELD=speculative.accepted
-METRIC_FIELD=speculative.avg_tokens_per_round
-METRIC_FIELD=speculative.branch_b_wins
-METRIC_FIELD=speculative.drafted
-METRIC_FIELD=speculative.enabled
-METRIC_FIELD=speculative.grammar_forced_tokens
-METRIC_FIELD=speculative.rounds
-METRIC_FIELD=tokens_processed
-METRICS_AFTER_FORMAT=JSON
-METRICS_AFTER_FIELDS=46
-METRIC_FIELD=active_expert_slots
-METRIC_FIELD=capabilities.kv_page_tokens
-METRIC_FIELD=capabilities.kv_vram_cap_pages
-METRIC_FIELD=capabilities.version
-METRIC_FIELD=cuda_healthy
-METRIC_FIELD=current_pos
-METRIC_FIELD=expert_cache.decode_hit_rate_pct
-METRIC_FIELD=expert_cache.decode_hits
-METRIC_FIELD=expert_cache.decode_misses
-METRIC_FIELD=expert_cache.hit_rate_pct
-METRIC_FIELD=expert_cache.hits
-METRIC_FIELD=expert_cache.misses
-METRIC_FIELD=host_pin_ratio
-METRIC_FIELD=kv_spill_pages
-METRIC_FIELD=kv_vram_cap_pages
-METRIC_FIELD=max_ctx
-METRIC_FIELD=prefix_cache_hit_ratio
-METRIC_FIELD=radix_prefix_cache.checkpoints
-METRIC_FIELD=radix_prefix_cache.dedup_saved_mib
-METRIC_FIELD=radix_prefix_cache.disk_budget_mib
-METRIC_FIELD=radix_prefix_cache.disk_checkpoints
-METRIC_FIELD=radix_prefix_cache.disk_corrupt_deleted
-METRIC_FIELD=radix_prefix_cache.disk_enabled
-METRIC_FIELD=radix_prefix_cache.disk_evictions
-METRIC_FIELD=radix_prefix_cache.disk_hits
-METRIC_FIELD=radix_prefix_cache.disk_mib
-METRIC_FIELD=radix_prefix_cache.disk_saves
-METRIC_FIELD=radix_prefix_cache.disk_skipped_low_space
-METRIC_FIELD=radix_prefix_cache.evictions
-METRIC_FIELD=radix_prefix_cache.hits
-METRIC_FIELD=radix_prefix_cache.logical_kv_pages
-METRIC_FIELD=radix_prefix_cache.logical_ram_mib
-METRIC_FIELD=radix_prefix_cache.misses
-METRIC_FIELD=radix_prefix_cache.nodes
-METRIC_FIELD=radix_prefix_cache.tokens_saved
-METRIC_FIELD=radix_prefix_cache.unique_kv_pages
-METRIC_FIELD=radix_prefix_cache.unique_ram_mib
-METRIC_FIELD=requests_total
-METRIC_FIELD=speculative.accepted
-METRIC_FIELD=speculative.avg_tokens_per_round
-METRIC_FIELD=speculative.branch_b_wins
-METRIC_FIELD=speculative.drafted
-METRIC_FIELD=speculative.enabled
-METRIC_FIELD=speculative.grammar_forced_tokens
-METRIC_FIELD=speculative.rounds
-METRIC_FIELD=tokens_processed
-CONTROLLED_SHUTDOWN=PASS
-PROCESS_GROUP_CLEANUP=PASS
+CHAT_MARKER=PASS
+
+=== EXTERNAL TELEMETRY ===
 TELEMETRY_SAMPLES=21
-TELEMETRY_CAPTURE=PASS
-TEMPORARY_UNIT_REMOVED=PASS
-GPU_FINAL_TOTAL_MIB=8151
-GPU_FINAL_USED_MIB=2
-GPU_FINAL_TEMP_C=42
-GPU_RESOURCE_RELEASE=PASS
+GPU_TOTAL_MIB_MIN=8151.0000
+GPU_TOTAL_MIB_MAX=8151.0000
+GPU_TOTAL_MIB_MEAN=8151.0000
+GPU_USED_MIB_MIN=2.0000
+GPU_USED_MIB_MAX=7646.0000
+GPU_USED_MIB_MEAN=3837.4286
+GPU_TEMP_C_MIN=40.0000
+GPU_TEMP_C_MAX=46.0000
+GPU_TEMP_C_MEAN=41.2857
+RAM_AVAILABLE_MIB_MIN=10077.3398
+RAM_AVAILABLE_MIB_MAX=30293.2773
+RAM_AVAILABLE_MIB_MEAN=17825.8419
+DISK_FREE_GIB_MIN=785.1352
+DISK_FREE_GIB_MAX=785.1352
+DISK_FREE_GIB_MEAN=785.1352
+TELEMETRY_SAFETY_THRESHOLDS=PASS
+CONTROLLED_SHUTDOWN=PASS
+NATIVE_METRICS_ANALYSIS=PASS
+LONG_CONTEXT_TELEMETRY=PENDING
+NVME_PLACEMENT_PROVEN=0
+55c0b3f14b9c3ed5d11c3c3e57048fcdae3ffd20055abb924efc8d1cb7adf559  SHA256SUMS
+ANALYSIS_ARTIFACT_INTEGRITY=PASS
 EXCLUSIVE_GATE=PASS
-d160ffdd212cc2d98368704d4cd3948dbe004e8c97e4b520263db3fe5bf7d0a7  SHA256SUMS
-SESSION_ARTIFACT_INTEGRITY=PASS
 ENGINE_SOURCE_UNCHANGED=PASS
-ENGINE_BINARY_UNCHANGED=PASS
-API_RUNTIME_QUALIFICATION=PASS
-API_START_REQUESTED=1
-API_PORT_CLOSED=PASS
-LLAMA_CPP_EXCLUSIVE_STATE=PASS
+REFERENCE_SESSION_UNCHANGED=PASS
+LLAMA_CPP_ACTIVE=0
+LLAMA_CPP_ENABLED=0
+API_METRICS_QUALIFICATION=PASS
 EXIT_CODE=0
 ENGINE_MODIFIED=0
+NEW_API_START=0
+NEW_INFERENCE_STARTED=0
 LLAMA_CPP_START_REQUESTED=0
 TRAINING_STARTED=0
 V87_STARTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=ANALYZE_NATIVE_API_METRICS
+NEXT_ACTION=QUALIFY_LONG_CONTEXT_API_TELEMETRY
