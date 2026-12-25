@@ -1,6 +1,6 @@
 # Resume checkpoint - 2026-12-25
 
-Series 06 and 07A performance review complete with scientific reservations. No further inference authorized by this documentation update.
+Series 06, 07A and 07B review complete with scientific reservations; 07B documentation synchronization pending. No further inference authorized by this documentation update.
 
 FHC2 root; repository /root/GitHub-KUZ-TENSA/KUZ-TENSA; runtime /opt/KUZ-TENSA; upstream commit 77dec51a85e1c1587d9c4db0708aba0745175ed7. RTX 5060 Laptop 8151 MiB, 32 GB RAM, CUDA toolkit 13.2.86, driver 580.178.04. Models Qwen4-35B-A3B-NVFP4 and DFlash2, locally verified 41-file manifest /opt/KUZ-TENSA/logs/model-sha256-JYPal5. Exact HF revisions still to record.
 
@@ -23,9 +23,40 @@ Eight successful runs (A/B/B/A/A/B/B/A), A=OFF, B=ON. Same binary, model, 107 pr
 
 Native paired percentage statistic: +102.74%; aggregate decode time reduction 50.29%. DFlash2: 4179 rounds, 4006 accepted / 9941 drafted tokens (40.30%), 1.959 output tokens/round, 16.568 ms/round. Acceptance ranged 34.2-45.1%. Production restoration and HTTP health PASS. Performance qualification PASS for this workload; scientific qualification PARTIAL. Output equivalence, strict determinism, energy, A/A noise and multi-prompt generalization untested. OS cache not purged; temperature and power sampled before/after, not continuously. No universal speedup claim.
 
-Resume: verify clean local main, fast-forward documentation, verify remote sync and publish final receipt. Then prepare 07B read-only KV INT8/INT4 preflight; await explicit authorization before GPU inference or production service stop. Marker detector implementation remains pending.
+## KV INT8/INT4 qualification (07B, 2026-12-25)
 
-Then 07B-E controlled benchmarks, 08A-B isolated API port 8087 and SSE/tool calls, 09 stability, 10 report, 11 locked integration decision. No training, V87, global package/driver/CUDA changes or production integration. Reference scripts not independently tested. No raw logs in Git.
+ABBAABBA, four runs per requested KV mode, DFlash2 ON, same binary/model/prompt (107 tokens), 2048 generated tokens/run, context 16384, seed 42, temperature 0, effort low, frozen expert profile, persistent prefix cache disabled. All eight runs exit 0.
+
+| Metric | INT8 | INT4 |
+|---|---:|---:|
+| Median decode (tok/s) | 115.97 | 115.78 |
+| Aggregate decode (tok/s) | 118.18 | 120.93 |
+| Decode range (tok/s) | 114.46-127.16 | 111.60-146.27 |
+| Total decode time (s) | 69.320 | 67.741 |
+| Median prefill (ms) | 610 | 610 |
+| Median expert cache hit (%) | 92.6 | 93.1 |
+
+Native paired median percentage -1.12%; aggregate throughput +2.33%. No systematic INT4 speed advantage established. Peak 146.27 tok/s is a single observation (55.3% speculative acceptance, 2.66 tokens/round), not nominal throughput. Global GPU telemetry (521 samples, 500 ms interval): peak used VRAM 7646 MiB, minimum free 61 MiB, peak temperature 61 C, peak power 50.38 W, PCIe Gen4 x4 maximum. No per-mode VRAM attribution. Theoretical KV page size 10.63 vs 5.94 MiB per 1024 tokens (44.12% reduction); not measured global VRAM savings.
+
+KLD level 1: same prompt file, DFlash2 absent, INT8 comparative reference (not full-precision ground truth), INT4 candidate, 85 rows each, vocabulary 248320, FP32, zero nonfinite values, matching dimensions. Expected 107 rows from generate was not met; chat formatting difference is plausible but not proven. Source confirms KV flag propagation to engine init; runtime KV markers absent, kernel-level activation not directly instrumented.
+
+| Metric | Observed | Predeclared gate | Result |
+|---|---:|---:|---|
+| Mean KL | 0.030781454 | <=0.025 | FAIL |
+| P95 KL | 0.104531391 | <=0.100 | FAIL |
+| Max KL | 0.514239448 | <=0.500 | FAIL |
+| Top-1 agreement (%) | 94.117647 | >=90 | PASS |
+| Gold top-1 in candidate top-5 (%) | 100 | >=98 | PASS |
+
+Native eval_kld.py exit 1, reported limit 0.025. Export and calculation PASS; numerical gate FAIL on this sample, scientific qualification PARTIAL. Keep INT8 + DFlash2 ON, context 16384 as experimental reference. KLD level 2 deferred by operator; no general rejection of INT4 for long contexts. Production restoration and HTTP health PASS. No training, V87 or integration authorized.
+
+Evidence: benchmark JSON SHA-256 28596afb3db6db4f6266e54ee54bac06c2751c3efb11a2284c95d55ca8399516; GPU CSV SHA-256 9278ee6b73c7a457f8599a288dade9362de8751549d798006e93d009f1bd01c7; KLD result SHA-256 611fab33e029f4331bb0f95e8b7662687359912b18cec8dc08f999084acbab5e; per-row KLD SHA-256 9c2ce3fcafd01c9844b048801b85ec1ec89f2201ab6b6222b1cd3d9f49ccc4d7. GOGIT receipts 07B-04 (15:01:17Z), 07B-05B (15:10:52Z), 07B-05C (15:13:11Z). Raw artifacts remain local.
+
+07B local benchmark directory: /opt/KUZ-TENSA/logs/20261225T145603Z-07B-03-MtKRDM. KLD directory: /opt/KUZ-TENSA/logs/20261225T151025Z-07B-05B-K4rjoj. Documentation backup: /root/KUZ-TENSA-backups/20261225T151830Z-07B-06-t7pUa4; base 9f1480c373f912ff3a9287b05499f29e5de07503.
+
+Resume: verify clean local main, fast-forward documentation, verify remote sync and publish final receipt. Then prepare 07C read-only context preflight; await explicit authorization before GPU inference or production service stop. Marker detector implementation remains pending.
+
+Then 07C-E controlled benchmarks, 08A-B isolated API port 8087 and SSE/tool calls, 09 stability, 10 report, 11 locked integration decision. No training, V87, global package/driver/CUDA changes or production integration. Reference scripts not independently tested. No raw logs in Git.
 
 ---
 
