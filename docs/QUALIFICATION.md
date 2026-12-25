@@ -31,6 +31,12 @@
 | 07A-05 | JSON and backup integrity PASS; 16384 generated tokens |
 | 07A-06A | Five documentation files backed up and SHA-256 verified |
 
+| 07A-06C | Documentation synchronized, final receipt PASS |
+| 07B-01/02 | KV preflight and isolated NumPy 2.5.5 qualification PASS |
+| 07B-03/04 | Eight ABBA runs and telemetry integrity PASS |
+| 07B-05A/B/C | KLD preflight, exports and source review PASS; numerical gate FAIL |
+| 07B-06A | Five documentation files backed up and SHA-256 verified |
+
 ## Controlled DFlash2 ABBA benchmark (07A, 2026-12-25)
 
 Eight successful runs (A/B/B/A/A/B/B/A), A=OFF, B=ON. Same binary, model, 107 prompt tokens, 2048 generated tokens per run, context 16384, KV INT8, seed 42, temperature 0, effort low. Native bench_ab.py, no profiling, frozen expert profile copied per run, persistent prefix cache disabled.
@@ -60,6 +66,35 @@ Model manifest SHA-256: f5cd375fd108558bdde960ca2b00ce78bdfcb2de15b615d94d643aab
 First inference log SHA-256: d3376193e047c65e597a846f7d31afd65c21498e394f1f4db67bdc31bd3ffe48.
 
 Evidence: Git history of reports/terminal/latest.txt and operator-provided 06C terminal output. Raw logs remain local. Historical hashes identify original artifacts, not future builds.
+
+## KV INT8/INT4 qualification (07B, 2026-12-25)
+
+ABBAABBA, four runs per requested KV mode, DFlash2 ON, same binary/model/prompt (107 tokens), 2048 generated tokens/run, context 16384, seed 42, temperature 0, effort low, frozen expert profile, persistent prefix cache disabled. All eight runs exit 0.
+
+| Metric | INT8 | INT4 |
+|---|---:|---:|
+| Median decode (tok/s) | 115.97 | 115.78 |
+| Aggregate decode (tok/s) | 118.18 | 120.93 |
+| Decode range (tok/s) | 114.46-127.16 | 111.60-146.27 |
+| Total decode time (s) | 69.320 | 67.741 |
+| Median prefill (ms) | 610 | 610 |
+| Median expert cache hit (%) | 92.6 | 93.1 |
+
+Native paired median percentage -1.12%; aggregate throughput +2.33%. No systematic INT4 speed advantage established. Peak 146.27 tok/s is a single observation (55.3% speculative acceptance, 2.66 tokens/round), not nominal throughput. Global GPU telemetry (521 samples, 500 ms interval): peak used VRAM 7646 MiB, minimum free 61 MiB, peak temperature 61 C, peak power 50.38 W, PCIe Gen4 x4 maximum. No per-mode VRAM attribution. Theoretical KV page size 10.63 vs 5.94 MiB per 1024 tokens (44.12% reduction); not measured global VRAM savings.
+
+KLD level 1: same prompt file, DFlash2 absent, INT8 comparative reference (not full-precision ground truth), INT4 candidate, 85 rows each, vocabulary 248320, FP32, zero nonfinite values, matching dimensions. Expected 107 rows from generate was not met; chat formatting difference is plausible but not proven. Source confirms KV flag propagation to engine init; runtime KV markers absent, kernel-level activation not directly instrumented.
+
+| Metric | Observed | Predeclared gate | Result |
+|---|---:|---:|---|
+| Mean KL | 0.030781454 | <=0.025 | FAIL |
+| P95 KL | 0.104531391 | <=0.100 | FAIL |
+| Max KL | 0.514239448 | <=0.500 | FAIL |
+| Top-1 agreement (%) | 94.117647 | >=90 | PASS |
+| Gold top-1 in candidate top-5 (%) | 100 | >=98 | PASS |
+
+Native eval_kld.py exit 1, reported limit 0.025. Export and calculation PASS; numerical gate FAIL on this sample, scientific qualification PARTIAL. Keep INT8 + DFlash2 ON, context 16384 as experimental reference. KLD level 2 deferred by operator; no general rejection of INT4 for long contexts. Production restoration and HTTP health PASS. No training, V87 or integration authorized.
+
+Evidence: benchmark JSON SHA-256 28596afb3db6db4f6266e54ee54bac06c2751c3efb11a2284c95d55ca8399516; GPU CSV SHA-256 9278ee6b73c7a457f8599a288dade9362de8751549d798006e93d009f1bd01c7; KLD result SHA-256 611fab33e029f4331bb0f95e8b7662687359912b18cec8dc08f999084acbab5e; per-row KLD SHA-256 9c2ce3fcafd01c9844b048801b85ec1ec89f2201ab6b6222b1cd3d9f49ccc4d7. GOGIT receipts 07B-04 (15:01:17Z), 07B-05B (15:10:52Z), 07B-05C (15:13:11Z). Raw artifacts remain local.
 
 **THE KUZ NETWORK**
 
