@@ -1,32 +1,320 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T14:46:22Z
-SOURCE_COMMIT=a2813ca55b18ee4a7436e08730fae05d4d08f761
+TIMESTAMP_UTC=2026-12-25T14:47:13Z
+SOURCE_COMMIT=ef74da9dfd64ce1200237154dc7c92851e555d87
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-07A-06C-DOCUMENTATION-FINAL
-BACKUP_PATH=/root/KUZ-TENSA-backups/20261225T144348Z-07A-06-H3Nibk
-BACKUP_INTEGRITY=PASS
-DOCUMENTATION_FILES=5
-DOCUMENTATION_INTEGRITY=PASS
-DOCUMENTATION_PUBLICATION=PASS
-DOCUMENTATION_COMMIT=a2813ca55b18ee4a7436e08730fae05d4d08f761
-REMOTE_SYNC=PASS
-BENCHMARK_RUNS=8
-TOTAL_GENERATED_TOKENS=16384
-DFLASH2_OFF_MEDIAN_TPS=58.68
-DFLASH2_ON_MEDIAN_TPS=119.765
-PAIRED_GAIN_PERCENT=102.7385
-DECODE_TIME_REDUCTION_PERCENT=50.29
-DFLASH2_PERFORMANCE_QUALIFICATION=PASS
-SCIENTIFIC_QUALIFICATION=PARTIAL
-LLAMA_CPP_SERVICE=PASS
-LLAMA_CPP_HTTP_HEALTH=PASS
+STEP_ID=KUZ-TENSA-07B-01-KV-PREFLIGHT
+=== GIT ===
+## main...origin/main
+ef74da9dfd64ce1200237154dc7c92851e555d87
+=== UPSTREAM INTEGRITY ===
+/opt/KUZ-TENSA/extensa/build/extensa: Réussi
+=== KV IMPLEMENTATION ===
+src/core/radix_prefix_cache.cpp:149:    uint32_t kv_mode;
+src/core/radix_prefix_cache.cpp:246:    if (h.kv_mode != ctx.kv_mode) {
+src/core/radix_prefix_cache.cpp:247:        why = "kv_mode mismatch";
+src/core/radix_prefix_cache.cpp:856:                  ctx_.kv_mode,
+src/core/radix_prefix_cache.cpp:1447:    hdr.kv_mode = ctx_.kv_mode;
+src/core/radix_prefix_cache.cpp:1790:    hdr.kv_mode = ctx_.kv_mode;
+src/core/radix_prefix_cache.cpp:2283:        auto pg = std::make_shared<std::vector<uint8_t>>(static_cast<size_t>(h.kv_page_bytes));
+src/core/radix_prefix_cache.cpp:2354:        auto pg = std::make_shared<std::vector<uint8_t>>(static_cast<size_t>(h.kv_page_bytes));
+src/core/radix_prefix_cache.cpp:2400:        auto pg = std::make_shared<std::vector<uint8_t>>(static_cast<size_t>(h.kv_page_bytes));
+src/main.cpp:109:        "  extensa inspect     <model_dir> [--ctx N] [--kv-mode auto|int8|int4]\n"
+src/main.cpp:111:        "  extensa load-test   <model_dir> [--lora <lora_dir>] [--lora-scale F] [--ctx N] [--kv-mode auto|int8|int4] [--buffered-ple|--direct-ple]\n"
+src/main.cpp:115:        "                      [--ctx N] [--kv-mode auto|int8|int4] [--vram-headroom MiB] [--ple-cache-mb N] [--buffered-ple|--direct-ple] [--raw] [--profile]\n"
+src/main.cpp:119:        "                      [--lora <lora_dir>] [--lora-scale F] [--ctx N] [--kv-mode auto|int8|int4] [--ple-cache-mb N] [--rows-from N]\n"
+src/main.cpp:123:        "                      [--temp F] [--top-p F] [--top-k N] [--ctx N] [--kv-mode auto|int8|int4] [--vram-headroom MiB] [--ple-cache-mb N] [--effort LEVEL] [--buffered-ple|--direct-ple]\n"
+src/main.cpp:128:        "  qwen4_moe defaults: --kv-mode auto picks int4 on <= 10 GiB GPUs at --ctx >= 32768 (else int8); serve enables a\n"
+src/main.cpp:213:        "--prefix-cache-dir", "--prefix-cache-disk-mib", "--kv-mode", "--json-schema", "--rows-from",
+src/main.cpp:549:                       bool kv_mode_explicit,
+src/main.cpp:643:    const auto kv_sel = auto_select_kv_mode(kv_mode_explicit, q4_kv, dev.vram_total_bytes, ctx_tokens);
+src/main.cpp:648:                     "[extensa] auto-config: kv_mode=int4 (VRAM %.1f GiB <= 10 GiB, ctx=%u >= %u; override with --kv-mode int8)\n",
+src/main.cpp:707:                 warm_loaded, warm_sec, eng.q4_kv() ? "INT4" : "INT8", w.lora_loaded ? " [LoRA ON]" : "",
+src/main.cpp:1033:                    bool kv_mode_explicit,
+src/main.cpp:1098:    bool kv_auto_resolved = kv_mode_explicit;
+src/main.cpp:1135:                auto_select_kv_mode(/*kv_mode_explicit=*/false, eff_q4_kv, dev.vram_total_bytes, ctx_tokens);
+src/main.cpp:1140:                             "[extensa] auto-config: kv_mode=int4 (VRAM %.1f GiB <= 10 GiB, ctx=%u >= %u; override with --kv-mode int8)\n",
+src/main.cpp:1191:                     warm_loaded, warm_sec, eng->q4_kv() ? "INT4" : "INT8", w->lora_loaded ? " [LoRA ON]" : "",
+src/main.cpp:1436:    bool kv_mode_explicit = false;
+src/main.cpp:1600:        } else if (a == "--kv-mode" && i + 1 < argc) {
+src/main.cpp:1604:                kv_mode_explicit = true;
+src/main.cpp:1607:                kv_mode_explicit = true;
+src/main.cpp:1610:                kv_mode_explicit = false;
+src/main.cpp:1612:                std::fprintf(stderr, "invalid --kv-mode '%s' (expected 'auto', 'int8', or 'int4')\n", mode.c_str());
+src/main.cpp:1700:    (void) kv_mode_explicit;
+src/main.cpp:1789:                                      pretokenized_ids, image_paths, effort, ctx_tokens, q4_kv, kv_mode_explicit,
+src/main.cpp:1808:                                   ctx_tokens, q4_kv, kv_mode_explicit, direct_ple, vram_headroom_mib, ple_cache_mb,
+src/models/qwen4_moe/config.cpp:100:    // Keep dense weights at >= 6-8 bits (Q6_32 / MXFP8 / FP8) by default so INT8 KV passes
+src/models/qwen4_moe/config.cpp:101:    // the v1.0.0 KLD <= 0.025 gate across dense and sparse positions (and INT4 KV passes the
+src/models/qwen4_moe/config.cpp:189:    // and shrinks DFlash2 KV ring BF16 -> INT8 (-5.16 MiB) = -23.54 MiB total.
+src/models/qwen4_moe/config.cpp:261:                p.ctx_tokens / 1024, p.q4_kv ? "INT4 elastic" : "INT8 elastic", mib(p.qsa_kv_vram_bytes),
+src/models/qwen4_moe/dflash2.cpp:697:    kv_ring_int8_ = false;
+src/models/qwen4_moe/dflash2.cpp:1086:    // 3. Allocate runtime VRAM (sliding-window INT8 or BF16 KV ring + taps + block activations)
+src/models/qwen4_moe/dflash2.cpp:1087:    //    INT8 KV ring is default when vram_reclaim_enabled() is active (~49% smaller ring, -5.16 MiB).
+src/models/qwen4_moe/dflash2.cpp:1088:    kv_ring_int8_ = df2_kv_int8_enabled();
+src/models/qwen4_moe/dflash2.cpp:1090:    const uint64_t ring_plane = kv_ring_int8_
+src/models/qwen4_moe/dflash2.cpp:1091:        ? (static_cast<uint64_t>(ring_cap_) * KV * sizeof(int8_t))
+src/models/qwen4_moe/dflash2.cpp:1093:    const uint64_t scale_plane = kv_ring_int8_
+src/models/qwen4_moe/dflash2.cpp:1097:                                (align_up(ring_plane, 256) + (kv_ring_int8_ ? align_up(scale_plane, 256) : 0ull));
+src/models/qwen4_moe/dflash2.cpp:1109:        if (kv_ring_int8_) {
+src/models/qwen4_moe/dflash2_ops.cu:1289:        // Cooperative BF16/INT8 -> FP16 load of 16 KV tokens by 128 threads (4 tokens per warp, 4 dims per lane).
+src/models/qwen4_moe/dflash2_ops.cu:4384:df2_nvfp4_qkv_fused_f16in_kernel(const uint8_t* __restrict__ q_data,
+src/models/qwen4_moe/dflash2_ops.cu:4388:                                 const uint8_t* __restrict__ kv_data,
+src/models/qwen4_moe/dflash2_ops.cu:4389:                                 const uint8_t* __restrict__ kv_gsc,
+src/models/qwen4_moe/dflash2_ops.cu:4400:    const uint8_t* w_data = is_q ? q_data : kv_data;
+src/models/qwen4_moe/dflash2_ops.cu:4401:    const uint8_t* w_gsc = is_q ? q_gsc : kv_gsc;
+src/models/qwen4_moe/engine_cache.cpp:63:                               uint32_t kv_mode,
+src/models/qwen4_moe/engine_cache.cpp:69:                  static_cast<unsigned int>(kv_mode),
+src/models/qwen4_moe/engine_cache.cpp:147:                                    uint32_t kv_mode) const {
+src/models/qwen4_moe/engine_cache.cpp:150:    const std::string final_path = logit_sidecar_path(dir, fingerprint, kv_mode, h, tokens.size());
+src/models/qwen4_moe/engine_cache.cpp:155:    csum.update_pod(kv_mode);
+src/models/qwen4_moe/engine_cache.cpp:170:    ofs.write(reinterpret_cast<const char*>(&kv_mode), sizeof(kv_mode));
+src/models/qwen4_moe/engine_cache.cpp:198:                                      uint32_t kv_mode) const {
+src/models/qwen4_moe/engine_cache.cpp:202:    const std::string path = logit_sidecar_path(dir, fingerprint, kv_mode, h, tokens.size());
+src/models/qwen4_moe/engine_cache.cpp:208:    uint32_t file_kv_mode = 0u, tok_cnt = 0u, voc_cnt = 0u;
+src/models/qwen4_moe/engine_cache.cpp:211:    ifs.read(reinterpret_cast<char*>(&file_kv_mode), sizeof(file_kv_mode));
+src/models/qwen4_moe/engine_cache.cpp:216:    if (!ifs || std::memcmp(magic, "EXLG0002", 8) != 0 || file_fp != fingerprint || file_kv_mode != kv_mode ||
+src/models/qwen4_moe/engine_cache.cpp:234:    csum.update_pod(file_kv_mode);
+src/models/qwen4_moe/engine_cache.cpp:250:    disk_cache_kv_mode_ = 0u;
+src/models/qwen4_moe/engine_cache.cpp:257:    ctx.kv_mode = (q4_kv_ ? 1u : 0u) | (gdn_state_fp16_ ? 0x100u : 0u);
+src/models/qwen4_moe/engine_cache.cpp:265:    disk_cache_kv_mode_ = ctx.kv_mode;
+src/models/qwen4_moe/engine_cache.cpp:319:                                                        disk_cache_kv_mode_);
+src/models/qwen4_moe/engine_cache.cpp:532:                    const uint8_t* src_idx = kv_pages_[p].idx_vram_ptr + static_cast<size_t>(ql) * idx_layer_stride;
+src/models/qwen4_moe/engine_cache.cpp:537:                const auto* idx_src = static_cast<const uint8_t*>(kv_pages_[p].idx_host_ptr);
+src/models/qwen4_moe/engine_cache.cpp:689:                    const uint8_t* src_idx = kv_pages_[p].idx_vram_ptr + static_cast<size_t>(ql) * idx_layer_stride;
+src/models/qwen4_moe/engine_cache.cpp:694:                const auto* idx_src = static_cast<const uint8_t*>(kv_pages_[p].idx_host_ptr);
+src/models/qwen4_moe/engine_cache.cpp:907:        const uint8_t* page_src = cp.kv_page_data[p]->data();
+src/models/qwen4_moe/engine_cache.cpp:917:                    uint8_t* dst_idx = kv_pages_[p].idx_vram_ptr + static_cast<size_t>(ql) * idx_layer_stride;
+src/models/qwen4_moe/engine_cache.cpp:921:                auto* idx_dst = static_cast<uint8_t*>(kv_pages_[p].idx_host_ptr);
+src/models/qwen4_moe/engine_decode.cpp:764:            // QSA (lossless INT8 KV cache + exact MQA sparse indexer past 2048 tokens)
+src/models/qwen4_moe/engine_init.cpp:614:    d_kv_page_ptrs_ = static_cast<uint8_t**>(runtime_vram_.alloc(static_cast<uint64_t>(max_kv_pages_) * sizeof(uint8_t*), 256));
+src/models/qwen4_moe/engine_init.cpp:615:    d_idx_page_ptrs_ = static_cast<uint8_t**>(runtime_vram_.alloc(static_cast<uint64_t>(max_kv_pages_) * sizeof(uint8_t*), 256));
+src/models/qwen4_moe/engine_init.cpp:624:        // - On 8-16 GB cards, allow ~10% of expert pool (~38K INT8 / ~66K INT4 on 8 GB) for hot VRAM KV
+src/models/qwen4_moe/engine_init.cpp:875:    h_kv_page_ptrs_ = reinterpret_cast<uint8_t**>(hb + 792576);                         // up to 1024 page ptrs (8192 B)
+src/models/qwen4_moe/engine_init.cpp:1456:                               static_cast<uint64_t>(allocated_kv_pages_) * sizeof(uint8_t*), stream_, err);
+src/models/qwen4_moe/engine_init.cpp:1459:bool Qwen4Engine::read_live_kv_page(uint32_t page_idx, uint8_t* dst, std::string& err) {
+src/models/qwen4_moe/engine_init.cpp:1500:bool Qwen4Engine::write_live_kv_page(uint32_t page_idx, const uint8_t* src, std::string& err) {
+src/models/qwen4_moe/engine_init.cpp:1729:                                   static_cast<uint64_t>(allocated_kv_pages_) * sizeof(uint8_t*), stream_, ignore_err);
+src/models/qwen4_moe/engine_init.cpp:1731:                                   static_cast<uint64_t>(allocated_kv_pages_) * sizeof(uint8_t*), stream_, ignore_err);
+src/models/qwen4_moe/engine_init.cpp:1868:                            const uint8_t* src_idx = kv_pages_[cold].dev_ptr +
+src/models/qwen4_moe/engine_init.cpp:1881:                            const uint8_t* src_idx = kv_pages_[cold].dev_ptr +
+src/models/qwen4_moe/engine_init.cpp:1903:                    uint8_t* reused_vram = kv_pages_[cold].dev_ptr;
+src/models/qwen4_moe/engine_init.cpp:1940:                            const uint8_t* src_idx = kv_pages_[cold].dev_ptr +
+src/models/qwen4_moe/engine_init.cpp:1956:                    uint8_t* reused_vram = kv_pages_[cold].dev_ptr;
+src/models/qwen4_moe/engine_init.cpp:1980:                             static_cast<uint64_t>(allocated_kv_pages_) * sizeof(uint8_t*), stream_, err)) {
+src/models/qwen4_moe/engine_init.cpp:1984:                             static_cast<uint64_t>(allocated_kv_pages_) * sizeof(uint8_t*), stream_, err)) {
+src/models/qwen4_moe/engine_prefill.cpp:71:// INT8-KV prefill attention: dedicated 2Q/CTA tensor-core kernel on sm_80+ (16+ token windows), otherwise the
+src/models/qwen4_moe/engine_prefill.cpp:72:// generic decode split-KV path (sm_61/sm_75, INT4 KV, tiny tails).
+src/models/qwen4_moe/engine_prefill.cpp:2043:                uint8_t* w_qkv = wp;                                                              // 16 MiB (8192 x 2048)
+src/models/qwen4_moe/engine_prefill_cache.cpp:229:                                                  disk_cache_kv_mode_)) {
+src/models/qwen4_moe/engine_prefill_cache.cpp:293:                                                   disk_cache_kv_mode_)) {
+src/models/qwen4_moe/engine_prefill_cache.cpp:326:                                                       disk_cache_kv_mode_)) {
+src/models/qwen4_moe/engine_prefill_cache.cpp:346:                                                   disk_cache_kv_mode_)) {
+src/models/qwen4_moe/ops_qsa_common.cuh:5:// Targets: sm_61/sm_75/sm_86/sm_89/sm_120a (INT4/INT8 KV and FP8/FP32 indexer modes).
+src/models/qwen4_moe/ops_qsa_common.cuh:135:__device__ __forceinline__ const uint8_t* kv_layer_page_ro(QsaKvView kv, uint32_t page_id) {
+src/models/qwen4_moe/ops_qsa_common.cuh:138:__device__ __forceinline__ uint8_t* kv_layer_page_rw(QsaKvView kv, uint32_t page_id) {
+src/models/qwen4_moe/ops_qsa_common.cuh:143:        const uint8_t* ip = kv.idx_pages[page_id];
+src/models/qwen4_moe/ops_qsa_common.cuh:152:        uint8_t* ip = kv.idx_pages[page_id];
+src/models/qwen4_moe/ops_qsa_common.cuh:159:__device__ __forceinline__ const uint8_t* kv_layer_idx_fp8_ro(QsaKvView kv, uint32_t page_id) {
+src/models/qwen4_moe/ops_qsa_common.cuh:161:        const uint8_t* ip = kv.idx_pages[page_id];
+src/models/qwen4_moe/ops_qsa_common.cuh:168:__device__ __forceinline__ uint8_t* kv_layer_idx_fp8_rw(QsaKvView kv, uint32_t page_id) {
+src/models/qwen4_moe/ops_qsa_common.cuh:170:        uint8_t* ip = kv.idx_pages[page_id];
+src/models/qwen4_moe/ops_qsa_decode.cu:5:// Targets: sm_61 INT8/scalar fallback and sm_75-sm_120a split-KV i4/i8/2tok (owns decode >48 KiB SMEM carveouts).
+src/models/qwen4_moe/ops_qsa_decode.cu:19:// Blocks h_q..h_q+h_kv-1: K RMSNorm + partial RoPE -> INT8 k_cache[pos, kh].
+src/models/qwen4_moe/ops_qsa_decode.cu:20:// Blocks h_q+h_kv..h_q+2*h_kv-1: V -> INT8 v_cache[pos, kh].
+src/models/qwen4_moe/ops_qsa_decode.cu:79:            uint8_t* pg = kv_layer_page_rw(kv, upos >> QsaKvView::kPageShift);
+src/models/qwen4_moe/ops_qsa_decode.cu:87:                                        reinterpret_cast<int8_t*>(pg + QsaKvView::kKDataOff) + row_idx * head_dim,
+src/models/qwen4_moe/ops_qsa_decode.cu:105:            uint8_t* pg = kv_layer_page_rw(kv, upos >> QsaKvView::kPageShift);
+src/models/qwen4_moe/ops_qsa_decode.cu:113:                                        reinterpret_cast<int8_t*>(pg + QsaKvView::kVDataOff) + row_idx * head_dim,
+src/models/qwen4_moe/ops_qsa_decode.cu:205:            uint8_t* pg = kv_layer_page_rw(kv, upos >> QsaKvView::kPageShift);
+src/models/qwen4_moe/ops_qsa_decode.cu:213:                                        reinterpret_cast<int8_t*>(pg + QsaKvView::kKDataOff) + row_idx * head_dim,
+src/models/qwen4_moe/ops_qsa_decode.cu:231:            uint8_t* pg = kv_layer_page_rw(kv, upos >> QsaKvView::kPageShift);
+src/models/qwen4_moe/ops_qsa_decode.cu:239:                                        reinterpret_cast<int8_t*>(pg + QsaKvView::kVDataOff) + row_idx * head_dim,
+src/models/qwen4_moe/ops_qsa_decode.cu:341:            uint8_t* pg = kv_layer_page_rw(kv, upos >> QsaKvView::kPageShift);
+src/models/qwen4_moe/ops_qsa_decode.cu:349:                                        reinterpret_cast<int8_t*>(pg + QsaKvView::kKDataOff) + row_idx * head_dim,
+src/models/qwen4_moe/ops_qsa_decode.cu:367:            uint8_t* pg = kv_layer_page_rw(kv, upos >> QsaKvView::kPageShift);
+src/models/qwen4_moe/ops_qsa_decode.cu:375:                                        reinterpret_cast<int8_t*>(pg + QsaKvView::kVDataOff) + row_idx * head_dim,
+src/models/qwen4_moe/ops_qsa_decode.cu:394:__global__ void qsa_compact_branch_b_kv_kernel(int8_t* __restrict__ k_cache,
+src/models/qwen4_moe/ops_qsa_decode.cu:418:            const uint8_t* spg = kv_layer_page_ro(kv, src_pos >> QsaKvView::kPageShift);
+src/models/qwen4_moe/ops_qsa_decode.cu:419:            uint8_t* dpg = kv_layer_page_rw(kv, dst_pos >> QsaKvView::kPageShift);
+src/models/qwen4_moe/ops_qsa_decode.cu:461:// High-throughput Warp-Parallel Split-KV online-softmax GQA decode over lossless INT8 KV cache
+src/models/qwen4_moe/ops_qsa_decode.cu:546:                const uint8_t* pg = kv_layer_page_ro(kv, ut >> QsaKvView::kPageShift);
+src/models/qwen4_moe/ops_qsa_decode.cu:589:                const uint8_t* pg = kv_layer_page_ro(kv, ut >> QsaKvView::kPageShift);
+src/models/qwen4_moe/ops_qsa_decode.cu:591:                k_row_ptr = reinterpret_cast<const int8_t*>(pg + QsaKvView::kKDataOff) + row_idx * head_dim;
+src/models/qwen4_moe/ops_qsa_decode.cu:593:                v_row_ptr = reinterpret_cast<const int8_t*>(pg + QsaKvView::kVDataOff) + row_idx * head_dim;
+src/models/qwen4_moe/ops_qsa_decode.cu:696:// Batched exact causal GQA decode over INT8 KV cache + fused sigmoid gate: Grid (h_q, batch), Block 256!
+src/models/qwen4_moe/ops_qsa_decode.cu:773:                const uint8_t* pg = kv_layer_page_ro(kv, ut >> QsaKvView::kPageShift);
+src/models/qwen4_moe/ops_qsa_decode.cu:816:                const uint8_t* pg = kv_layer_page_ro(kv, ut >> QsaKvView::kPageShift);
+src/models/qwen4_moe/ops_qsa_decode.cu:818:                k_row_ptr = reinterpret_cast<const int8_t*>(pg + QsaKvView::kKDataOff) + row_idx * head_dim;
+src/models/qwen4_moe/ops_qsa_decode.cu:820:                v_row_ptr = reinterpret_cast<const int8_t*>(pg + QsaKvView::kVDataOff) + row_idx * head_dim;
+src/models/qwen4_moe/ops_qsa_decode.cu:924:// Each thread holds 4 Q-heads sharing 1 KV head in registers -> 4x LESS L2/GDDR7 K/V traffic AND 4x fewer int8->f32 unpacks!
+src/models/qwen4_moe/ops_qsa_decode.cu:1011:            const uint8_t* pg = kv_layer_page_ro(kv, ut >> QsaKvView::kPageShift);
+src/models/qwen4_moe/ops_qsa_decode.cu:1013:            k_row_ptr = reinterpret_cast<const int8_t*>(pg + QsaKvView::kKDataOff) + row_idx * head_dim;
+src/models/qwen4_moe/ops_qsa_decode.cu:1015:            v_row_ptr = reinterpret_cast<const int8_t*>(pg + QsaKvView::kVDataOff) + row_idx * head_dim;
+src/models/qwen4_moe/ops_qsa_decode.cu:1215:            const uint8_t* pg = kv_layer_page_ro(kv, ut >> QsaKvView::kPageShift);
+src/models/qwen4_moe/ops_qsa_decode.cu:1217:            k_row_ptr = reinterpret_cast<const int8_t*>(pg + QsaKvView::kKDataOff) + row_idx * head_dim;
+src/models/qwen4_moe/ops_qsa_decode.cu:1219:            v_row_ptr = reinterpret_cast<const int8_t*>(pg + QsaKvView::kVDataOff) + row_idx * head_dim;
+src/models/qwen4_moe/ops_qsa_decode.cu:1356:// Unified Sparse + Dense Split-KV Tensor-Core Attention for Sign-Magnitude Group-32 INT4 KV!
+src/models/qwen4_moe/ops_qsa_decode.cu:1524:                    const uint8_t* pg = kv_layer_page_ro(kv, ut >> QsaKvView::kPageShift);
+src/models/qwen4_moe/ops_qsa_decode.cu:1596:                    const uint8_t* pg = kv_layer_page_ro(kv, ut >> QsaKvView::kPageShift);
+src/models/qwen4_moe/ops_qsa_decode.cu:1832:// Q4 KV loads, INT4->FP8 unpacks, __byte_perm V transposes, and QK/PV MMAs!). Exact per-token causal mask!
+src/models/qwen4_moe/ops_qsa_decode.cu:2009:                    const uint8_t* pg = kv_layer_page_ro(kv, ut >> QsaKvView::kPageShift);
+src/models/qwen4_moe/ops_qsa_decode.cu:2089:                    const uint8_t* pg = kv_layer_page_ro(kv, ut >> QsaKvView::kPageShift);
+src/models/qwen4_moe/ops_qsa_decode.cu:2385:// Unified Sparse + Dense Split-KV FP16 Tensor-Core Attention for lossless Group-64 INT8 KV!
+src/models/qwen4_moe/ops_qsa_decode.cu:2524:                    const uint8_t* pg = kv_layer_page_ro(kv, ut >> QsaKvView::kPageShift);
+src/models/qwen4_moe/ops_qsa_decode.cu:2526:                    k_row_ptr = reinterpret_cast<const int8_t*>(pg + QsaKvView::kKDataOff) + row_idx * 256u;
+src/models/qwen4_moe/ops_qsa_decode.cu:2528:                    v_row_ptr = reinterpret_cast<const int8_t*>(pg + QsaKvView::kVDataOff) + row_idx * 256u;
+src/models/qwen4_moe/ops_qsa_decode.cu:2547:                *reinterpret_cast<uint4*>(&sm.kv.s_k[t_loc][lane * 8u]) = kh4;
+src/models/qwen4_moe/ops_qsa_decode.cu:2550:                sm.kv.s_vt[d_w4][d_loc0 + 0u][t_loc] = f32_to_f16(static_cast<float>(static_cast<int8_t>(vb.x & 0xFF)));
+src/models/qwen4_moe/ops_qsa_decode.cu:2551:                sm.kv.s_vt[d_w4][d_loc0 + 1u][t_loc] = f32_to_f16(static_cast<float>(static_cast<int8_t>((vb.x >> 8) & 0xFF)));
+src/models/qwen4_moe/ops_qsa_decode.cu:2552:                sm.kv.s_vt[d_w4][d_loc0 + 2u][t_loc] = f32_to_f16(static_cast<float>(static_cast<int8_t>((vb.x >> 16) & 0xFF)));
+src/models/qwen4_moe/ops_qsa_decode.cu:2553:                sm.kv.s_vt[d_w4][d_loc0 + 3u][t_loc] = f32_to_f16(static_cast<float>(static_cast<int8_t>((vb.x >> 24) & 0xFF)));
+src/models/qwen4_moe/ops_qsa_decode.cu:2554:                sm.kv.s_vt[d_w4][d_loc0 + 4u][t_loc] = f32_to_f16(static_cast<float>(static_cast<int8_t>(vb.y & 0xFF)));
+src/models/qwen4_moe/ops_qsa_decode.cu:2555:                sm.kv.s_vt[d_w4][d_loc0 + 5u][t_loc] = f32_to_f16(static_cast<float>(static_cast<int8_t>((vb.y >> 8) & 0xFF)));
+src/models/qwen4_moe/ops_qsa_decode.cu:2556:                sm.kv.s_vt[d_w4][d_loc0 + 6u][t_loc] = f32_to_f16(static_cast<float>(static_cast<int8_t>((vb.y >> 16) & 0xFF)));
+src/models/qwen4_moe/ops_qsa_decode.cu:2557:                sm.kv.s_vt[d_w4][d_loc0 + 7u][t_loc] = f32_to_f16(static_cast<float>(static_cast<int8_t>((vb.y >> 24) & 0xFF)));
+src/models/qwen4_moe/ops_qsa_decode.cu:2563:                *reinterpret_cast<uint4*>(&sm.kv.s_k[t_loc][lane * 8u]) = make_uint4(0u, 0u, 0u, 0u);
+src/models/qwen4_moe/ops_qsa_decode.cu:2926:bool qsa_compact_branch_b_kv(int8_t* k_cache_i8_dev,
+src/models/qwen4_moe/ops_qsa_decode.cu:2961:    // Prefill fast paths for INT4 KV: Phase 8A 4Q/CTA dense TC & pipelined 2Q/CTA sparse TC.
+src/models/qwen4_moe/ops_qsa_indexer.cu:105:                uint8_t* ip = kv_layer_idx_fp8_rw(kv, b >> QsaKvView::kPageIdxShift);
+src/models/qwen4_moe/ops_qsa_indexer.cu:190:        uint8_t* ip = kv_layer_idx_fp8_rw(kv, b >> QsaKvView::kPageIdxShift);
+src/models/qwen4_moe/ops_qsa_indexer.cu:1005:                const uint8_t* ip = kv_layer_idx_fp8_ro(kv, g >> QsaKvView::kPageIdxShift);
+src/models/qwen4_moe/ops_qsa_indexer.cu:1043:                    const uint8_t* ip = kv_layer_idx_fp8_ro(kv, g >> QsaKvView::kPageIdxShift);
+src/models/qwen4_moe/ops_qsa_prefill.cu:1:// Module: QSA Tensor Core prefill attention (dense 4q, sparse 2q_v2/4q_bn64, INT8-KV 2q) and fused prefill indexer kernels.
+src/models/qwen4_moe/ops_qsa_prefill.cu:79:        uint8_t* ip = kv_layer_idx_fp8_rw(kv, b >> QsaKvView::kPageIdxShift);
+src/models/qwen4_moe/ops_qsa_prefill.cu:304:                const uint8_t* ip = kv_layer_idx_fp8_ro(kv, g >> QsaKvView::kPageIdxShift);
+src/models/qwen4_moe/ops_qsa_prefill.cu:719:// Phase 8A: 4-Query-per-CTA Dense INT4-KV FP8-TC Attention + Fused Sigmoid Output Gate!
+src/models/qwen4_moe/ops_qsa_prefill.cu:900:            const uint8_t* pg = (kv.pages != nullptr)
+src/models/qwen4_moe/ops_qsa_prefill.cu:903:            const uint8_t* k_base = pg ? (pg + QsaKvView::kQ4KDataOff) : reinterpret_cast<const uint8_t*>(k_cache);
+src/models/qwen4_moe/ops_qsa_prefill.cu:935:            const uint8_t* pg = (kv.pages != nullptr)
+src/models/qwen4_moe/ops_qsa_prefill.cu:938:            const uint8_t* v_base = pg ? (pg + QsaKvView::kQ4VDataOff) : reinterpret_cast<const uint8_t*>(v_cache);
+src/models/qwen4_moe/ops_qsa_prefill.cu:974:            make_uint2(int4x4_to_fp8x4(kv_reg[j] & 0xFFFFu), int4x4_to_fp8x4(kv_reg[j] >> 16));
+src/models/qwen4_moe/ops_qsa_prefill.cu:977:        *reinterpret_cast<uint4*>(&sm.kv.s_ksc[t_base + static_cast<int32_t>(lane)][0]) = sc_reg;
+src/models/qwen4_moe/ops_qsa_prefill.cu:1067:            *reinterpret_cast<uint4*>(&sm.kv.s_vsc[t_base + static_cast<int32_t>(lane)][0]) = sc_reg;
+src/models/qwen4_moe/ops_qsa_prefill.cu:1208:                    make_uint2(int4x4_to_fp8x4(kv_reg[j] & 0xFFFFu), int4x4_to_fp8x4(kv_reg[j] >> 16));
+src/models/qwen4_moe/ops_qsa_prefill.cu:1211:                *reinterpret_cast<uint4*>(&sm.kv.s_ksc[t_base + static_cast<int32_t>(lane)][0]) = sc_reg;
+src/models/qwen4_moe/ops_qsa_prefill.cu:1274:// Phase 8A: Pipelined 2-Query-per-CTA Sparse/Mixed INT4-KV FP8-TC Attention + Fused Sigmoid Gate!
+src/models/qwen4_moe/ops_qsa_prefill.cu:1568:                const uint8_t* pg = (kv.pages != nullptr)
+src/models/qwen4_moe/ops_qsa_prefill.cu:1571:                const uint8_t* k_base = pg ? (pg + QsaKvView::kQ4KDataOff) : reinterpret_cast<const uint8_t*>(k_cache);
+src/models/qwen4_moe/ops_qsa_prefill.cu:1607:                const uint8_t* pg = (kv.pages != nullptr)
+src/models/qwen4_moe/ops_qsa_prefill.cu:1610:                const uint8_t* v_base = pg ? (pg + QsaKvView::kQ4VDataOff) : reinterpret_cast<const uint8_t*>(v_cache);
+src/models/qwen4_moe/ops_qsa_prefill.cu:1675:                    make_uint2(int4x4_to_fp8x4(kv_reg[step_b][j] & 0xFFFFu), int4x4_to_fp8x4(kv_reg[step_b][j] >> 16));
+src/models/qwen4_moe/ops_qsa_prefill.cu:1678:                *reinterpret_cast<uint4*>(&sm.kv.s_ksc[t_base + lane][0]) = sc_reg[step_b];
+src/models/qwen4_moe/ops_qsa_prefill.cu:1802:                *reinterpret_cast<uint4*>(&sm.kv.s_vsc[b_idx * 4u + lane][0]) = sc_reg[step_b];
+src/models/qwen4_moe/ops_qsa_prefill.cu:1950:                        make_uint2(int4x4_to_fp8x4(kv_reg[step_b][j] & 0xFFFFu), int4x4_to_fp8x4(kv_reg[step_b][j] >> 16));
+src/models/qwen4_moe/ops_qsa_prefill.cu:1953:                    *reinterpret_cast<uint4*>(&sm.kv.s_ksc[t_base + lane][0]) = sc_reg[step_b];
+src/models/qwen4_moe/ops_qsa_prefill.cu:2008:// 4-Query-per-CTA, BN=64 (16 blocks = 64 tokens/tile) Sparse INT4-KV FP8-TC Attention!
+src/models/qwen4_moe/ops_qsa_prefill.cu:2010://   1. 4Q/CTA (32 Q rows = 2 M=16 pairs) shares KV loads, INT4->FP8 unpacks, and V transposes 2x!
+src/models/qwen4_moe/ops_qsa_prefill.cu:2316:            const uint8_t fm = (lane < 16u) ? sm.kv.u_k.tmp.s_mmask[32u + lane] : 0u;
+src/models/qwen4_moe/ops_qsa_prefill.cu:2382:                const uint8_t* pg = (kv.pages != nullptr)
+src/models/qwen4_moe/ops_qsa_prefill.cu:2385:                const uint8_t* k_base = pg ? (pg + QsaKvView::kQ4KDataOff) : reinterpret_cast<const uint8_t*>(k_cache);
+src/models/qwen4_moe/ops_qsa_prefill.cu:2443:                const uint8_t* pg = (kv.pages != nullptr)
+src/models/qwen4_moe/ops_qsa_prefill.cu:2446:                const uint8_t* v_base = pg ? (pg + QsaKvView::kQ4VDataOff) : reinterpret_cast<const uint8_t*>(v_cache);
+=== NATIVE BENCHMARK OPTIONS ===
+usage: bench_ab.py [-h] [--bin-a BIN_A] [--bin-b BIN_B] [--aa] [--model MODEL]
+                   [--dflash DFLASH] [--dflash-a DFLASH_A]
+                   [--dflash-b DFLASH_B] [--prompt-file PROMPT_FILE]
+                   [--prompt-ids-file PROMPT_IDS_FILE] [--prompt PROMPT]
+                   [--kv-mode {int4,int8,auto}] [--ctx CTX] [--effort EFFORT]
+                   [--temp TEMP] [--max-tokens MAX_TOKENS] [--seed SEED]
+                   [--pairs PAIRS] [--warmup] [--no-profile]
+                   [--frozen-profile FROZEN_PROFILE]
+                   [--stage-metric STAGE_METRIC] [--min-gain-ms MIN_GAIN_MS]
+                   [--min-decode-gain-pct MIN_DECODE_GAIN_PCT]
+                   [--max-decode-regress-pct MAX_DECODE_REGRESS_PCT]
+                   [--max-gpu-temp MAX_GPU_TEMP]
+                   [--max-gpu-mem-mib MAX_GPU_MEM_MIB]
+                   [--cooldown-timeout-s COOLDOWN_TIMEOUT_S]
+                   [--cooldown-sec COOLDOWN_SEC] [--no-gpu-wait]
+                   [--allow-busy-gpu] [--cuda-lib-dir CUDA_LIB_DIR]
+                   [--env-a ENV_A] [--env-b ENV_B] [--extra-args EXTRA_ARGS]
+                   [--extra-args-a EXTRA_ARGS_A] [--extra-args-b EXTRA_ARGS_B]
+                   [--json-out JSON_OUT] [--self-test]
+
+Interleaved A/B/B/A benchmark judge for Extensa (stdlib-only, dev-only).
+
+options:
+  -h, --help            show this help message and exit
+  --bin-a BIN_A         Incumbent extensa binary path
+  --bin-b BIN_B         Candidate extensa binary path (omitted in --aa mode)
+  --aa                  Run A/A noise-floor measurement using --bin-a
+  --model MODEL         Model directory path
+  --dflash DFLASH       Optional DFlash2 drafter directory (both sides)
+  --dflash-a DFLASH_A   Drafter directory for A only (overrides --dflash; '' =
+                        none)
+  --dflash-b DFLASH_B   Drafter directory for B only (overrides --dflash; '' =
+                        none)
+  --prompt-file PROMPT_FILE
+                        Prompt file path
+  --prompt-ids-file PROMPT_IDS_FILE
+                        Optional pre-tokenized IDs file
+  --prompt PROMPT       Optional inline prompt text
+  --kv-mode {int4,int8,auto}
+  --ctx CTX
+  --effort EFFORT
+  --temp TEMP
+  --max-tokens MAX_TOKENS
+  --seed SEED
+  --pairs PAIRS         Number of ABBA quads (1 quad = A,B,B,A = 2 paired
+                        measurements; default 1)
+  --warmup              Run one discarded A warmup before ABBA
+  --no-profile          Omit --profile so unprofiled production paths
+                        (overlap/probing/deferred combine) are measured
+  --frozen-profile FROZEN_PROFILE
+                        Copy PATH to a fresh temp file per run, passing
+                        --expert-profile <tmp> --prefix-cache-disk-mib 0
+  --stage-metric STAGE_METRIC
+                        Metric checked by --min-gain-ms (prefill_total_ms,
+                        decode_round_ms, qsa, gdn, moe, hc, ple, restore,
+                        dflash_total_ms, verify_lm_head_ms, etc.)
+  --min-gain-ms MIN_GAIN_MS
+                        Kill line: require median (A - B) >= X ms on --stage-
+                        metric (exit 1 if missed)
+  --min-decode-gain-pct MIN_DECODE_GAIN_PCT
+                        Kill line: require median decode tok/s gain >= X%
+                        (exit 1 if missed)
+  --max-decode-regress-pct MAX_DECODE_REGRESS_PCT
+                        Regression guard: fail if median decode tok/s drops by
+                        more than X%
+  --max-gpu-temp MAX_GPU_TEMP
+                        Wait until GPU temp <= C before each run
+  --max-gpu-mem-mib MAX_GPU_MEM_MIB
+                        Wait until GPU mem <= MiB and 0 compute apps
+  --cooldown-timeout-s COOLDOWN_TIMEOUT_S
+                        Max wait seconds for GPU cooldown
+  --cooldown-sec COOLDOWN_SEC
+                        Min pause seconds between runs
+  --no-gpu-wait         Skip nvidia-smi cooldown/idle wait
+  --allow-busy-gpu      Proceed with a warning instead of failing if compute
+                        apps still hold GPU memory after cooldown timeout
+  --cuda-lib-dir CUDA_LIB_DIR
+                        Prepended to LD_LIBRARY_PATH if present
+  --env-a ENV_A         Extra KEY=VAL env for A (repeatable)
+  --env-b ENV_B         Extra KEY=VAL env for B (repeatable)
+  --extra-args EXTRA_ARGS
+                        Extra CLI args forwarded to both binaries
+  --extra-args-a EXTRA_ARGS_A
+                        Extra CLI args for A only, after --extra-args
+  --extra-args-b EXTRA_ARGS_B
+                        Extra CLI args for B only, after --extra-args (e.g. '
+                        --lora DIR')
+  --json-out JSON_OUT   Optional path to write full JSON results
+  --self-test           Run built-in non-GPU parser/math self-test and exit
+=== GPU ===
+name, memory.total [MiB], memory.used [MiB], memory.free [MiB], temperature.gpu, utilization.gpu [%]
+NVIDIA GeForce RTX 5060 Laptop GPU, 8151 MiB, 6040 MiB, 1667 MiB, 39, 0 %
+=== RAM ===
+               total       utilisé      libre     partagé tamp/cache   disponible
+Mem:            31Gi       1,7Gi        19Gi       109Mi         9Gi        29Gi
+Échange:       8,0Gi          0B       8,0Gi
+=== PRODUCTION HEALTH ===
+active
+{"status":"ok"}
 NEW_INFERENCE_STARTED=0
+SERVICE_STOPPED=0
 TRAINING_STARTED=0
 V87_STARTED=0
-INTEGRATION_AUTHORIZED=0
-SERIES_07A_STATUS=CLOSED_WITH_RESERVATIONS
 STEP_STATUS=PASS
-NEXT_ACTION=PREPARE_07B_KV_PREFLIGHT
+NEXT_ACTION=QUALIFY_KV_ABBA_PROTOCOL
