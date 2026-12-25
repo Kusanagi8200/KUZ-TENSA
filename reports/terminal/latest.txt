@@ -1,482 +1,76 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T15:35:10Z
-SOURCE_COMMIT=ff5b63733c3df3f81f4a528248a33efd0c5e4f6c
+TIMESTAMP_UTC=2026-12-25T15:42:18Z
+SOURCE_COMMIT=119608ce0e861b303cb2cd60818d2fa6adda1d9c
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-07C-02A-ENGINE-LIMITS
+STEP_ID=KUZ-TENSA-07C-02B-TOKENIZER-QUALIFICATION
+/opt/KUZ-TENSA/extensa/build/extensa: Réussi
 PREFLIGHT=PASS
-=== CONTEXT_CONFIGURATION ===
-SOURCE=src/models/qwen4_moe/config.cpp
-L35: out.hidden_size = u32("hidden_size");
-L36: out.num_hidden_layers = u32("num_hidden_layers");
-L37: out.num_attention_heads = u32("num_attention_heads");
-L38: out.num_key_value_heads = u32("num_key_value_heads");
-L39: out.head_dim = u32("head_dim");
-L40: out.num_experts = u32("num_experts");
-L41: out.num_experts_per_tok = u32("num_experts_per_tok");
-L42: out.moe_intermediate_size = u32("moe_intermediate_size");
-L43: out.shared_expert_intermediate_size = u32("shared_expert_intermediate_size");
-L44: out.vocab_size = u32("vocab_size");
-L45: out.hc_count = u32("hc_count", 4);
-L46: out.hc_lowrank = u32("hc_lowrank", 256);
-L47: out.max_position_embeddings = u32("max_position_embeddings", 1048576);
-L48: out.indexer_budget = u32("indexer_budget", 2048);
-L49: out.indexer_compress_ratio = u32("indexer_compress_ratio", 4);
-L50: out.split_ngram_parts = u32("split_ngram_parts", 128);
-L51: if (const auto* v = tc->get("rms_norm_eps")) out.rms_norm_eps = static_cast<float>(v->as_f64(1e-6));
-L52: if (const auto* v = tc->get("partial_rotary_factor")) out.partial_rotary_factor = static_cast<float>(v->as_f64(0.25));
-L53: if (const auto* rp = tc->get("rope_parameters")) {
-L54: if (const auto* rt = rp->get("rope_theta")) out.rope_theta = rt->as_f64(1e7);
-L55: }
-L57: out.is_full_attn.clear();
-L58: if (const auto* lt = tc->get("layer_types"); lt && lt->is_array()) {
-L59: for (const auto& item : lt->as_array()) {
-L60: out.is_full_attn.push_back(item.as_string_or("") == "full_attention");
-L61: }
-L62: }
-L63: return true;
-L64: }
-L66: bool Qwen4Config::matches_a3b_shape(std::string& mismatch) const {
-L67: using S = Qwen4A3BShape;
-L68: if (model_type != "qwen4_moe") { mismatch = "model_type != qwen4_moe"; return false; }
-L69: if (hidden_size != S::kHiddenSize) { mismatch = "hidden_size mismatch"; return false; }
-L70: if (num_hidden_layers != S::kNumLayers) { mismatch = "num_hidden_layers mismatch"; return false; }
-L71: if (num_attention_heads != S::kQsaQHeads) { mismatch = "num_attention_heads mismatch"; return false; }
-L72: if (num_key_value_heads != S::kQsaKvHeads) { mismatch = "num_key_value_heads mismatch"; return false; }
-L73: if (head_dim != S::kQsaHeadDim) { mismatch = "head_dim mismatch"; return false; }
-L74: if (num_experts != S::kNumExperts) { mismatch = "num_experts mismatch"; return false; }
-L75: if (num_experts_per_tok != S::kTopK) { mismatch = "num_experts_per_tok mismatch"; return false; }
-=== ENGINE_CONTEXT_AND_MEMORY ===
-SOURCE=src/models/qwen4_moe/engine_init.cpp
-L385: // never races a thread, and a Qwen4Weights reused with direct_ple_explicit=true never keeps stale RAM mappings
-L386: // (init() re-opens and re-probes them when the RAM-resident policy still applies).
-L387: if (w_ != nullptr) w_->ple.close_ram_mappings();
-L388: w_ = nullptr;
-L389: drafter_ = nullptr;
-L390: }
-L392: bool Qwen4Engine::init(Qwen4Weights* weights,
-L393: uint32_t max_ctx,
-L394: std::string& err,
-L395: DFlash2Drafter* drafter,
-L396: uint64_t vram_headroom_mib,
-L397: uint32_t ple_cache_mb,
-L398: bool q4_kv,
-L399: bool direct_ple_explicit) {
-L400: using S = Qwen4A3BShape;
-L401: release();
-L402: w_ = weights;
-L403: drafter_ = (drafter && drafter->is_loaded()) ? drafter : nullptr;
-L404: max_ctx_ = max_ctx;
-L405: q4_kv_ = q4_kv || (w_ != nullptr && w_->q4_kv);
-L407: if (!cuda_stream_create(stream_, err)) return false;
-L408: if (!cuda_stream_create(copy_stream_, err)) return false;
-L409: if (!cuda_stream_create(commit_stream_, err)) return false;
-L410: // Prime the per-device large-Blackwell grid hint unconditionally (the drafter and screened lm_head paths also
-L411: // prime it, but no-drafter + unscreened runs would otherwise keep the small HC grid on RTX 5090-class GPUs).
-L412: ops::cache_decode_grid_hint();
-L413: if (!cuda_event_create(ev_router_, err)) return false;
-L414: if (!cuda_event_create(ev_a_, err)) return false;
-L415: if (!cuda_event_create(ev_b_, err)) return false;
-L475: const uint64_t gdn_state_per_layer =
-L476: static_cast<uint64_t>(S::kGdnValHeads) * S::kGdnHeadDim * S::kGdnHeadDim * gdn_state_elem_bytes;
-L477: const uint64_t gdn_hist_per_layer = static_cast<uint64_t>(S::kGdnQkvDim) * 3u * sizeof(float);
-L478: const uint64_t ple_hist_bytes = static_cast<uint64_t>(S::kHcStreamDim) * 9u * sizeof(float);
-L479: const uint64_t idx_tail_per_layer = 3ull * S::kIdxHeadDim * sizeof(float);
-L481: max_kv_pages_ = std::max<uint32_t>(1u, (max_ctx_ + kernels::QsaKvView::kPageTokens - 1u) / kernels::QsaKvView::kPageTokens);
-L482: if (max_kv_pages_ > kMaxKvPages) {
-L483: err = "max_ctx exceeds elastic page table capacity (max 1M tokens)";
-L484: return false;
-L485: }
-L487: const uint64_t gdn_state_total = S::kNumGdnLayers * align_up(gdn_state_per_layer, 256);
-L488: const uint64_t idx_tail_total = S::kNumQsaLayers * align_up(idx_tail_per_layer, 256);
-L489: const uint64_t small_state_total =
-L490: S::kNumGdnLayers * align_up(gdn_hist_per_layer, 256) +
-L491: align_up(ple_hist_bytes, 256) +
-L492: idx_tail_total;
-L493: const uint64_t total_state_bytes = gdn_state_total + small_state_total;
-L494: // Phase 13A: Cap static d_idx_scores_ at <= 128K (1.03 MiB) so --ctx 524288 / 1048576 loses 0 VRAM slots on small jobs!
-L495: // Past 128K live tokens, ensure_kv_pages() grows d_idx_scores_ lazily and reset() reclaims 100% back to static.
-L496: const uint32_t static_idx_ctx = std::min<uint32_t>(max_ctx_, kStaticIdxScoresMaxCtx);
-L497: const uint64_t static_idx_blocks =
-L498: (static_cast<uint64_t>(static_idx_ctx) + S::kIdxCompressRatio - 1u) / S::kIdxCompressRatio + 2u;
-L499: d_idx_scores_static_cap_blocks_ = static_idx_blocks + 1024u;
-L500: const uint64_t idx_scores_bytes =
-L501: align_up(static_cast<uint64_t>(kMaxLogitsRows) * d_idx_scores_static_cap_blocks_ * sizeof(float), 256);
-L502: vram_reclaim_ = vram_reclaim_enabled();
-L503: decode_pcie_min_cnt_ = 4u;
-L504: bool will_all_vram = (w_->expert_cache_slots >= S::kTotalExperts);
-L505: if (!will_all_vram && w_->expert_cache_vram.base() == nullptr) {
-L600: if (!ops::q6_repack_bitplane_inplace(w_->lm_head, stream_, err)) return false;
-L601: }
-L603: // 2. Stage 4 R1: Allocate Unified VRAM Expert Cache AFTER runtime_vram_ and blas_ are allocated!
-L604: if (w_->expert_cache_vram.base() == nullptr && w_->pinned_experts.host_base() != nullptr) {
-L605: uint64_t hm_mib = vram_headroom_mib;
-L606: if (const char* env_hm = std::getenv("EXTENSA_VRAM_HEADROOM_MIB")) {
-L607: const int v = std::atoi(env_hm);
-L608: if (v >= 16 && v <= 1024) hm_mib = static_cast<uint64_t>(v);
-L609: }
-L610: if (!w_->allocate_expert_cache(max_ctx_, hm_mib << 20, err, q4_kv_)) return false;
-L611: }
-L613: // 2b. Elastic Demand-Paged QSA KV + Compressed FP8 VRAM-resident pooled-indexer page tables
-L614: d_kv_page_ptrs_ = static_cast<uint8_t**>(runtime_vram_.alloc(static_cast<uint64_t>(max_kv_pages_) * sizeof(uint8_t*), 256));
-L615: d_idx_page_ptrs_ = static_cast<uint8_t**>(runtime_vram_.alloc(static_cast<uint64_t>(max_kv_pages_) * sizeof(uint8_t*), 256));
-L616: kv_pages_.assign(max_kv_pages_, KvPageMeta{});
-L617: free_idx_vram_pool_.clear();
-L618: allocated_kv_pages_ = 0;
-L619: vram_kv_pages_ = 0;
-L620: active_expert_slots_ = w_->expert_cache_slots;
-L621: {
-L622: // Universal multi-GPU hot VRAM KV cap:
-L623: // - Surplus slots above kTotalExperts (e.g. 24-32 GB RTX 5090) give 100% free VRAM KV with 0 expert evictions.
-L624: // - On 8-16 GB cards, allow ~10% of expert pool (~38K INT8 / ~66K INT4 on 8 GB) for hot VRAM KV
-L625: //   (preserving 2K attention sinks + most recent tokens), spilling cold middle pages to mapped pinned RAM.
-L626: const uint32_t slots_pp = kv_slots_per_page();
-L627: const uint32_t surplus_pages = (w_->expert_cache_slots > S::kTotalExperts)
-L628: ? ((w_->expert_cache_slots - S::kTotalExperts) / slots_pp)
-L629: : 0u;
-L630: const uint32_t borrow_cap_pages = std::max<uint32_t>(
-L631: 4u, (std::min<uint32_t>(w_->expert_cache_slots, S::kTotalExperts) / 10u) / slots_pp);
-L632: vram_kv_page_cap_ = std::min<uint32_t>(max_kv_pages_, surplus_pages + borrow_cap_pages);
-L633: if (const char* env_vp = std::getenv("EXTENSA_VRAM_KV_PAGES")) {
-L634: const int v = std::atoi(env_vp);
-L635: if (v >= 0) vram_kv_page_cap_ = std::min<uint32_t>(max_kv_pages_, static_cast<uint32_t>(v));
-L636: }
-L637: nvme_spill_enabled_ = true;
-L638: if (const char* env_ns = std::getenv("EXTENSA_KV_NVME_SPILL")) {
-L639: if (env_ns[0] == '0' && env_ns[1] == '\0') nvme_spill_enabled_ = false;
-L640: }
-L641: host_kv_page_cap_ = UINT32_MAX;  // auto: spill only when MemAvailable < 4 GiB headroom
-L642: if (const char* env_hc = std::getenv("EXTENSA_KV_HOST_CAP_PAGES"); env_hc && env_hc[0] != '\0') {
-L643: const int v = std::atoi(env_hc);
-L644: if (v >= 0) host_kv_page_cap_ = static_cast<uint32_t>(v);
-L645: }
-L646: host_kv_pages_ = 0;
-L647: nvme_spilled_pages_ = 0;
-L648: nvme_next_slot_ = 0;
-L649: nvme_page_mask_.fill(0ull);
-L650: }
-L652: // 3. Activation & logits scratch
-L653: auto alloc_f32 = [&](uint64_t n) -> float* {
-L654: return static_cast<float*>(runtime_vram_.alloc(n * sizeof(float), 256));
-L655: };
-L656: d_emb_bf16_ = static_cast<uint16_t*>(runtime_vram_.alloc(S::kHiddenSize * sizeof(uint16_t), 256));
-L657: d_R_ = alloc_f32(S::kHcStreamDim);
-L658: d_xn_ = alloc_f32(S::kHcStreamDim);
-L659: d_hc_lo_ = alloc_f32(S::kHcLowRank);
-L660: d_hc_gate_ = alloc_f32(S::kHcStreamDim);
-=== ENGINE_NVME_SPILL ===
-SOURCE=src/models/qwen4_moe/engine_init.cpp
-L1175: if (h == INVALID_HANDLE_VALUE) {
-L1176: err = "cannot create NVMe KV spill file '" + path + "': " + compat::win32_error_string(::GetLastError());
-L1177: return false;
-L1178: }
-L1179: nvme_spill_handle_ = static_cast<void*>(h);
-L1180: #else
-L1181: const int fd = ::open(path.c_str(), O_RDWR | O_CREAT | O_EXCL | O_CLOEXEC, 0600);
-L1182: if (fd < 0) {
-L1183: err = "cannot create NVMe KV spill file '" + path + "': " + std::strerror(errno);
-L1184: return false;
-L1185: }
-L1186: (void) ::unlink(path.c_str());  // Crash-safe: OS reclaims space automatically on close or process exit.
-L1187: nvme_spill_fd_ = fd;
-L1188: #endif
-L1189: nvme_spill_dir_ = dir;
-L1190: return true;
-L1191: }
-L1193: void Qwen4Engine::close_nvme_spill_file() {
-L1194: #ifdef _WIN32
-L1195: if (nvme_spill_handle_ != nullptr) {
-L1196: ::CloseHandle(static_cast<HANDLE>(nvme_spill_handle_));
-L1197: nvme_spill_handle_ = nullptr;
-L1198: }
-L1199: #else
-L1200: if (nvme_spill_fd_ >= 0) {
-L1201: ::close(nvme_spill_fd_);
-L1202: nvme_spill_fd_ = -1;
-L1203: }
-L1204: #endif
-L1205: nvme_spill_dir_.clear();
-L1206: }
-L1208: bool Qwen4Engine::write_nvme_spill_bytes(uint64_t offset, const void* src, uint64_t nbytes, std::string& err) {
-L1209: if (nbytes == 0u) return true;
-L1210: const auto* p = static_cast<const uint8_t*>(src);
-L1211: uint64_t done = 0u;
-L1212: #ifdef _WIN32
-L1213: if (nvme_spill_handle_ == nullptr) {
-L1214: err = "NVMe KV spill file not open";
-L1215: return false;
-L1765: // Sliding hot VRAM KV window: spill the oldest non-sink VRAM page (preserving pages 0..1 = first 2K
-L1766: // attention sinks + most recent tokens in GDDR7!) to GPU-mapped pinned host RAM and reuse its VRAM slab,
-L1767: // while keeping its ~0.32 MiB compressed FP8 pooled QSA indexer keys resident in GDDR7 VRAM!
-L1768: int32_t cold = -1;
-L1769: const uint32_t start_idx = (vram_kv_page_cap_ > 2u) ? 2u : 0u;
-L1770: for (uint32_t i = start_idx; i < allocated_kv_pages_; ++i) {
-L1771: if (kv_pages_[i].in_vram) {
-L1772: cold = static_cast<int32_t>(i);
-L1773: break;
-L1774: }
-L1775: }
-L1777: // Phase 13A: Cold-KV NVMe spill tier (ONLY activates when host_kv_pages_ hits explicit cap or
-L1778: // MemAvailable drops below 4 GiB headroom — never triggered on <= 512K INT4 jobs on 32 GB hosts!).
-L1779: const uint64_t mem_avail =
-L1780: (host_kv_page_cap_ == UINT32_MAX && nvme_spill_enabled_ && free_host_kv_pool_.empty())
-L1781: ? query_host_mem_available()
-L1782: : 0ull;
-L1783: const bool want_nvme_spill = should_spill_kv_page_to_nvme(
-L1784: host_kv_pages_, host_kv_page_cap_, mem_avail, page_bytes,
-L1785: nvme_spill_enabled_, kNvmeKvSpillMinFreeRamBytes);
-L1787: void* host_p = nullptr;
-L1788: uint8_t* host_dev_p = nullptr;
-L1789: bool spilled_direct_to_nvme = false;
-L1791: if (want_nvme_spill) {
-L1792: // Defense-in-depth: NEVER spill any page >= write_start_page (max(pos_, 0) / 1024) to NVMe during
-L1793: // live prefill/decode, because upcoming qsa_prep_qkv_rope_* kernels will write directly into
-L1794: // d_kv_page_ptrs_[write_start_page .. needed_pages - 1]!
-L1795: // Only checkpoint restore (allow_spill_unwritten=true) may pre-assign NVMe slots to unwritten pages.
-=== DECODE_CONTEXT_GUARDS ===
-SOURCE=src/models/qwen4_moe/engine_decode.cpp
-L600: }
-L601: // Publish this layer's promotions before the next layer or token can select victims.
-L602: if (deterministic_promotions_ && !drain_promo_ring(/*blocking=*/true, /*update_device_map=*/true, err)) {
-L603: return false;
-L604: }
-L605: }
-L606: return true;
-L607: }
-L609: bool Qwen4Engine::forward_token(int32_t token_id, bool compute_logits, std::string& err) {
-L610: using S = Qwen4A3BShape;
-L611: if (pos_ < 0 || static_cast<uint32_t>(pos_) >= max_ctx_) {
-L612: err = "context length exceeded (max_ctx=" + std::to_string(max_ctx_) + ")";
-L613: return false;
-L614: }
-L615: if (suffix_req_last_pos_ >= 0 && pos_ < suffix_req_last_pos_ && !suffix_req_buf_.empty()) {
-L616: suffix_cache_.record_output(suffix_req_buf_);
-L617: suffix_req_buf_.clear();
-L618: suffix_req_last_pos_ = -1;
-L619: }
-L620: // all_vram B=1: replay the fused batched 40L decode graph (~14 launches/layer, 2 graph launches/token)
-L621: // instead of ~950 eager launches/token below. Every condition here is also required by forward_chunk()'s
-L622: // graph gate; forward_chunk() re-checks after its housekeeping and stays correct (eager batched) if a
-L623: // rare mid-call flip (e.g. NVMe KV spill) disables the graph.
-L624: if (!tl_b1_graph_redirect) {
-L625: const bool all_vram_tok = (active_expert_slots_ >= S::kTotalExperts && free_slot_cursor_ >= S::kTotalExperts &&
-L626: w_->sc6_outlier_count == 0u && d_expert_to_slot_ != nullptr &&
-L627: w_->expert_cache_vram.base() != nullptr);
-L628: // Pascal (sm_61) all_vram keeps the eager B=1 path: its batched Q8 B=1 graph is not validated.
-L629: if (all_vram_tok && !blas_.is_sm61() && decode_graph_enabled(/*all_vram=*/true) && decode_graphs_.is_initialized() &&
-L630: !profile_ && !has_nvme_spilled_kv() && rope_delta_ == 0 && d_idx_scores_ == d_idx_scores_static_ &&
-L631: static_cast<uint64_t>(pos_) + 1ull <= kStaticIdxScoresMaxCtx) {
-L632: ScopedB1GraphRedirect redirect;
-L633: return forward_chunk(&token_id, 1u, compute_logits, err);
-L634: }
-L635: }
-L636: if (token_id < 0 || static_cast<uint32_t>(token_id) >= S::kVocabSize) {
-L637: err = "token_id out of vocab range: " + std::to_string(token_id);
-L638: return false;
-L639: }
-L640: uint64_t ple_rows[S::kPleNumHeads];
-L1980: uint32_t* vision_cursor,
-L1981: uint32_t vision_emb_count,
-L1982: const int32_t* d_mrope_pos3d_all,
-L1983: TreeSpecDesc tree) {
-L1984: using S = Qwen4A3BShape;
-L1985: if (batch == 0) return true;
-L1986: if (batch == 1 && !verify_mode && vision_embs_bf16 == nullptr && d_mrope_pos3d_all == nullptr &&
-L1987: !tl_b1_graph_redirect) {
-L1988: return forward_token(token_ids[0], compute_last_logits, err);
-L1989: }
-L1990: if (pos_ < 0 || static_cast<uint32_t>(pos_) + batch > max_ctx_) {
-L1991: err = "context length exceeded in forward_chunk";
-L1992: return false;
-L1993: }
-L1994: if (verify_mode && (!drafter_ || batch > kMaxVerifyWindow)) {
-L1995: err = "invalid verify_mode batch size";
-L1996: return false;
-L1997: }
-L1999: // 0. Validate token IDs & compute PLE row IDs upfront at round entry so NVMe io_uring PLE reads
-L2000: //    can launch asynchronously before round housekeeping and Layer 0.
-L2001: //    Device chunk scratch is sized by kMaxPrefillBatch, so the PLE row IDs fit a fixed stack array.
-L2002: if (batch > kMaxPrefillBatch) {
-L2003: err = "forward_chunk batch exceeds kMaxPrefillBatch";
-L2004: return false;
-L2005: }
-=== SPECULATIVE_CONTEXT_GUARDS ===
-SOURCE=src/models/qwen4_moe/engine_decode_spec.cpp
-L95: int32_t wait_think_end = -1;
-L96: if (grammar != nullptr && !grammar->is_active()) {
-L97: wait_think_end = grammar->activate_after_tok();
-L98: } else if (tool_choice != nullptr && !tool_choice->is_active() && tool_choice->is_constraining()) {
-L99: wait_think_end = tool_choice->activate_after_tok();
-L100: }
-L102: // If structured JSON schema just finished on `anchor_tok`, terminate immediately with EOS (0 ms!).
-L103: if (grammar_active && grammar->is_complete()) {
-L104: out_tokens.push_back(S::kEosTokenId);
-L105: return true;
-L106: }
-L108: // Fallback to single-token decode if no drafter, only 1 token left, or near context limit
-L109: if (!has_drafter() || max_new_tokens <= 1u || pos_ + 2 > static_cast<int32_t>(max_ctx_)) {
-L110: if (!forward_token(anchor_tok, /*compute_logits=*/true, err)) return false;
-L111: int32_t next_tok = -1;
-L112: if (!sample_next(params, recent_tokens, next_tok, err, grammar, tool_choice)) return false;
-L113: out_tokens.push_back(next_tok);
-L114: return true;
-L115: }
-L117: const uint32_t B = std::min<uint32_t>(drafter_->block_size(), spec_window_);
-L118: const uint32_t rem_ctx = static_cast<uint32_t>(max_ctx_ - static_cast<uint32_t>(pos_));
-L119: const uint32_t max_V = std::min<uint32_t>({B, max_new_tokens, rem_ctx});
-L121: // 1. Grammar/ToolChoice Forced Speculation (0.00 ms draft!) OR Stage 6A O(1) Online Suffix Automaton (SAM)
-L122: //    + Cross-Request Suffix Cache (EXTENSA_SUFFIX_CACHE=1 default, strictly lossless at T=0 and T>0!)
-L123: int32_t draft_ids[kMaxVerifyWindow]{};
-L124: float draft_probs[kMaxVerifyWindow]{};
-L125: int32_t sam_alt_ids[kMaxVerifyWindow]{};
-L126: uint32_t sam_alt_len = 0u;
-L127: uint32_t V = max_V;
-L128: bool ngram_hit = false;
-L129: bool sam_skip_used = false;
-L130: bool suffix_cache_used = false;
-=== PREFILL_CONTEXT_GUARDS ===
-SOURCE=src/models/qwen4_moe/engine_prefill.cpp
-L595: if (!flush_deferred_borrowed_slots(ferr)) {
-L596: if (out_cancelled) *out_cancelled = false;
-L597: err = "cancelled, and deferred borrowed-slot flush failed: " + ferr;
-L598: return false;
-L599: }
-L600: if (out_cancelled) *out_cancelled = true;
-L601: err = "cancelled";
-L602: return false;
-L603: }
-L604: if (batch > kMaxMegaBatch) {
-L605: err = "forward_prefill_gpu batch exceeds kMaxMegaBatch";
-L606: flush_ignore();
-L607: return false;
-L608: }
-L609: if (pos_ < 0 || static_cast<uint32_t>(pos_) + batch > max_ctx_) {
-L610: err = "context length exceeded in forward_prefill_gpu";
-L611: flush_ignore();
-L612: return false;
-L613: }
-L614: if (drafter_ && drafter_->has_pending_commit()) {
-L615: if (!drafter_->flush_pending_commit(stream_, err)) {
-L616: flush_ignore();
-L617: return false;
-L618: }
-L619: }
-L621: const auto pf_setup_t0 = std::chrono::steady_clock::now();
-L623: // Validate the whole batch before any KV/PLE/VRAM side effect.
-L624: for (uint32_t t = 0; t < batch; ++t) {
-L625: const int32_t tok = token_ids[t];
-=== CLI_PRETOKENIZED_INPUT ===
-SOURCE=src/main.cpp
-L590: }
-L591: std::fprintf(stderr, "[extensa] loaded image %s (%ux%u RGB)\n", ip.c_str(), im.width, im.height);
-L592: images.push_back(std::move(im));
-L593: }
-L595: std::vector<int32_t> prompt_ids;
-L596: if (!pretokenized_ids.empty()) {
-L597: prompt_ids = pretokenized_ids;
-L598: } else if (raw_prompt) {
-L599: prompt_ids = tok.encode(prompt, /*allow_special=*/true);
-L600: } else {
-L601: tokenizer::ChatMessage um;
-L602: um.role = "user";
-L603: um.content = prompt;
-L604: if (!images.empty()) {
-L605: for (size_t i = 0; i < images.size(); ++i) {
-L606: um.parts.push_back({tokenizer::ContentPart::Kind::Image, ""});
-L607: }
-L608: if (!prompt.empty()) {
-L609: um.parts.push_back({tokenizer::ContentPart::Kind::Text, prompt});
-L610: }
-L611: }
-L612: std::vector<tokenizer::ChatMessage> msgs;
-L613: msgs.push_back(std::move(um));
-L614: tokenizer::ChatOptions opts;
-L615: opts.reasoning_effort = effort;
-L616: prompt_ids = tok.encode_chat(msgs, opts);
-L617: }
-L618: if (prompt_ids.empty()) {
-L619: std::fprintf(stderr, "error: prompt encoded to 0 tokens\n");
-L620: return 1;
-L621: }
-L623: Qwen4Weights w;
-L624: w.expert_store = expert_store;
-L625: w.lora_dir = lora_dir;
-L1650: if (!ifs) {
-L1651: std::fprintf(stderr, "cannot open --prompt-file: %s\n", prompt_file.c_str());
-L1652: return 2;
-L1653: }
-L1654: prompt.assign(std::istreambuf_iterator<char>(ifs), std::istreambuf_iterator<char>());
-L1655: }
-L1657: std::vector<int32_t> pretokenized_ids;
-L1658: if (!prompt_ids_file.empty()) {
-L1659: std::ifstream ifs(prompt_ids_file, std::ios::binary);
-L1660: if (!ifs) {
-L1661: std::fprintf(stderr, "cannot open --prompt-ids-file: %s\n", prompt_ids_file.c_str());
-L1662: return 2;
-L1663: }
-L1664: std::string txt((std::istreambuf_iterator<char>(ifs)), std::istreambuf_iterator<char>());
-L1665: size_t pos = 0;
-L1666: while (pos < txt.size()) {
-L1667: while (pos < txt.size() && (txt[pos] == ',' || txt[pos] == ' ' || txt[pos] == '\n' || txt[pos] == '\r' || txt[pos] == '\t')) {
-L1668: ++pos;
-L1669: }
-L1670: if (pos >= txt.size()) break;
-L1671: size_t end = pos;
-L1672: while (end < txt.size() && txt[end] >= '0' && txt[end] <= '9') ++end;
-L1673: if (end == pos) {
-L1674: std::fprintf(stderr, "malformed token ID in --prompt-ids-file at byte %zu\n", pos);
-L1675: return 2;
-=== DFLASH2 KV RING REFERENCES ===
-L54: out.sliding_window = u32(root, "sliding_window", 2048);
-L697: kv_ring_int8_ = false;
-L1088: kv_ring_int8_ = df2_kv_int8_enabled();
-L1089: ring_cap_ = cfg_.sliding_window + 64u;
-L1090: const uint64_t ring_plane = kv_ring_int8_
-L1093: const uint64_t scale_plane = kv_ring_int8_
-L1097: (align_up(ring_plane, 256) + (kv_ring_int8_ ? align_up(scale_plane, 256) : 0ull));
-L1109: if (kv_ring_int8_) {
-L1546: const bool swa_split_ok = (cfg_.sliding_window >= 512u &&
-L1692: if (!dflash2_kernels::sliding_window_gqa(d_qo_, d_ring_k_[l], d_ring_v_[l],
-L1694: B, 0, cfg_.sliding_window, ring_cap_, cfg_.is_causal,
-DFLASH_RING_REFERENCES=11
-=== NATIVE TOKEN INPUT SUPPORT ===
-bench_ab.py:L491: if args.aa and (args.dflash_b is not None or args.extra_args_b):
-bench_ab.py:L495: return (args.dflash if dflash is None else dflash, " ".join(x for x in (args.extra_args, extra) if x))
-bench_ab.py:L497: a = side(args.dflash_a, args.extra_args_a)
-bench_ab.py:L498: return {"A": a, "W": a, "B": a if args.aa else side(args.dflash_b, args.extra_args_b)}
-bench_ab.py:L507: dflash, extra_args = side if side is not None else (args.dflash, args.extra_args)
-bench_ab.py:L511: if args.prompt_ids_file:
-bench_ab.py:L512: cmd += ["--prompt-ids-file", args.prompt_ids_file]
-bench_ab.py:L535: if extra_args:
-bench_ab.py:L536: cmd += shlex.split(extra_args)
-bench_ab.py:L1031: prompt_ids_file="",
-bench_ab.py:L1042: extra_args="",
-bench_ab.py:L1095: for k, v in dict(aa=False, dflash="D", dflash_a=None, dflash_b="D2", extra_args="--kv-mode int8",
-bench_ab.py:L1096: extra_args_a="", extra_args_b="--lora 'my adapter'").items():
-bench_ab.py:L1115: ns_side.dflash_b, ns_side.extra_args_b = None, ""
-bench_ab.py:L1163: ap.add_argument("--prompt-ids-file", default="", help="Optional pre-tokenized IDs file")
-bench_ab.py:L1296: "extra_args": args.extra_args,
-bench_ab.py:L1299: "extra_args_a": args.sides["A"][1],
-bench_ab.py:L1300: "extra_args_b": args.sides["B"][1],
-bench_ab.py:L1301: "prompt_ids_file": args.prompt_ids_file,
-bench_ab.py_REFERENCES=19
-bench_suite.py:L50: "--ctx", "--prompt", "--prompt-file", "--prompt-ids-file", "--image", "--out", "--lora", "--lora-scale",
-bench_suite.py:L105: reserved = set(fixed[::2]) | {"--prompt", "--prompt-file", "--prompt-ids-file", "--profile", "--raw"}
-bench_suite.py_REFERENCES=2
-SOURCE_EXTRACTION=PASS
-=== CPU BENCHMARK SELFTEST ===
-[PASS] bench_ab.py self-test (parser, wall/joins telemetry, --no-profile, --frozen-profile cleanup, per-side drafter/extra args, ratio-of-sums, decode_round_ms kill-line, nvidia-smi telemetry, suite manifest)
-BENCH_AB_SELFTEST=PASS
+=== ISOLATED PYTHON ENVIRONMENT ===
+Python 3.12.3
+No broken requirements found.
+=== TOKENIZER DEPENDENCIES ===
+TOKENIZERS_AVAILABLE=0
+TRANSFORMERS_AVAILABLE=0
+SENTENCEPIECE_AVAILABLE=0
+NUMPY_AVAILABLE=1
+NUMPY_VERSION=2.5.5
+SAFETENSORS_AVAILABLE=0
+=== LOCAL TOKENIZER ARTIFACTS ===
+tokenizer.json_PRESENT=0
+tokenizer_config.json_PRESENT=1
+tokenizer_config.json_BYTES=7334
+tokenizer_config.json_SHA256=905ca410d792e6ac350c8b3047f49ea51ab5e9a2e83f054226a68cf458112d15
+special_tokens_map.json_PRESENT=0
+vocab.json_PRESENT=0
+merges.txt_PRESENT=0
+chat_template.jinja_PRESENT=0
+=== TOKENIZER STRUCTURE ===
+=== DFLASH2 CONFIGURATION ===
+DFLASH_CONFIG_PRESENT=1
+DFLASH_CONFIG_SHA256=62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f
+hidden_size=2048
+max_position_embeddings=1048576
+num_hidden_layers=5
+num_attention_heads=16
+is_causal=True
+sliding_window=2048
+DFLASH_RING_CAPACITY=2112
+rope_theta=10000000
+rope_scaling.rope_theta=10000000
+rope_parameters.rope_theta=10000000
+num_key_value_heads=2
+head_dim=128
+block_size=8
+dflash_config.block_size=8
+=== NATIVE TOKENIZER SOURCE INVENTORY ===
+src/main.cpp:MATCHES=41:LINES=14,110,334,335,344,345,347,544,577,579,596,597,601,606,609,612,614,616,660,934
+src/models/qwen4_moe/dflash2.cpp:MATCHES=3:LINES=9,1213,1221
+src/models/qwen4_moe/engine_decode.cpp:MATCHES=1:LINES=16
+src/models/qwen4_moe/engine_decode_spec.cpp:MATCHES=2:LINES=15,223
+src/server/anthropic_protocol.cpp:MATCHES=16:LINES=96,131,138,291,324,358,390,406,438,471,475,491,496,516,525,537
+src/server/http_server.cpp:MATCHES=42:LINES=583,585,968,970,1151,1158,1588,1746,1785,1811,1872,1875,2200,2217,2226,2429,2455,2469,2476,2492
+src/server/json_grammar.cpp:MATCHES=1:LINES=704
+src/tokenizer/tiktoken_bpe.cpp:MATCHES=21:LINES=1,19,200,208,259,260,262,294,312,317,435,459,541,575,581,584,618,625,797,802
+=== LOCAL CPU TOKENIZER TEST ===
+CPU_TOKENIZER_TEST=NOT_AVAILABLE
+TOKENIZER_INVENTORY=PASS
+=== NATIVE CLI CAPABILITIES ===
+  extensa tokenize    <model_dir> --prompt TEXT [--prompt-file PATH] [--effort LEVEL]
+  extensa generate    <model_dir> (--prompt TEXT | --prompt-file PATH | --prompt-ids-file PATH) [--image PATH]...
+                      [--ctx N] [--kv-mode auto|int8|int4] [--vram-headroom MiB] [--ple-cache-mb N] [--buffered-ple|--direct-ple] [--raw] [--profile]
+  extensa dump-logits <model_dir> (--prompt TEXT | --prompt-file PATH | --prompt-ids-file PATH) --out FILE.f32
 === PRODUCTION HEALTH ===
 {"status":"ok"}
 PRODUCTION_HEALTH=PASS
 EXIT_CODE=0
+DEPENDENCIES_INSTALLED=0
 NEW_INFERENCE_STARTED=0
 SERVICE_STOPPED=0
 TRAINING_STARTED=0
 V87_STARTED=0
 INTEGRATION_AUTHORIZED=0
 STEP_STATUS=PASS
-NEXT_ACTION=QUALIFY_EXACT_TOKEN_PROMPTS
+NEXT_ACTION=PREPARE_EXACT_TOKEN_CORPUS
