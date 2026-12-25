@@ -1,46 +1,21 @@
 #### **`KUZ-TENSA`**
 
-<!-- KUZAI-EXTENSA-OPERATIONAL-START -->
-## Operational inference architecture - 2026-12-25
-
-The KUZ NETWORK uses Extensa v0.8.2 with Qwen4-35B-A3B
-(NVFP4 MoE), DFlash2 speculative decoding and INT8 KV cache
-as its primary local inference backend.
-
-- Production context capacity: 16,384 tokens.
-- Experimental context qualification: up to 131,072 tokens.
-- Local OpenAI-compatible API: 127.0.0.1:8087.
-- Dedicated systemd service: kuz-tensa.service.
-- Hardware: Intel Core i9-13900H, 32 GB RAM,
-  NVIDIA RTX 5060 Laptop GPU with 8 GB VRAM.
-- Previous llama.cpp inference service: stopped and disabled.
-- No automatic fallback.
-- REST, SSE, tool calling and controlled shutdown qualified.
-
-The 128K experimental context is not enabled in production.
-Historical llama.cpp documentation remains historical evidence.
-
-The permanent Extensa service has been deployed and qualified.
-DFlash2 achieved a median paired improvement of 102.74%
-in the dedicated experimental campaign.
-Long-duration production endurance remains to be qualified.
-<!-- KUZAI-EXTENSA-OPERATIONAL-END -->
-
-
-<!-- KUZAI-INFERENCE-ARCHITECTURE -->
-**Shared inference architecture:** [Extensa / Qwen4 integration decision](INFERENCE-ARCHITECTURE.md).
-
-
 [![GITHUB](https://img.shields.io/badge/GITHUB-555555?style=flat-square&logo=github&logoColor=white)](https://github.com/Kusanagi8200/KUZ-TENSA)&#8202;![KUZ-TENSA](https://img.shields.io/badge/KUZ--TENSA-FFFFFF?style=flat-square)&#8202;![LOCAL AI](https://img.shields.io/badge/LOCAL%20AI-555555?style=flat-square)&#8202;![MOE INFERENCE](https://img.shields.io/badge/MOE%20INFERENCE-555555?style=flat-square)&#8202;![QWEN4-35B-A3B NVFP4](https://img.shields.io/badge/QWEN4--35B--A3B%20NVFP4-555555?style=flat-square)&#8202;![EXTENSA ENGINE](https://img.shields.io/badge/ENGINE-EXTENSA-555555?style=flat-square)&#8202;![CUDA](https://img.shields.io/badge/CUDA-555555?style=flat-square)&#8202;![RESEARCH](https://img.shields.io/badge/RESEARCH-555555?style=flat-square)&#8202;![STATUS](https://img.shields.io/badge/STATUS-EXPERIMENTAL-555555?style=flat-square)
 
-##### **`BUILD LOCAL. KEEP CONTROL. OWN THE STACK.`**
+
+---
+
+#### **`BUILD LOCAL. KEEP CONTROL. OWN THE STACK.`**
 
 Experimental local MoE inference laboratory within THE KUZ NETWORK. Evaluates Extensa independently of the existing llama.cpp infrastructure.
 
 
 <!-- KUZ-TENSA-07C-FINAL-START -->
 
-## Latest validated context capacity (2026-12-25)
+
+---
+
+#### **`LATEST VALIDATED CONTEXT CAPACITY (2026-12-25)`**
 
 KUZ-TENSA completed controlled inference tests at 16K, 32K,
 64K and 128K configured context sizes on an NVIDIA GeForce
@@ -79,7 +54,10 @@ See docs/BENCHMARKS.md and docs/QUALIFICATION.md.
 
 <!-- KUZ-TENSA-07C-FINAL-END -->
 
-## First validated results (2026-12-24)
+
+---
+
+#### **`FIRST VALIDATED RESULTS (2026-12-24)`**
 
 Qwen4-35B-A3B NVFP4 with DFlash2 on an RTX 5060 Laptop GPU (8151 MiB), 32 GB system RAM and NVMe storage.
 
@@ -96,7 +74,10 @@ Qwen4-35B-A3B NVFP4 with DFlash2 on an RTX 5060 Laptop GPU (8151 MiB), 32 GB sys
 
 The first response was truncated by its token budget, including reasoning tokens. Functional response quality and reproducible benchmark performance remain unqualified. The 140-150 tok/s decode target was not reached in this first run. Existing llama.cpp service was restored and its health endpoint passed.
 
-## Extended inference (STEP 06D, 2026-12-24)
+
+---
+
+#### **`EXTENDED INFERENCE (STEP 06D, 2026-12-24)`**
 
 | Metric | 512 tokens | 2048 tokens |
 |---|---:|---:|
@@ -108,7 +89,10 @@ The first response was truncated by its token budget, including reasoning tokens
 
 Decode increased by 15.51%, under different cache conditions. Both runs exhausted their token budgets. The extended French response remains incomplete and contains technical inaccuracies. Runtime PASS; functional qualification PARTIAL. The 140-150 tok/s target remained unverified at this checkpoint. The subsequent controlled response completed successfully; see below.
 
-## Controlled response (06D-04/05, 2026-12-25)
+
+---
+
+#### **`CONTROLLED RESPONSE (06D-04/05, 2026-12-25)`**
 
 | Metric | Observed |
 |---|---:|
@@ -121,7 +105,10 @@ Decode increased by 15.51%, under different cache conditions. Both runs exhauste
 
 KV INT8 and DFlash2 ON confirmed. All six requested French sections and final marker present. Functional qualification PASS for this CLI sample; technical accuracy PARTIAL, word limit not verified, API reasoning separation untested. Production service restored and HTTP health PASS. Subsequent controlled benchmark below.
 
-## Controlled DFlash2 ABBA benchmark (07A, 2026-12-25)
+
+---
+
+#### **`CONTROLLED DFLASH2 ABBA BENCHMARK (07A, 2026-12-25)`**
 
 Eight successful runs (A/B/B/A/A/B/B/A), A=OFF, B=ON. Same binary, model, 107 prompt tokens, 2048 generated tokens per run, context 16384, KV INT8, seed 42, temperature 0, effort low. Native bench_ab.py, no profiling, frozen expert profile copied per run, persistent prefix cache disabled.
 
@@ -136,7 +123,10 @@ Eight successful runs (A/B/B/A/A/B/B/A), A=OFF, B=ON. Same binary, model, 107 pr
 
 Native paired percentage statistic: +102.74%; aggregate decode time reduction 50.29%. DFlash2: 4179 rounds, 4006 accepted / 9941 drafted tokens (40.30%), 1.959 output tokens/round, 16.568 ms/round. Acceptance ranged 34.2-45.1%. Production restoration and HTTP health PASS. Performance qualification PASS for this workload; scientific qualification PARTIAL. Output equivalence, strict determinism, energy, A/A noise and multi-prompt generalization untested. OS cache not purged; temperature and power sampled before/after, not continuously. No universal speedup claim.
 
-## KV INT8/INT4 qualification (07B, 2026-12-25)
+
+---
+
+#### **`KV INT8/INT4 QUALIFICATION (07B, 2026-12-25)`**
 
 ABBAABBA, four runs per requested KV mode, DFlash2 ON, same binary/model/prompt (107 tokens), 2048 generated tokens/run, context 16384, seed 42, temperature 0, effort low, frozen expert profile, persistent prefix cache disabled. All eight runs exit 0.
 
@@ -163,7 +153,10 @@ KLD level 1: same prompt file, DFlash2 absent, INT8 comparative reference (not f
 
 Native eval_kld.py exit 1, reported limit 0.025. Export and calculation PASS; numerical gate FAIL on this sample, scientific qualification PARTIAL. Keep INT8 + DFlash2 ON, context 16384 as experimental reference. KLD level 2 deferred by operator; no general rejection of INT4 for long contexts. Production restoration and HTTP health PASS. No training, V87 or integration authorized.
 
-## Context qualification (07C, 2026-12-25)
+
+---
+
+#### **`CONTEXT QUALIFICATION (07C, 2026-12-25)`**
 
 Extensa is an autonomous CUDA inference engine, independent of
 llama.cpp and its HTTP API. KUZ-TENSA remains an isolated research
@@ -183,7 +176,10 @@ The first controlled 16K context sweep completed successfully with
 Production restoration, HTTP health, artifact integrity and
 experimental unit cleanup all passed.
 
-### 16K execution results
+
+---
+
+#### **`16K EXECUTION RESULTS`**
 
 | Metric | Corpus A | Corpus B |
 |---|---:|---:|
@@ -205,7 +201,10 @@ retrieval accuracy. Prefill and decode metrics require separate log
 extraction. GPU memory measurements are global device measurements.
 No measured NVMe KV spill or general long-context performance claim.
 
-## Documentation
+
+---
+
+#### **`DOCUMENTATION`**
 
 - [Installation](docs/INSTALLATION.md)
 - [Architecture](docs/ARCHITECTURE.md)
@@ -226,7 +225,10 @@ No production integration, training or Mini-Kuzai V87 launch is authorized.
 
 <!-- KUZ-TENSA-07D-FINAL-START -->
 
-## Native API and KV telemetry - STEP 07D
+
+---
+
+#### **`NATIVE API AND KV TELEMETRY - STEP 07D`**
 
 Operational status: CLOSED WITH RESERVATIONS.
 Scientific qualification: PARTIAL.
@@ -247,7 +249,10 @@ tokens and generated 512 completion tokens.
 All three contextual markers were recovered.
 Native token counting matched the reference CLI corpus.
 
-### Native API benchmark results
+
+---
+
+#### **`NATIVE API BENCHMARK RESULTS`**
 
 | Metric | 16K API | 128K API |
 |---|---:|---:|
@@ -276,5 +281,8 @@ measurement. The workloads are not a controlled throughput
 comparison between context sizes.
 
 <!-- KUZ-TENSA-07D-FINAL-END -->
+
+
+---
 
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
