@@ -1,37 +1,545 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T18:14:53Z
-SOURCE_COMMIT=8bacc455f914a301578746a5231feba5b5aa820d
+TIMESTAMP_UTC=2026-12-25T18:21:16Z
+SOURCE_COMMIT=42d651183ed3b59aaa022f37791e570174850c8b
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-INT-03C-06B
+STEP_ID=KUZ-TENSA-INT-04-05-CONSOLIDATED
+UTC=2026-12-25T18:21:13Z
+=== 01 - QUALIFIED LAUNCHER ===
 LAUNCHER_INTEGRITY=PASS
+QUALIFICATION_ARTIFACTS=PASS
+=== 02 - EXCLUSIVE GPU GATE ===
+NVIDIA GeForce RTX 5060 Laptop GPU, 8151, 2, 7705, 40
 EXCLUSIVE_GATE=PASS
-SESSION_CREATION=PASS
-SESSION_PATH=/opt/KUZ-TENSA/logs/07D-API-INT03C-_r1j5_qn
-EXTENSA_START_REQUESTED=1
-API_READY=PASS
-MODEL_DISCOVERY=PASS
-REST_CHAT=PASS
-SSE_STREAM=PASS
-TOOLS_AUTO=PASS
-TOOLS_FORCED=PASS
-TOOLS_REQUIRED=PASS
-TOOLS_DISABLED=PASS
-TOOLS_ROUNDTRIP=PASS
-TOOLS_STREAM=PASS
-REASONING_CONTENT=PASS
-OUTPUT_BUDGET=PASS
-INVALID_REQUEST=PASS
-GPU_USED_AFTER_MIB=2
-CONTROLLED_SHUTDOWN=PASS
-TESTS_TOTAL=11
-TESTS_PASS=11
-TESTS_FAIL=0
+=== 03 - HOST RESOURCES ===
+7.0.0-38-generic
+               total       utilisé      libre     partagé tamp/cache   disponible
+Mem:           31776        1429       22150          17        8663       30347
+Échange:        8191           0        8191
+Sys. de fichiers blocs de 1G Utilisé Disponible Uti% Monté sur
+/dev/nvme0n1p2          937G    105G       786G  12% /
+ 19:21:15 up  4:44,  1 user,  load average: 0,42, 0,22, 0,20
+=== 04 - REPOSITORIES ===
+REPOSITORY=KUZ-TENSA
+42d651183ed3b59aaa022f37791e570174850c8b
+## main...origin/main
+7f421282dc187138f92c5bdb93713c2cc90984509c4fc8ce957a66dfa6e4b5c5  /root/GitHub-KUZ-TENSA/KUZ-TENSA/INFERENCE-ARCHITECTURE.md
+REPOSITORY=Mini-Kuzai
+29cd57635f6f9601ed67125503131a8346dfb47c
+## main...origin/main
+7f421282dc187138f92c5bdb93713c2cc90984509c4fc8ce957a66dfa6e4b5c5  /root/GitHub-Mini-Kuzai/Mini-Kuzai/INFERENCE-ARCHITECTURE.md
+REPOSITORY=KUZAI-CHAT
+218f513d78f4b3d04d91ccdb37cdadbb3c486600
+## main...origin/main
+7f421282dc187138f92c5bdb93713c2cc90984509c4fc8ce957a66dfa6e4b5c5  /var/www/KUZAI-CHAT/INFERENCE-ARCHITECTURE.md
+REPOSITORY=KUZAI-AGENTS
+451ce22f42d13ec5a3b4b783f24128ca618e0251
+## main...origin/main
+7f421282dc187138f92c5bdb93713c2cc90984509c4fc8ce957a66dfa6e4b5c5  /root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/INFERENCE-ARCHITECTURE.md
+REPOSITORY=KUZAI-TRAIN
+e4f222dad5248a61f887f13e29e03c88c8633035
+## main...origin/main
+7f421282dc187138f92c5bdb93713c2cc90984509c4fc8ce957a66dfa6e4b5c5  /root/GitHub-KUZAI-TRAIN/KUZAI-TRAIN/INFERENCE-ARCHITECTURE.md
+REPOSITORY_INVENTORY=PASS
+=== 05 - SYSTEMD TOPOLOGY ===
+UNIT=llama-server-a.service
+Restart=always
+TimeoutStopUSec=1min 30s
+RuntimeMaxUSec=infinity
+MainPID=0
+WorkingDirectory=/opt/src/llama.cpp
+User=llm
+Group=llm
+ReadWritePaths=/opt/llm /var/log/llm-duo
+ProtectSystem=full
+Requires=system.slice sysinit.target -.mount
+Wants=network-online.target tmp.mount
+After=basic.target sysinit.target system.slice systemd-tmpfiles-setup.service systemd-journald.socket network-online.target tmp.mount -.mount
+LoadState=loaded
+ActiveState=inactive
+SubState=dead
+FragmentPath=/etc/systemd/system/llama-server-a.service
+UnitFileState=disabled
+UNIT=kuz-tensa-api-experimental.service
+Restart=no
+TimeoutStopUSec=1min 30s
+RuntimeMaxUSec=infinity
+MainPID=0
+WorkingDirectory=
+User=
+Group=
+ReadWritePaths=
+ProtectSystem=no
+Requires=
+Wants=
+After=
+LoadState=not-found
+ActiveState=inactive
+SubState=dead
+FragmentPath=
+UnitFileState=
+UNIT=kuzai-agents.service
+Restart=on-failure
+TimeoutStopUSec=20s
+RuntimeMaxUSec=infinity
+MainPID=1130
+WorkingDirectory=/opt/kuzai-agents
+User=kuzai-agents
+Group=kuzai-agents
+ReadWritePaths=
+ProtectSystem=strict
+Requires=system.slice sysinit.target -.mount
+Wants=tmp.mount
+After=-.mount systemd-remount-fs.service basic.target systemd-tmpfiles-setup.service systemd-journald.socket system.slice llama-server-a.service sysinit.target tmp.mount
+LoadState=loaded
+ActiveState=active
+SubState=running
+FragmentPath=/etc/systemd/system/kuzai-agents.service
+UnitFileState=enabled
+UNIT=kuzai-git-rag.service
+Restart=on-failure
+TimeoutStopUSec=1min 30s
+RuntimeMaxUSec=infinity
+MainPID=999
+WorkingDirectory=/opt/kuzai-git-rag
+User=kuzrag
+Group=www-data
+ReadWritePaths=/srv/kuzai-git-rag /var/lib/kuzai-git-rag /var/log/kuzai-git-rag
+ProtectSystem=full
+Requires=sysinit.target system.slice -.mount
+Wants=tmp.mount
+After=system.slice network.target -.mount basic.target tmp.mount sysinit.target systemd-tmpfiles-setup.service systemd-journald.socket
+LoadState=loaded
+ActiveState=active
+SubState=running
+FragmentPath=/etc/systemd/system/kuzai-git-rag.service
+UnitFileState=enabled
+UNIT=kuzai-monitor-export.service
+Restart=no
+TimeoutStopUSec=1min 30s
+RuntimeMaxUSec=infinity
+MainPID=99949
+WorkingDirectory=
+User=kuzai-agents
+Group=www-data
+ReadWritePaths=/var/lib/kuzai-monitor-export /var/lib/kuzai-agents
+ProtectSystem=strict
+Requires=sysinit.target system.slice -.mount
+Wants=tmp.mount
+After=sysinit.target -.mount tmp.mount kuzai-monitor-export.timer systemd-journald.socket basic.target system.slice systemd-tmpfiles-setup.service
+LoadState=loaded
+ActiveState=activating
+SubState=start
+FragmentPath=/etc/systemd/system/kuzai-monitor-export.service
+UnitFileState=static
+UNIT=kuzai-monitor-export.timer
+Requires=sysinit.target
+Wants=
+After=sysinit.target
+LoadState=loaded
+ActiveState=active
+SubState=running
+FragmentPath=/etc/systemd/system/kuzai-monitor-export.timer
+UnitFileState=enabled
+UNIT=kuzai-train-export.service
+Restart=no
+TimeoutStopUSec=1min 30s
+RuntimeMaxUSec=infinity
+MainPID=99950
+WorkingDirectory=/opt/kuzai-train-export
+User=root
+Group=root
+ReadWritePaths=/var/lib/kuzai-train-export
+ProtectSystem=strict
+Requires=system.slice -.mount sysinit.target
+Wants=tmp.mount
+After=systemd-tmpfiles-setup.service systemd-journald.socket system.slice -.mount sysinit.target systemd-remount-fs.service tmp.mount basic.target kuzai-train-export.timer
+LoadState=loaded
+ActiveState=activating
+SubState=start
+FragmentPath=/etc/systemd/system/kuzai-train-export.service
+UnitFileState=static
+UNIT=kuzai-train-export.timer
+Requires=sysinit.target
+Wants=
+After=sysinit.target
+LoadState=loaded
+ActiveState=active
+SubState=running
+FragmentPath=/etc/systemd/system/kuzai-train-export.timer
+UnitFileState=enabled
+UNIT=mini-kuzai-dev-flow.service
+Restart=no
+TimeoutStopUSec=1min 30s
+RuntimeMaxUSec=infinity
+MainPID=0
+WorkingDirectory=/root/GitHub-Mini-Kuzai/Mini-Kuzai
+User=root
+Group=
+ReadWritePaths=
+ProtectSystem=no
+Requires=sysinit.target system.slice -.mount
+Wants=network-online.target
+After=network-online.target -.mount system.slice mini-kuzai-dev-flow.timer basic.target sysinit.target systemd-journald.socket
+LoadState=loaded
+ActiveState=inactive
+SubState=dead
+FragmentPath=/etc/systemd/system/mini-kuzai-dev-flow.service
+UnitFileState=static
+UNIT=mini-kuzai-dev-flow.timer
+Requires=sysinit.target
+Wants=
+After=sysinit.target
+LoadState=loaded
+ActiveState=active
+SubState=waiting
+FragmentPath=/etc/systemd/system/mini-kuzai-dev-flow.timer
+UnitFileState=enabled
+UNIT=mini-kuzai-youtube-final.service
+Restart=no
+TimeoutStopUSec=1min 30s
+RuntimeMaxUSec=infinity
+MainPID=0
+WorkingDirectory=/root/GitHub-Mini-Kuzai/Mini-Kuzai_YOUTUBE
+User=
+Group=
+ReadWritePaths=
+ProtectSystem=no
+Requires=sysinit.target -.mount system.slice
+Wants=network-online.target
+After=mini-kuzai-youtube-final.timer sysinit.target basic.target -.mount network-online.target systemd-journald.socket system.slice
+LoadState=loaded
+ActiveState=inactive
+SubState=dead
+FragmentPath=/etc/systemd/system/mini-kuzai-youtube-final.service
+UnitFileState=static
+UNIT=mini-kuzai-youtube-final.timer
+Requires=-.mount sysinit.target
+Wants=
+After=-.mount sysinit.target
+LoadState=loaded
+ActiveState=active
+SubState=waiting
+FragmentPath=/etc/systemd/system/mini-kuzai-youtube-final.timer
+UnitFileState=enabled
+UNIT=apache2.service
+Restart=on-abort
+TimeoutStopUSec=1min 30s
+RuntimeMaxUSec=infinity
+MainPID=1040
+WorkingDirectory=
+User=
+Group=
+ReadWritePaths=
+ProtectSystem=no
+Requires=sysinit.target system.slice -.mount
+Wants=tmp.mount
+After=system.slice nss-lookup.target remote-fs.target -.mount systemd-tmpfiles-setup.service systemd-journald.socket network.target tmp.mount basic.target sysinit.target
+LoadState=loaded
+ActiveState=active
+SubState=running
+FragmentPath=/usr/lib/systemd/system/apache2.service
+UnitFileState=enabled
+=== 06 - APPLICATION AND SUPERVISOR CONTRACTS ===
+APPLICATION=KUZAI-CHAT
+FILE=_system/etc/searxng/settings.yml BASE_URL=1
+FILE=app/config.php PORT_8080=3 CHAT_COMPLETIONS=1 MODELS_ENDPOINT=1 LLAMA_BACKEND=1 QWEN3_MODEL=1 REASONING_CONTENT=1 HTTP_TIMEOUT=1
+FILE=app/git-rag.config.php HTTP_TIMEOUT=1
+FILE=public/api/chat.php HTTP_TIMEOUT=12
+FILE=public/api/git-rag-git-commit.php HTTP_TIMEOUT=1
+FILE=public/api/git-rag-git-diff.php HTTP_TIMEOUT=1
+FILE=public/api/git-rag-git-pull.php HTTP_TIMEOUT=1
+FILE=public/api/git-rag-git-push.php HTTP_TIMEOUT=1
+FILE=public/api/git-rag-git-status.php HTTP_TIMEOUT=1
+FILE=public/api/git-rag-index.php HTTP_TIMEOUT=4
+FILE=public/api/git-rag-query.php HTTP_TIMEOUT=4
+FILE=public/api/status.php HEALTH_ENDPOINT=1 HTTP_TIMEOUT=2
+FILE=public/api/web-search.php HTTP_TIMEOUT=1
+FILE=public/assets/js/app.js LLAMA_BACKEND=1
+FILE=public/assets/js/git-rag-page.js LLAMA_BACKEND=1
+FILE=public/index.php CHAT_COMPLETIONS=1 LLAMA_BACKEND=1
+FILE=public/personality.php BASE_URL=6
+FILE=public/profiles.php BASE_URL=3
+FILES_SCANNED=32
+FILES_MATCHED=18
+APPLICATION=KUZAI-AGENTS
+FILE=config/kuzai-agents.service LLAMA_BACKEND=1
+FILE=core/agent_engine.py PORT_8080=1 CHAT_COMPLETIONS=1 QWEN3_MODEL=1 TOOL_CALLS=3 STREAMING=16 HTTP_TIMEOUT=1
+FILE=core/agent_stream.py LLAMA_BACKEND=1 TOOL_CALLS=3 TOOL_CHOICE=4 REASONING_CONTENT=1 STREAMING=2 HTTP_TIMEOUT=1
+FILE=core/agent_telemetry.py TOOL_CALLS=1 STREAMING=4 HTTP_TIMEOUT=1
+FILE=core/flow_collection.py HTTP_TIMEOUT=1
+FILE=core/flow_receipt_source.py HTTP_TIMEOUT=1
+FILE=core/git_transaction.py HTTP_TIMEOUT=1
+FILE=core/runtime_control.py STREAMING=2 HTTP_TIMEOUT=2
+FILE=core/system_telemetry.py HTTP_TIMEOUT=1 GPU_TELEMETRY=1
+FILE=core/training_live.py STREAMING=2
+FILE=tools/agent_runtime_daemon.py PORT_8080=1 TOOL_CALLS=1 TOOL_CHOICE=2 STREAMING=3 HTTP_TIMEOUT=1
+FILE=tools/cross_profile_deploy.py LLAMA_BACKEND=1 HTTP_TIMEOUT=11
+FILE=tools/export_ci_status.py STREAMING=5 HTTP_TIMEOUT=4
+FILE=tools/export_kuzai_train_status.py STREAMING=6 HTTP_TIMEOUT=1
+FILE=tools/export_mini_kuzai_v86.py HTTP_TIMEOUT=1
+FILE=tools/export_scientific_history.py HTTP_TIMEOUT=2
+FILE=tools/final_provenance.py HTTP_TIMEOUT=2
+FILE=tools/final_runtime_binding.py HTTP_TIMEOUT=1
+FILE=tools/gogit_public.py QWEN3_MODEL=36 HTTP_TIMEOUT=1
+FILE=tools/install_agent_runtime.py LLAMA_BACKEND=1 STREAMING=4 HTTP_TIMEOUT=8
+FILE=tools/install_monitor.sh LLAMA_BACKEND=2
+FILE=tools/install_qwen35_profile.py PORT_8080=3 MODELS_ENDPOINT=1 HEALTH_ENDPOINT=1 METRICS_ENDPOINT=1 LLAMA_BACKEND=2 QWEN3_MODEL=3 HTTP_TIMEOUT=10
+FILE=tools/monitor_export.py HTTP_TIMEOUT=1
+FILE=tools/monitor_layout.py PORT_8080=1 MODELS_ENDPOINT=1 HTTP_TIMEOUT=1
+FILE=tools/public-audits/agent_mini_kuzai_readonly.py LLAMA_BACKEND=2 HTTP_TIMEOUT=1
+FILE=tools/public-audits/agent_orchestration.py LLAMA_BACKEND=2 HTTP_TIMEOUT=1
+FILE=tools/public-audits/agent_orchestration_v2.py LLAMA_BACKEND=2 HTTP_TIMEOUT=1
+FILE=tools/public-audits/agent_project_readonly.py LLAMA_BACKEND=2 HTTP_TIMEOUT=1
+FILE=tools/public-audits/agent_runtime_hardening.py LLAMA_BACKEND=2 HTTP_TIMEOUT=2
+FILE=tools/public-audits/agent_runtime_isolation.py PORT_8080=1 LLAMA_BACKEND=1 HTTP_TIMEOUT=5
+FILE=tools/public-audits/ci_status_runtime.py LLAMA_BACKEND=2 STREAMING=3 HTTP_TIMEOUT=6
+FILE=tools/public-audits/cross_profile_runtime.py HTTP_TIMEOUT=4
+FILE=tools/public-audits/documentation.py LLAMA_BACKEND=1 QWEN3_MODEL=1
+FILE=tools/public-audits/engine_version.py LLAMA_BACKEND=1 HTTP_TIMEOUT=1
+FILE=tools/public-audits/gogit_runtime.py LLAMA_BACKEND=1 HTTP_TIMEOUT=1
+FILE=tools/public-audits/migration_preflight.py PORT_8080=1 MODELS_ENDPOINT=1 LLAMA_BACKEND=1 QWEN3_MODEL=2 HTTP_TIMEOUT=2 GPU_TELEMETRY=1
+FILE=tools/public-audits/model_integrity.py QWEN3_MODEL=1
+FILE=tools/public-audits/monitor_final.py LLAMA_BACKEND=1
+FILE=tools/public-audits/monitor_inventory.py LLAMA_BACKEND=1 HTTP_TIMEOUT=1
+FILE=tools/public-audits/qwen35_benchmark.py PORT_8080=1 CHAT_COMPLETIONS=1 MODELS_ENDPOINT=1 QWEN3_MODEL=2 HTTP_TIMEOUT=3 GPU_TELEMETRY=1
+FILE=tools/public-audits/qwen35_budget_1024_on.py PORT_8080=1 CHAT_COMPLETIONS=1 QWEN3_MODEL=1 REASONING_CONTENT=1 HTTP_TIMEOUT=1
+FILE=tools/public-audits/qwen35_budget_128_on.py PORT_8080=1 CHAT_COMPLETIONS=1 QWEN3_MODEL=1 REASONING_CONTENT=1 HTTP_TIMEOUT=1
+FILE=tools/public-audits/qwen35_budget_2048_on.py PORT_8080=1 CHAT_COMPLETIONS=1 QWEN3_MODEL=1 REASONING_CONTENT=1 HTTP_TIMEOUT=1
+FILE=tools/public-audits/qwen35_budget_512_on.py PORT_8080=1 CHAT_COMPLETIONS=1 QWEN3_MODEL=1 REASONING_CONTENT=1 HTTP_TIMEOUT=1
+FILE=tools/public-audits/qwen35_budget_options.py LLAMA_BACKEND=1 QWEN3_MODEL=1 HTTP_TIMEOUT=1
+FILE=tools/public-audits/qwen35_context_16384.py PORT_8080=1 CHAT_COMPLETIONS=1 QWEN3_MODEL=1 HTTP_TIMEOUT=4 GPU_TELEMETRY=1
+FILE=tools/public-audits/qwen35_context_32768.py PORT_8080=1 CHAT_COMPLETIONS=1 QWEN3_MODEL=1 HTTP_TIMEOUT=4 GPU_TELEMETRY=1
+FILE=tools/public-audits/qwen35_context_61440.py PORT_8080=1 CHAT_COMPLETIONS=1 QWEN3_MODEL=1 HTTP_TIMEOUT=4 GPU_TELEMETRY=1
+FILE=tools/public-audits/qwen35_context_8192.py PORT_8080=1 CHAT_COMPLETIONS=1 QWEN3_MODEL=1 HTTP_TIMEOUT=4 GPU_TELEMETRY=1
+FILE=tools/public-audits/qwen35_multi_tools.py PORT_8080=1 CHAT_COMPLETIONS=1 QWEN3_MODEL=1 TOOL_CALLS=2 STREAMING=1 HTTP_TIMEOUT=1
+FILE=tools/public-audits/qwen35_native_capacity.py PORT_8080=1 MODELS_ENDPOINT=1 HEALTH_ENDPOINT=1 QWEN3_MODEL=1 STREAMING=1 HTTP_TIMEOUT=5 GPU_TELEMETRY=1
+FILE=tools/public-audits/qwen35_production.py PORT_8080=2 CHAT_COMPLETIONS=1 MODELS_ENDPOINT=1 HEALTH_ENDPOINT=1 METRICS_ENDPOINT=1 LLAMA_BACKEND=2 QWEN3_MODEL=1 REASONING_CONTENT=1 HTTP_TIMEOUT=7 GPU_TELEMETRY=1
+FILE=tools/public-audits/qwen35_runtime.py PORT_8080=1 LLAMA_BACKEND=2 QWEN3_MODEL=1 HTTP_TIMEOUT=3 GPU_TELEMETRY=1
+FILE=tools/public-audits/qwen35_streaming.py PORT_8080=1 CHAT_COMPLETIONS=1 QWEN3_MODEL=1 REASONING_CONTENT=1 STREAMING=2 HTTP_TIMEOUT=1
+FILE=tools/public-audits/qwen35_thinking_4096_on.py PORT_8080=1 CHAT_COMPLETIONS=1 QWEN3_MODEL=1 REASONING_CONTENT=1 HTTP_TIMEOUT=1
+FILE=tools/public-audits/qwen35_thinking_8192_on.py PORT_8080=1 CHAT_COMPLETIONS=1 QWEN3_MODEL=1 REASONING_CONTENT=1 HTTP_TIMEOUT=1
+FILE=tools/public-audits/qwen35_thinking_off.py PORT_8080=1 CHAT_COMPLETIONS=1 QWEN3_MODEL=1 REASONING_CONTENT=1 HTTP_TIMEOUT=1
+FILE=tools/public-audits/qwen35_thinking_on.py PORT_8080=1 CHAT_COMPLETIONS=1 QWEN3_MODEL=1 REASONING_CONTENT=1 HTTP_TIMEOUT=1
+FILE=tools/public-audits/qwen35_thinking_tools.py PORT_8080=1 CHAT_COMPLETIONS=1 QWEN3_MODEL=1 TOOL_CALLS=3 STREAMING=1 HTTP_TIMEOUT=1
+FILE=tools/public-audits/qwen35_tool_calling.py PORT_8080=1 CHAT_COMPLETIONS=1 QWEN3_MODEL=1 TOOL_CALLS=3 STREAMING=1 HTTP_TIMEOUT=1
+FILE=tools/public-audits/qwen_multi_tools.py PORT_8080=1 CHAT_COMPLETIONS=1 QWEN3_MODEL=1 TOOL_CALLS=2 STREAMING=1 HTTP_TIMEOUT=1
+FILE=tools/public-audits/qwen_streaming.py PORT_8080=1 CHAT_COMPLETIONS=1 QWEN3_MODEL=1 REASONING_CONTENT=1 STREAMING=2 HTTP_TIMEOUT=1
+FILE=tools/public-audits/qwen_tool_calling.py PORT_8080=1 CHAT_COMPLETIONS=1 QWEN3_MODEL=1 TOOL_CALLS=3 STREAMING=1 HTTP_TIMEOUT=1
+FILE=tools/public-audits/scientific_runtime.py LLAMA_BACKEND=1 HTTP_TIMEOUT=1
+FILE=tools/public-audits/step11_flow_runtime.py LLAMA_BACKEND=2 HTTP_TIMEOUT=2
+FILE=tools/public-audits/step11_inventory.py HTTP_TIMEOUT=1
+FILE=tools/public-audits/step12_final_integration.py LLAMA_BACKEND=1 HTTP_TIMEOUT=5
+FILE=tools/public-audits/step12_start_runtime.py LLAMA_BACKEND=2 HTTP_TIMEOUT=3
+FILE=tools/qualify_ci_status.sh LLAMA_BACKEND=5
+FILE=tools/runtime_maintenance.py LLAMA_BACKEND=3 STREAMING=4 HTTP_TIMEOUT=5
+FILE=tools/start_privileged_gate.py HTTP_TIMEOUT=1
+FILE=tools/start_runtime_binding.py HTTP_TIMEOUT=1
+FILE=tools/training_monitor_patch.py STREAMING=2
+FILES_SCANNED=106
+FILES_MATCHED=73
+APPLICATION=MINI-KUZAI
+FILE=mini_kuzai/phase03_v59_trainer.py STREAMING=98
+FILE=mini_kuzai/phase03_v60_trainer.py STREAMING=98
+FILE=mini_kuzai/phase03_v61_trainer.py STREAMING=105
+FILE=mini_kuzai/phase03_v62_trainer.py STREAMING=105
+FILE=tools/ci_public_cpu_matrix.py STREAMING=4 HTTP_TIMEOUT=1
+FILE=tools/dev_flow_worker.py HTTP_TIMEOUT=11
+FILE=tools/github_discussions_history.py HTTP_TIMEOUT=1
+FILE=tools/github_discussions_step.py HTTP_TIMEOUT=1
+FILE=tools/gogit_public.py HTTP_TIMEOUT=2 GPU_TELEMETRY=1
+FILE=tools/local-review/smoltalk_v48_review.py STREAMING=11
+FILE=tools/mini_kuzai_autopilot.py STREAMING=9 HTTP_TIMEOUT=5
+FILE=tools/phase03_v56_tokenizer_benchmark.py STREAMING=4
+FILE=tools/phase03_v57_architecture_prep.py STREAMING=2
+FILE=tools/phase03_v59_final_candidate_mix.py STREAMING=2
+FILE=tools/phase03_v59_final_mix_freeze_authorization.py STREAMING=2
+FILE=tools/phase03_v59_mix_envelope.py STREAMING=2
+FILE=tools/phase03_v59_persona_exposure_policy.py STREAMING=10
+FILE=tools/phase03_v60_training_authorization.py STREAMING=3
+FILE=tools/phase03_v61_boundary_objective_preflight.py STREAMING=1
+FILE=tools/phase03_v61_training_authorization.py STREAMING=3
+FILE=tools/phase03_v62_training_authorization.py STREAMING=2
+FILE=tools/phase03_v63_semantic_generation_review_001.py STREAMING=4
+FILE=tools/phase03_v81_v62_continuation_authorization.py STREAMING=2
+FILE=tools/public-audits/phase03_ci_cpu_matrix_dynamic_001.py HTTP_TIMEOUT=1
+FILE=tools/public-audits/phase03_ci_cpu_matrix_evidence_001.py HTTP_TIMEOUT=1
+FILE=tools/public-audits/phase03_reprise_fhc2_integrity_001.py STREAMING=2 HTTP_TIMEOUT=1 GPU_TELEMETRY=2
+FILE=tools/public-audits/phase03_v56_tokenizer_scope.py STREAMING=2
+FILE=tools/public-audits/phase03_v59_bounded_pilot_run.py STREAMING=6
+FILE=tools/public-audits/phase03_v60_eos_assistant_turn_target_diagnostic.py STREAMING=13
+FILE=tools/public-audits/phase03_v60_train_run_001.py STREAMING=3
+FILE=tools/public-audits/phase03_v61_train_run_001.py STREAMING=3
+FILE=tools/public-audits/phase03_v62_train_run_001.py STREAMING=3
+FILE=tools/public-audits/phase03_v64_language_learning_diagnostic_001.py STREAMING=2
+FILE=tools/public-audits/phase03_v64_language_learning_diagnostic_002.py STREAMING=2
+FILE=tools/public-audits/phase03_v64_runtime_trace_001.py HTTP_TIMEOUT=6
+FILE=tools/public-audits/phase03_v65_token_frequency_diagnostic_001.py STREAMING=3
+FILE=tools/public-audits/phase03_v67_output_concentration_001.py STREAMING=1
+FILE=tools/public-audits/phase03_v75_cpu_preflight_001.py STREAMING=1
+FILE=tools/public-audits/phase03_v75_final_preflight_001.py HTTP_TIMEOUT=1
+FILE=tools/public-audits/phase03_v75_train_fitted_geometry_transfer_001.py STREAMING=1
+FILE=tools/public-audits/phase03_v76_cpu_preflight_001.py STREAMING=1
+FILE=tools/public-audits/phase03_v77_cpu_preflight_001.py STREAMING=1
+FILE=tools/public-audits/phase03_v78_cpu_loop_diagnostic_001.py STREAMING=1
+FILE=tools/public-audits/phase03_v78_cpu_preflight_001.py STREAMING=1
+FILE=tools/public-audits/phase03_v79_cpu_loop_diagnostic_001.py STREAMING=1
+FILE=tools/public-audits/phase03_v79_cpu_preflight_001.py STREAMING=1
+FILE=tools/public-audits/phase03_v80_cpu_preflight_001.py STREAMING=1
+FILE=tools/public-audits/phase03_v81_v62_continuation_train_001.py STREAMING=4
+FILE=tools/public-audits/phase03_v82_cpu_preflight_001.py STREAMING=3
+FILE=tools/public-audits/phase03_v82_final_preflight_001.py HTTP_TIMEOUT=1
+FILE=tools/public-audits/phase03_v83_cpu_preflight_001.py STREAMING=3
+FILE=tools/public-audits/phase03_v83_final_preflight_001.py HTTP_TIMEOUT=1
+FILE=tools/public-audits/phase03_v84_approved_readonly_preflight_001.py HTTP_TIMEOUT=2
+FILE=tools/public-audits/phase03_v84_cpu_readiness_001.py STREAMING=2 HTTP_TIMEOUT=1
+FILE=tools/public-audits/smoltalk_v42_counts.py STREAMING=2
+FILE=tools/public-audits/smoltalk_v43_triage.py STREAMING=4
+FILE=tools/public-audits/smoltalk_v44_stratified.py STREAMING=2
+FILE=tools/public-audits/smoltalk_v46_creative_review.py STREAMING=6
+FILE=tools/public-audits/smoltalk_v47_queue_integrity.py STREAMING=2
+FILE=tools/public-audits/smoltalk_v50_cognitive_screen.py STREAMING=6
+FILE=tools/run_v74_frequency_prior_001_job.py LLAMA_BACKEND=2
+FILE=tools/run_v75_train_fitted_geometry_transfer_001_job.py LLAMA_BACKEND=2
+FILE=tools/run_v76_frequency_residualized_pc1_control_001_job.py LLAMA_BACKEND=2
+FILE=tools/run_v77_residual_context_order_sensitivity_001_job.py LLAMA_BACKEND=2
+FILE=tools/run_v78_identical_context_rebatching_numerical_control_001_job.py LLAMA_BACKEND=2
+FILE=tools/run_v79_same_path_context_order_control_001_job.py LLAMA_BACKEND=2
+FILE=tools/train_v81_v62_continuation.py STREAMING=4 HTTP_TIMEOUT=1
+FILE=tools/v75_train_fitted_geometry_transfer.py STREAMING=1
+FILE=tools/v82_post_continuation_context_order_replication.py STREAMING=2
+FILE=tools/v83_post_v81_refitted_coordinate_context_order.py STREAMING=2 HTTP_TIMEOUT=1
+FILE=tools/v84_approved_readonly_preflight.py STREAMING=2 HTTP_TIMEOUT=1
+FILE=tools/v84_matched_flip_set_control.py HTTP_TIMEOUT=1
+FILE=tools/v84_permit_transition_contract.py HTTP_TIMEOUT=1
+FILE=tools/v85_design_freeze_preflight.py STREAMING=5
+FILE=tools/v85_direct_keep_locator_gogit.py STREAMING=8
+FILE=tools/v85_external_direct_keep_metadata.py STREAMING=9
+FILE=tools/v85_external_provenance_metadata.py STREAMING=5 HTTP_TIMEOUT=1
+FILE=tools/v85_hosted_locator_check.py HTTP_TIMEOUT=1
+FILE=tools/v85_hosted_normalization_check.py STREAMING=1
+FILE=tools/v85_scientific_external_loader.py STREAMING=4
+FILE=tools/v85_scientific_mask_core.py STREAMING=4
+FILE=tools/v85_scientific_stage.py HTTP_TIMEOUT=1
+FILE=tools/v85_synthetic_mask_reference.py STREAMING=3
+FILE=tools/v86_controlled_cpu_preflight.py STREAMING=2
+FILE=tools/v86_scientific_runner.py STREAMING=1
+FILES_SCANNED=534
+FILES_MATCHED=85
+APPLICATION=KUZAI-TRAIN
+FILE=tools/final_audit.py HTTP_TIMEOUT=1
+FILE=tools/gogit.py STREAMING=11 HTTP_TIMEOUT=1
+FILE=tools/gogit_sync.py STREAMING=4
+FILE=tools/inventory.py HTTP_TIMEOUT=1 GPU_TELEMETRY=1
+FILE=tools/live_export.py STREAMING=5
+FILE=tools/live_training.py STREAMING=2
+FILE=tools/python_env.py GPU_TELEMETRY=1
+FILES_SCANNED=31
+FILES_MATCHED=7
+APPLICATION=AGENTS-RUNTIME
+FILE=tools/agent_runtime_daemon.py PORT_8080=1 TOOL_CALLS=1 TOOL_CHOICE=2 STREAMING=3 HTTP_TIMEOUT=1
+FILE=tools/export_kuzai_train_status.py STREAMING=6 HTTP_TIMEOUT=1
+FILE=core/training_live.py STREAMING=2
+FILE=core/agent_telemetry.py TOOL_CALLS=1 STREAMING=4 HTTP_TIMEOUT=1
+FILE=core/agent_stream.py LLAMA_BACKEND=1 TOOL_CALLS=3 TOOL_CHOICE=4 REASONING_CONTENT=1 STREAMING=2 HTTP_TIMEOUT=1
+FILE=core/agent_engine.py PORT_8080=1 CHAT_COMPLETIONS=1 QWEN3_MODEL=1 TOOL_CALLS=3 STREAMING=16 HTTP_TIMEOUT=1
+FILES_SCANNED=14
+FILES_MATCHED=6
+APPLICATION=MONITOR-RUNTIME
+FILE=app/llm_metrics.php PORT_8080=2 MODELS_ENDPOINT=1 METRICS_ENDPOINT=1 HTTP_TIMEOUT=2
+FILE=app/system_metrics.php HTTP_TIMEOUT=1 GPU_TELEMETRY=1
+FILE=tools/gogit.py HTTP_TIMEOUT=4
+FILE=tools/gogit_transport.py STREAMING=1 HTTP_TIMEOUT=2
+FILES_SCANNED=8
+FILES_MATCHED=4
+=== SUPERVISOR CONTRACT ===
+SOURCE=api_execution.py
+FUNCTION=digest(path)
+FUNCTION=query()
+FUNCTION=exclusive_gate()
+FUNCTION=port_gate()
+FUNCTION=load_configuration()
+FUNCTION=verify_session(session)
+FUNCTION=verify_context()
+FUNCTION=shutdown_accepted(result,controlled_stop)
+FUNCTION=controlled_stop_requested(session)
+FUNCTION=execute(session)
+FUNCTION=main()
+FUNCTION=guarded_metrics()
+SUPERVISOR_PARAMETER=timeout_seconds:600
+SUPERVISOR_PARAMETER=enforce_start_gate:True
+SOURCE=supervisor.py
+FUNCTION=__init__(self,policy,storage_path)
+FUNCTION=request_stop(self,signum,frame)
+FUNCTION=read_metrics(self)
+FUNCTION=evaluate(self,metrics)
+FUNCTION=start_gate(self,metrics)
+FUNCTION=group_exists(pgid)
+FUNCTION=terminate_group(self,process)
+FUNCTION=run(self,command,telemetry_path,restore,metrics_reader,timeout_seconds,enforce_start_gate,stdout_path,stderr_path)
+=== QUALIFICATION RESULT SCHEMA ===
+ARTIFACT=result.json
+FIELD=process_group_gone:True
+FIELD=reason:str
+FIELD=restore_called:True
+FIELD=returncode:int
+FIELD=samples:int
+ARTIFACT=shutdown-status.json
+FIELD=accepted:True
+FIELD=process_group_gone:True
+FIELD=reason:str
+FIELD=returncode:int
+=== SAFETY POLICY SCHEMA ===
+POLICY=context_128k_authorized:False
+POLICY=dflash2:True
+POLICY=disk_min_free_gib:50
+POLICY=gpu_index:0
+POLICY=gpu_preflight_max_temp_c:60
+POLICY=gpu_preflight_max_used_mib:600
+POLICY=gpu_runtime_abort_temp_c:80
+POLICY=gpu_total_mib_expected:8151
+POLICY=intentional_nvme_spill_authorized:False
+POLICY_FIELD=kv_mode:str
+POLICY=max_new_tokens:512
+POLICY=prefix_cache_disk_mib:0
+POLICY=production_restore_required:False
+POLICY=ram_min_available_mib:4096
+POLICY_FIELD=reasoning_effort:str
+POLICY=schema_version:1
+POLICY=seed:42
+POLICY_FIELD=telemetry_failure_policy:str
+POLICY=telemetry_interval_ms:500
+POLICY=temperature:0
+APPLICATION_CONTRACT_INVENTORY=PASS
+=== 07 - RUNTIME FILE INTEGRITY ===
+644 root:root /var/www/KUZAI-CHAT/app/config.php
+b298ec84c299abacb4e24c376b562c29795ba7d5fd25ba2762a2b4401790426c  /var/www/KUZAI-CHAT/app/config.php
+644 root:root /var/www/KUZAI-CHAT/public/index.php
+749c8a138dee1c195b8664b0b3b249a98cd467c58a98dbe81f38c791ef11c0a7  /var/www/KUZAI-CHAT/public/index.php
+644 root:root /opt/kuzai-agents/core/agent_engine.py
+748617b0ed9c312fbc4bd4375237a7a869421c3d462429d5b88c7866f2d7f0c1  /opt/kuzai-agents/core/agent_engine.py
+644 root:root /opt/kuzai-agents/core/agent_stream.py
+1e0c3fd76e2db17c36279ac94ef93e08a1484a030474a567dd71fc9367279f2c  /opt/kuzai-agents/core/agent_stream.py
+644 root:root /opt/kuzai-agents/core/agent_telemetry.py
+60609c00d853234d9339c4df88b7ca32a8e4bc5ac3ec48e28b6e8b31db9b44e6  /opt/kuzai-agents/core/agent_telemetry.py
+644 root:root /var/www/html/KUZAI-MONITOR/index.php
+139f751565d173672c015be6ccf8e3cdaeedbfed5efd2fd28e018748641263e6  /var/www/html/KUZAI-MONITOR/index.php
+644 root:root /var/www/html/KUZAI-MONITOR/app/llm_metrics.php
+6675d8f799435c81b78075f0651818864866bc0297a3bb17dce647e66e07d762  /var/www/html/KUZAI-MONITOR/app/llm_metrics.php
+=== 08 - APACHE VALIDATION ===
+Syntax OK
+APACHE_CONFIG=PASS
+=== 09 - FINAL GUARDS ===
+LAUNCHER_FINAL_INTEGRITY=PASS
 ENGINE_MODIFIED=0
-TRAINING_STARTED=0
-V87_STARTED=0
+APPLICATION_CONFIG_MODIFIED=0
+PERMANENT_SERVICE_CREATED=0
+EXTENSA_START_REQUESTED=0
 LLAMA_CPP_START_REQUESTED=0
+TRAINING_STARTED=0
+BLIND_ACCESS=0
+V87_STARTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=KUZ-TENSA-INT-04-SHARED-BACKEND
+NEXT_ACTION=CONSOLIDATED_BACKEND_IMPLEMENTATION
