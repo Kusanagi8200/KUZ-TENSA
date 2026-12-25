@@ -1,6 +1,65 @@
 # Resume checkpoint - 2026-12-25
 
-Series 06, 07A and 07B closed with scientific reservations. 07C CPU preparation and 16K execution complete. Performance and semantic review pending. No further inference authorized by this documentation update.
+<!-- KUZ-TENSA-07C-FINAL-START -->
+
+## Latest operational resume checkpoint (2026-12-25)
+
+This checkpoint supersedes earlier operational status descriptions.
+
+Host: fhc2.
+Repository: /root/GitHub-KUZ-TENSA/KUZ-TENSA.
+Runtime: /opt/KUZ-TENSA.
+Python: /opt/KUZ-TENSA/.venv/bin/python.
+
+Current validated state:
+
+- STEP 07C-05B completed successfully.
+- Context scaling operationally validated through 65536 tokens.
+- Actual maximum validated input: 64512 tokens.
+- Decode throughput at 64K: 105.10 tokens/s.
+- Peak VRAM: 7648 MiB.
+- Peak GPU temperature: 54 C.
+- Minimum available RAM: 10134.54 MiB.
+- Final contextual markers: 3/3.
+- Temporary experimental unit removed.
+- Final GPU memory usage: 2 MiB.
+
+Evidence directories:
+
+- 16K: /opt/KUZ-TENSA/logs/07C-03-20261225T161527Z-mVptcq
+- 16K analysis: /opt/KUZ-TENSA/logs/20261225T162147Z-07C-03A-ALvIBy
+- 32K: /opt/KUZ-TENSA/logs/07C-04-20261225T164509Z-BAHvOO
+- 64K: /opt/KUZ-TENSA/logs/07C-05-20261225T165259Z-9B7peD
+
+Qualified 64K launcher:
+
+/opt/KUZ-TENSA/logs/20261225T164827Z-07C-05A-u5D9Th
+
+The llama-server-a.service remains stopped and disabled.
+Port 8080 remains intentionally unavailable.
+Reactivation requires an explicit operator decision.
+
+Next proposed action: controlled 128K context extension.
+
+Before proceeding:
+
+1. Verify the latest GOGIT receipt and Git synchronization.
+2. Obtain explicit authorization for the 128K experiment.
+3. Verify model, corpus and launcher integrity.
+4. Derive and qualify the 128K launcher.
+5. Preserve existing qualified launchers and safety supervisor.
+6. Stop on any mandatory integrity or safety failure.
+
+No training, V87 launch, permanent service installation or
+automatic production integration is authorized.
+
+Operational qualification: PASS.
+Scientific qualification: PARTIAL.
+
+<!-- KUZ-TENSA-07C-FINAL-END -->
+
+
+Series 06, 07A and 07B closed with scientific reservations. Series 07C operationally complete through 64K. Scientific qualification remains partial. No further inference authorized by this documentation update.
 
 FHC2 root; repository /root/GitHub-KUZ-TENSA/KUZ-TENSA; runtime /opt/KUZ-TENSA; upstream commit 77dec51a85e1c1587d9c4db0708aba0745175ed7. RTX 5060 Laptop 8151 MiB, 32 GB RAM, CUDA toolkit 13.2.86, driver 580.178.04. Models Qwen4-35B-A3B-NVFP4 and DFlash2, locally verified 41-file manifest /opt/KUZ-TENSA/logs/model-sha256-JYPal5. Exact HF revisions still to record.
 

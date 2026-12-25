@@ -1,5 +1,86 @@
 # Benchmark protocol
 
+<!-- KUZ-TENSA-07C-FINAL-START -->
+
+## STEP 07C - Consolidated context scaling results
+
+Date: 2026-12-25.
+
+Extensa v0.8.2, Qwen4-35B-A3B-NVFP4,
+RTX 5060 Laptop GPU, 8151 MiB VRAM, 32 GB RAM.
+
+Controlled parameters:
+
+- INT8 main KV cache and DFlash2 enabled.
+- Seed 42, temperature 0, reasoning effort low.
+- Maximum generation length: 512 tokens.
+- Frozen expert routing profile.
+- Native pretokenized input.
+- Persistent prefix cache disabled.
+- NVMe KV spill disabled.
+- Telemetry target interval: 500 ms.
+
+The 16K runs temporarily stopped and restored llama.cpp.
+The 32K and 64K runs used GPU-exclusive mode.
+
+### Measured results
+
+| Metric | A | B | C | D |
+|---|---:|---:|---:|---:|
+| Configured context | 16384 | 16384 | 32768 | 65536 |
+| Actual input tokens | 4096 | 15360 | 31744 | 64512 |
+| Generated tokens | 512 | 512 | 512 | 512 |
+| Prefill tokens/s | 1998.1 | 3644.8 | 3706.3 | 2277.6 |
+| Decode tokens/s | 125.28 | 127.79 | 118.63 | 105.10 |
+| Prefill seconds | 2.05 | 4.21 | 8.56 | 28.32 |
+| Decode seconds | 4.087 | 4.006 | 4.316 | 4.872 |
+| Peak VRAM MiB | 7646 | 7646 | 7646 | 7648 |
+| Mean VRAM MiB | 4795.38 | 4876.94 | 5433.95 | 6392.95 |
+| Minimum available RAM MiB | 10261.48 | 10034.78 | 10136.59 | 10134.54 |
+| Peak GPU temperature C | 48 | 52 | 51 | 54 |
+| DFlash2 acceptance percent | 53.9 | 57.2 | 55.7 | 58.2 |
+| Final answer markers | 3/3 | 3/3 | 3/3 | 3/3 |
+| Operational result | PASS | PASS | PASS | PASS |
+
+### Scaling analysis
+
+Total actual input: 115712 tokens.
+Total generated output: 2048 tokens.
+
+Between 32K and 64K:
+
+- Input volume increased by 103.23 percent.
+- Prefill throughput decreased by 38.55 percent.
+- Decode throughput decreased by 11.41 percent.
+- Peak VRAM increased by 2 MiB.
+- DFlash2 acceptance increased by 2.5 percentage points.
+
+The 64K run recovered all three contextual markers.
+GPU memory returned to 2 MiB after execution.
+
+No explicit KV host spill diagnostic was captured.
+The underlying cause of the prefill slowdown remains unqualified.
+
+
+### Scientific limitations
+
+- One execution per corpus.
+- Synthetic corpora have limited lexical diversity.
+- Marker recovery does not establish semantic accuracy.
+- Marker positions are approximate.
+- All runs reached the 512-token generation limit.
+- Host KV spill was not directly demonstrated.
+- NVMe KV spill was disabled.
+- Global memory telemetry does not establish KV placement.
+- Continuous power, PCIe traffic and NVMe I/O were not measured.
+- 128K remains untested and unauthorized.
+
+Operational qualification: PASS.
+Scientific qualification: PARTIAL.
+
+<!-- KUZ-TENSA-07C-FINAL-END -->
+
+
 First run: 46 prompt tokens, context 16384, temperature 0, effort low, max 512 tokens, KV INT8, DFlash2 enabled. Prefill 146.4 tok/s; decode 116.55 tok/s (512 tokens / 4.393 s). DFlash2: 234 rounds, 2.18 tokens/round, 277/575 draft tokens accepted (48.2%). Dense load 1.21 s; experts 6.88 s; draft 0.19 s. Total elapsed 14 s.
 
 Extended run: same prompt (46 tokens), context 16384, temperature 0, effort low, KV INT8, DFlash2 ON, max 2048. Prefill 317.0 tok/s (0.15 s, cache hit 74.8%); decode 134.63 tok/s (2048 / 15.212 s, hit 89.9%). Warm expert slots 3274/10240, warm load 0.82 s. Dense 1.20 s, experts 7.28 s, draft 0.20 s (153.2 MiB). PCIe Gen4 x4. DFlash2 906 rounds, 2.26 tokens/round, 1140/2426 accepted (47.0%). Per round: draft 1.23 ms, target forward 14.16 ms, accept 1.26 ms, total 16.67 ms, reported miss_cpu 4.04 ms. Counters may overlap; do not sum them independently. Total wall time 26 s. Decode gain 15.51% is observational, not attributable to token budget alone because cache conditions differ. Both responses truncated. At that historical checkpoint no controlled A/B benchmark had been run.

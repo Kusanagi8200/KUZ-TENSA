@@ -1,5 +1,59 @@
 # Qualification ledger
 
+<!-- KUZ-TENSA-07C-FINAL-START -->
+
+## STEP 07C - Final operational qualification
+
+| Qualification item | Status |
+|---|---|
+| Native tokenizer reproducibility | PASS |
+| Exact token corpus construction | PASS |
+| CPU supervisor qualification | PASS |
+| Exclusive launcher qualification, 19/19 | PASS |
+| Real 16K inference | PASS |
+| Real 32K inference | PASS |
+| Real 64K inference | PASS |
+| Runtime INT8 confirmation | PASS |
+| Runtime DFlash2 confirmation | PASS |
+| Contextual marker recovery, 12/12 | PASS |
+| Temporary systemd unit cleanup | PASS |
+| GPU resource release | PASS |
+| Semantic accuracy | PARTIAL |
+| Statistical reproducibility | NOT QUALIFIED |
+| Explicit host KV spill | NOT DEMONSTRATED |
+| NVMe KV spill | NOT TESTED |
+| 128K inference | NOT TESTED |
+
+### Safety policy
+
+- GPU start temperature at most 60 C.
+- GPU start memory usage at most 600 MiB.
+- Runtime thermal abort at 80 C.
+- Minimum available RAM: 4096 MiB.
+- Minimum free storage: 50 GiB.
+- Abort on telemetry acquisition failure.
+- No automatic production service reactivation.
+- No automatic context extension.
+
+### Scientific limitations
+
+- One execution per corpus.
+- Synthetic corpora have limited lexical diversity.
+- Marker recovery does not establish semantic accuracy.
+- Marker positions are approximate.
+- All runs reached the 512-token generation limit.
+- Host KV spill was not directly demonstrated.
+- NVMe KV spill was disabled.
+- Global memory telemetry does not establish KV placement.
+- Continuous power, PCIe traffic and NVMe I/O were not measured.
+- 128K remains untested and unauthorized.
+
+Operational qualification: PASS.
+Scientific qualification: PARTIAL.
+
+<!-- KUZ-TENSA-07C-FINAL-END -->
+
+
 2026-12-24, FHC2.
 
 | Step | Evidence |
