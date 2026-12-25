@@ -1,218 +1,32 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T15:13:11Z
-SOURCE_COMMIT=8197253b2db9272a944be10326b3b81bc869bbd8
+TIMESTAMP_UTC=2026-12-25T15:18:31Z
+SOURCE_COMMIT=9f1480c373f912ff3a9287b05499f29e5de07503
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-07B-05C-SOURCE-REVIEW
-=== ARTIFACT INTEGRITY ===
-prompt.txt: Réussi
-int8.f32: Réussi
-int4.f32: Réussi
-int8.log: Réussi
-int4.log: Réussi
-ARTIFACT_INTEGRITY=PASS
-=== TOKENIZER AND KV SOURCE REFERENCES ===
-DUMP_LOGITS_MATCH_COUNT=13
-DUMP_LOGITS_SOURCE_LINES=118,135,673,680,930,1643,1644,1750,1765,1767,1794,1796,1799
-TOKENIZER_MATCH_COUNT=35
-TOKENIZER_SOURCE_LINES=14,110,334,335,344,345,544,577,579,596,597,599,601,606,609,612,614,660,934,951,953,956,1080,1082,1151,1515,1657,1682,1742,1744,1747,1782,1789,1795,1799
-CHAT_TEMPLATE_MATCH_COUNT=0
-CHAT_TEMPLATE_SOURCE_LINES=
-RAW_PROMPT_MATCH_COUNT=6
-RAW_PROMPT_SOURCE_LINES=557,598,784,1437,1622,1790
-KV_MODE_MATCH_COUNT=49
-KV_MODE_SOURCE_LINES=109,111,115,119,123,128,213,369,414,423,433,548,549,643,644,645,648,675,707,938,969,977,1032,1033,1097,1098,1135,1136,1140,1145,1164,1191,1435,1436,1600,1603,1604,1606,1607,1609,1610,1612,1699,1700,1779,1780,1789,1800,1808
-ROWS_FROM_MATCH_COUNT=9
-ROWS_FROM_SOURCE_LINES=936,961,963,993,1006,1422,1507,1643,1800
-PROMPT_IDS_MATCH_COUNT=15
-PROMPT_IDS_SOURCE_LINES=595,597,599,616,618,667,714,718,724,729,1411,1464,1658,1659,1661
-=== TARGETED SOURCE EXCERPTS ===
-L367: #ifdef EXTENSA_MODEL_QWEN4_MOE
-L368:
-L369: int cmd_inspect_qwen4(const std::string& model_dir, uint32_t ctx_tokens, bool q4_kv) {
-L370: using namespace extensa;
-L371: using namespace extensa::models::qwen4_moe;
-L412: }
-L413:
-L414: auto plan = compute_memory_plan(cfg, dev, ctx_tokens, /*fp8_dense=*/true, q4_kv);
-L415: print_memory_plan(plan, dev);
-L416: return 0;
-L421: float lora_scale,
-L422: uint32_t ctx_tokens,
-L423: bool q4_kv,
-L424: bool direct_ple,
-L425: const extensa::ExpertStoreOptions& expert_store) {
-L431: Qwen4Weights w;
-L432: w.expert_store = expert_store;
-L433: w.q4_kv = q4_kv;
-L434: w.lora_dir = lora_dir;
-L435: w.lora_scale = lora_scale;
-L546: const std::string& effort,
-L547: uint32_t ctx_tokens,
-L548: bool q4_kv,
-L549: bool kv_mode_explicit,
-L550: uint32_t max_tokens,
-L641: }
-L642:
-L643: const auto kv_sel = auto_select_kv_mode(kv_mode_explicit, q4_kv, dev.vram_total_bytes, ctx_tokens);
-L644: q4_kv = kv_sel.q4_kv;
-L645: w.q4_kv = q4_kv;
-L646: if (kv_sel.auto_selected) {
-L647: std::fprintf(stderr,
-L673: // direct_ple is still true here only for --direct-ple, dump-logits, or hosts outside the high-RAM auto policy,
-L674: // so it doubles as the "keep the 64 MiB PLE row cache default" signal for Qwen4Engine::init.
-L675: if (!eng.init(&w, ctx_tokens, err, drafter.is_loaded() ? &drafter : nullptr, vram_headroom_mib, ple_cache_mb, q4_kv,
-L676: /*direct_ple_explicit=*/direct_ple)) {
-L677: std::fprintf(stderr, "engine init error: %s\n", err.c_str());
-L705: std::fprintf(stderr, "[extensa] ready: dense=%.2fs, experts=%.2fs, vram_cache=%u/%u slots (warm=%u in %.2fs) [KV=%s]%s%s\n",
-L706: w.dense_load_sec, w.experts_load_sec, w.expert_cache_slots, Qwen4A3BShape::kTotalExperts,
-L707: warm_loaded, warm_sec, eng.q4_kv() ? "INT4" : "INT8", w.lora_loaded ? " [LoRA ON]" : "",
-L708: eng.has_drafter() ? " [DFlash2 ON]" : "");
-L709:
-L928: }
-L929:
-L930: int cmd_dump_logits_qwen4(const std::string& model_dir,
-L931: const std::string& lora_dir,
-L932: float lora_scale,
-L934: const std::vector<int32_t>& pretokenized_ids,
-L935: const std::string& out_path,
-L936: uint64_t rows_from,
-L937: uint32_t ctx_tokens,
-L938: bool q4_kv,
-L939: bool direct_ple,
-L940: uint32_t ple_cache_mb,
-L959: return 1;
-L960: }
-L961: if (rows_from >= ids.size()) {
-L962: std::fprintf(stderr, "error: --rows-from %llu leaves no rows (prompt has %zu tokens)\n",
-L963: static_cast<unsigned long long>(rows_from), ids.size());
-L964: return 2;
-L965: }
-L967: Qwen4Weights w;
-L968: w.expert_store = expert_store;
-L969: w.q4_kv = q4_kv;
-L970: w.lora_dir = lora_dir;
-L971: w.lora_scale = lora_scale;
-L975: }
-L976: Qwen4Engine eng;
-L977: if (!eng.init(&w, ctx_tokens, err, nullptr, 64, ple_cache_mb, q4_kv, /*direct_ple_explicit=*/direct_ple)) {
-L978: std::fprintf(stderr, "engine init error: %s\n", err.c_str());
-L979: return 1;
-L991: return 1;
-L992: }
-L993: if (i < rows_from) continue;  // the token still ran; only its row is not written
-L994: if (!eng.copy_logits_to_host(row, err)) {
-L995: std::fprintf(stderr, "copy_logits error: %s\n", err.c_str());
-L1004: }
-L1005: std::fprintf(stderr, "[extensa] dumped %zu logit rows (%zu floats each, rows %llu..%zu) to %s (slots=%u)\n",
-L1006: ids.size() - static_cast<size_t>(rows_from), row.size(), static_cast<unsigned long long>(rows_from),
-L1007: ids.size() - 1, out_path.c_str(), w.expert_cache_slots);
-L1008: return 0;
-L1030: const std::string& effort,
-L1031: uint32_t ctx_tokens,
-L1032: bool q4_kv,
-L1033: bool kv_mode_explicit,
-L1034: bool direct_ple,
-L1095: const bool retain_ram = idle_sleep_sec && use_fast_load && expert_store.mode != ExpertStoreMode::Mmap;
-L1096:
-L1097: bool eff_q4_kv = q4_kv;
-L1098: bool kv_auto_resolved = kv_mode_explicit;
-L1099:
-L1133: if (!kv_auto_resolved) {
-L1134: const auto kv_sel =
-L1135: auto_select_kv_mode(/*kv_mode_explicit=*/false, eff_q4_kv, dev.vram_total_bytes, ctx_tokens);
-L1136: eff_q4_kv = kv_sel.q4_kv;
-L1137: kv_auto_resolved = true;
-L1138: if (kv_sel.auto_selected) {
-L1143: }
-L1144: }
-L1145: w->q4_kv = eff_q4_kv;
-L1146:
-L1147: if (!dflash_dir.empty()) {
-L1162: auto eng = std::make_unique<Qwen4Engine>();
-L1163: if (!eng->init(w.get(), ctx_tokens, werr, (drafter && drafter->is_loaded()) ? drafter.get() : nullptr,
-L1164: vram_headroom_mib, ple_cache_mb, eff_q4_kv, /*direct_ple_explicit=*/direct_ple)) {
-L1165: eng.reset();  // Engine references weights and drafter, even on partial init.
-L1166: w.reset();
-L1189: std::fprintf(stderr, "[extensa] ready: dense=%.2fs, experts=%.2fs, vram_cache=%u/%u slots (warm=%u in %.2fs) [KV=%s]%s%s\n",
-L1190: w->dense_load_sec, w->experts_load_sec, w->expert_cache_slots, Qwen4A3BShape::kTotalExperts,
-L1191: warm_loaded, warm_sec, eng->q4_kv() ? "INT4" : "INT8", w->lora_loaded ? " [LoRA ON]" : "",
-L1192: eng->has_drafter() ? " [DFlash2 ON]" : "");
-L1193: if (eng->disk_prefix_cache_enabled()) {
-L1420: float spec_relaxed_entropy = 1.2f;
-L1421: bool deterministic_promotions = false;
-L1422: uint64_t rows_from = 0;
-L1423: std::string expert_profile;
-L1424: std::string effort = "low";
-L1433: bool direct_ple = true;
-L1434: bool ple_mode_explicit = false;  // --buffered-ple / --direct-ple override the high-RAM auto policy
-L1435: bool q4_kv = false;
-L1436: bool kv_mode_explicit = false;
-L1437: bool raw_prompt = false;
-L1505: deterministic_promotions = true;
-L1506: } else if (a == "--rows-from" && i + 1 < argc) {
-L1507: if (!parse_u64_cli(argv[++i], rows_from)) {
-L1508: std::fprintf(stderr, "invalid --rows-from (expected unsigned integer row index)\n");
-L1509: return 2;
-L1601: const std::string mode = argv[++i];
-L1602: if (mode == "int8") {
-L1603: q4_kv = false;
-L1604: kv_mode_explicit = true;
-L1605: } else if (mode == "int4") {
-L1606: q4_kv = true;
-L1607: kv_mode_explicit = true;
-L1608: } else if (mode == "auto") {
-L1609: q4_kv = false;
-L1610: kv_mode_explicit = false;
-L1611: } else {
-L1641: return 2;
-L1642: }
-L1643: if (rows_from != 0 && cmd != "dump-logits") {
-L1644: std::fprintf(stderr, "error: --rows-from is only valid for dump-logits\n");
-L1645: return 2;
-L1697: (void) direct_ple;
-L1698: (void) ple_mode_explicit;
-L1699: (void) q4_kv;
-L1700: (void) kv_mode_explicit;
-L1701: (void) profile;
-L1777: #endif
-L1778: }
-L1779: if (cmd == "inspect") return cmd_inspect_qwen4(model_dir, ctx_tokens, q4_kv);
-L1780: if (cmd == "load-test") return cmd_load_test_qwen4(model_dir, lora_dir, lora_scale, ctx_tokens, q4_kv, direct_ple, expert_store);
-L1781: if (cmd == "generate") {
-L1782: if (prompt.empty() && pretokenized_ids.empty() && image_paths.empty()) {
-L1787: spec_relaxed_set, spec_relaxed_tau, spec_relaxed_entropy,
-L1788: expert_profile, deterministic_promotions, prompt,
-L1789: pretokenized_ids, image_paths, effort, ctx_tokens, q4_kv, kv_mode_explicit,
-L1790: max_tokens, temperature, top_p, top_k, rep_penalty, seed, direct_ple, raw_prompt,
-L1791: profile, vram_headroom_mib, ple_cache_mb, json_object_mode, json_schema_file,
-L1797: return 2;
-L1798: }
-L1799: return cmd_dump_logits_qwen4(model_dir, lora_dir, lora_scale, prompt, pretokenized_ids, out_path,
-L1800: rows_from, ctx_tokens, q4_kv, direct_ple, ple_cache_mb, expert_store);
-L1801: }
-L1802: if (cmd == "serve") {
-L1806: expert_profile, host, port,
-L1808: ctx_tokens, q4_kv, kv_mode_explicit, direct_ple, vram_headroom_mib, ple_cache_mb,
-L1809: expert_store, prefix_cache_opts, prefix_cache_explicit);
-L1810: }
-=== EXISTING EXPORT LOGS ===
-MODE_REQUESTED=INT8
-[extensa] dumped 85 logit rows (248320 floats each, rows 0..84) to /opt/KUZ-TENSA/logs/20261225T151025Z-07B-05B-K4rjoj/int8.f32 (slots=3300)
-INT8_LOG_REVIEW=PASS
-MODE_REQUESTED=INT4
-[extensa] dumped 85 logit rows (248320 floats each, rows 0..84) to /opt/KUZ-TENSA/logs/20261225T151025Z-07B-05B-K4rjoj/int4.f32 (slots=3300)
-INT4_LOG_REVIEW=PASS
-SOURCE_REVIEW_EXTRACTION=PASS
-=== PRODUCTION HEALTH ===
+STEP_ID=KUZ-TENSA-07B-06A-DOCUMENTATION-BACKUP
+PREFLIGHT=PASS
+README.md: Réussi
+docs/BENCHMARKS.md: Réussi
+docs/QUALIFICATION.md: Réussi
+docs/ROADMAP.md: Réussi
+docs/RESUME.md: Réussi
+BACKUP_PATH=/root/KUZ-TENSA-backups/20261225T151830Z-07B-06-t7pUa4
+GIT_HEAD=9f1480c373f912ff3a9287b05499f29e5de07503
+BACKUP_FILES=5
+BACKUP_INTEGRITY=PASS
+REMOTE_SYNC=PASS
 {"status":"ok"}
 PRODUCTION_HEALTH=PASS
+RECOMMENDED_KV=INT8
+KLD_LEVEL2=DEFERRED
+INT4_NUMERICAL_GATE=FAIL
+SCIENTIFIC_QUALIFICATION=PARTIAL
+DOCUMENTATION_MODIFIED=0
 EXIT_CODE=0
 NEW_INFERENCE_STARTED=0
-SERVICE_STOPPED=0
 TRAINING_STARTED=0
 V87_STARTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=FINAL_KV_QUALIFICATION_REVIEW
+NEXT_ACTION=UPDATE_GITHUB_DOCUMENTATION
