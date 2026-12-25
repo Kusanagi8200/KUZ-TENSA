@@ -1,89 +1,88 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T15:55:00Z
-SOURCE_COMMIT=02e81cc618cc7f3c7fd02bf7162ee300be7ead3b
+TIMESTAMP_UTC=2026-12-25T15:56:45Z
+SOURCE_COMMIT=ac81f2b98a7d6a7b9704bbc6f0c02b960be3da99
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-07C-02G-RESTORE-WRAPPER
-/opt/KUZ-TENSA/logs/20261225T155311Z-07C-02F-5UJpfA/supervisor.py: Réussi
-/opt/KUZ-TENSA/logs/20261225T155311Z-07C-02F-5UJpfA/SHA256SUMS: Réussi
-supervisor.py: Réussi
-safety-policy.json: Réussi
-test-DISK.jsonl: Réussi
-test-GPU_BUSY.jsonl: Réussi
-test-GPU_IDENTITY.jsonl: Réussi
-test-GPU_TEMP.jsonl: Réussi
-test-NORMAL_EXIT.jsonl: Réussi
-test-PROCESS_ERROR.jsonl: Réussi
-test-RAM.jsonl: Réussi
-test-SIGNAL.jsonl: Réussi
-test-SIGTERM_RESISTANT.jsonl: Réussi
-test-TELEMETRY.jsonl: Réussi
-test-TIMEOUT.jsonl: Réussi
-live-telemetry.jsonl: Réussi
+STEP_ID=KUZ-TENSA-07C-02G-R1-SYSTEMD-RECOVERY
 {"status":"ok"}
 PREFLIGHT=PASS
-RUN_PATH=/opt/KUZ-TENSA/logs/20261225T155458Z-07C-02G-7C5wsI
-BACKUP_PATH=/root/KUZ-TENSA-backups/20261225T155458Z-07C-02G-1JaJMe
+RUN_PATH=/opt/KUZ-TENSA/logs/20261225T155641Z-07C-02G-R1-LAymxQ
+BACKUP_PATH=/root/KUZ-TENSA-backups/20261225T155641Z-07C-02G-R1-SrJtmS
 supervisor.py: Réussi
+restore_wrapper.py: Réussi
 safety-policy.json: Réussi
 BACKUP_INTEGRITY=PASS
-=== PRODUCTION BASELINE ===
-MainPID=32321
-ActiveState=active
-SubState=running
-ActiveEnterTimestampMonotonic=5668406371
-InvocationID=b99a153f70104bc4ad454363ae0de7a9
-PRODUCTION_BASELINE=PASS
-=== SUPERVISOR OUTPUT CAPTURE ===
-SUPERVISOR_OUTPUT_CAPTURE_IMPLEMENTED=PASS
-=== TEMPORARY SYSTEMD SERVICE ===
-TEMPORARY_SERVICE_START=PASS
-RESTORE_WRAPPER_CREATED=PASS
+RECOVERY_ARTIFACT_COPY=PASS
+PYTHON_SYNTAX=PASS
+=== TEMPORARY UNIT CREATION ===
+TEMPORARY_UNIT_CREATED=PASS
+=== UNIT LIFECYCLE QUALIFICATION ===
+UNIT_DEFINITION_PRESERVED=PASS
+UNIT_RESTART_AFTER_STOP=PASS
+ROOT_CAUSE_CORRECTION=PASS
 === WRAPPER INTEGRATION TESTS ===
-Failed to start kuz-tensa-qualification-1798214097-6787.service: Unit kuz-tensa-qualification-1798214097-6787.service not found.
-Failed to start kuz-tensa-qualification-1798214097-6787.service: Unit kuz-tensa-qualification-1798214097-6787.service not found.
 CONCURRENT_SESSION_BLOCKED=PASS
 LOCK_REACQUISITION=PASS
 PRODUCTION_UNIT_GUARD=PASS
-Traceback (most recent call last):
-  File "<stdin>", line 86, in test
-  File "/opt/KUZ-TENSA/logs/20261225T155458Z-07C-02G-7C5wsI/supervisor.py", line 277, in run
-    restore()
-  File "/opt/KUZ-TENSA/logs/20261225T155458Z-07C-02G-7C5wsI/restore_wrapper.py", line 87, in restore
-    self.command("start")
-  File "/opt/KUZ-TENSA/logs/20261225T155458Z-07C-02G-7C5wsI/restore_wrapper.py", line 61, in command
-    subprocess.run(
-  File "/usr/lib/python3.12/subprocess.py", line 571, in run
-    raise CalledProcessError(retcode, process.args,
-subprocess.CalledProcessError: Command '['systemctl', 'start', 'kuz-tensa-qualification-1798214097-6787.service']' returned non-zero exit status 5.
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "<stdin>", line 120, in <module>
-  File "<stdin>", line 97, in test
-  File "/opt/KUZ-TENSA/logs/20261225T155458Z-07C-02G-7C5wsI/restore_wrapper.py", line 87, in restore
-    self.command("start")
-  File "/opt/KUZ-TENSA/logs/20261225T155458Z-07C-02G-7C5wsI/restore_wrapper.py", line 61, in command
-    subprocess.run(
-  File "/usr/lib/python3.12/subprocess.py", line 571, in run
-    raise CalledProcessError(retcode, process.args,
-subprocess.CalledProcessError: Command '['systemctl', 'start', 'kuz-tensa-qualification-1798214097-6787.service']' returned non-zero exit status 5.
-
-
-##### SECTION RESULTS FOR ASSISTANT ######
-REPORT_PATH=/tmp/kuz-tensa-07c-02g-jhOpRd
-ation-1798214097-6787.service not loaded.
+TEST_NORMAL_REASON=COMPLETED
+TEST_NORMAL_STDOUT_CAPTURE=PASS
+TEST_NORMAL_STDERR_CAPTURE=PASS
+TEST_NORMAL_SYSTEMD_RESTORE=PASS
+TEST_NORMAL=PASS
+TEST_PROCESS_ERROR_REASON=ABORT_PROCESS_EXIT
+TEST_PROCESS_ERROR_STDOUT_CAPTURE=PASS
+TEST_PROCESS_ERROR_STDERR_CAPTURE=PASS
+TEST_PROCESS_ERROR_SYSTEMD_RESTORE=PASS
+TEST_PROCESS_ERROR=PASS
+TEST_THERMAL_ABORT_REASON=ABORT_GPU_TEMP
+TEST_THERMAL_ABORT_STDOUT_CAPTURE=PASS
+TEST_THERMAL_ABORT_STDERR_CAPTURE=PASS
+TEST_THERMAL_ABORT_SYSTEMD_RESTORE=PASS
+TEST_THERMAL_ABORT=PASS
+LAUNCHER_EXCEPTION_RESTORE=PASS
+SYSTEMD_RESTORE_TESTS=4/4
+OUTPUT_CAPTURE_TESTS=3/3
+RESTORE_WRAPPER_QUALIFICATION=PASS
+=== PRODUCTION INVARIANCE ===
+{"status":"ok"}
+PRODUCTION_INVOCATION_UNCHANGED=PASS
+PRODUCTION_HEALTH=PASS
+=== ARTIFACT INTEGRITY ===
+supervisor.py: Réussi
+restore_wrapper.py: Réussi
+safety-policy.json: Réussi
+production-before.txt: Réussi
+production-after.txt: Réussi
+NORMAL.telemetry.jsonl: Réussi
+PROCESS_ERROR.telemetry.jsonl: Réussi
+restore-exception.jsonl: Réussi
+restore-NORMAL.jsonl: Réussi
+restore-PROCESS_ERROR.jsonl: Réussi
+restore-THERMAL_ABORT.jsonl: Réussi
+THERMAL_ABORT.telemetry.jsonl: Réussi
+NORMAL.stdout: Réussi
+PROCESS_ERROR.stdout: Réussi
+THERMAL_ABORT.stdout: Réussi
+NORMAL.stderr: Réussi
+PROCESS_ERROR.stderr: Réussi
+THERMAL_ABORT.stderr: Réussi
+9a1b2a2533c152077342e164fdfb2b14de53a1c1672178e44d48b6ffd5211ab3  supervisor.py
+d7ba846021767cc6d64dc26e27e4d426350a0c33b81e1a5e9c23f4e3ffefa63c  restore_wrapper.py
+1cc6210087e5687893ece289503d91e26b07fcb25ba844ff72cd2d96f0dd53d4  SHA256SUMS
+ARTIFACT_INTEGRITY=PASS
+TEMPORARY_SYSTEMD_QUALIFICATION=PASS
+REAL_PRODUCTION_RESTORE_TEST=NOT_EXECUTED
+GPU_BENCHMARK_STARTED=0
+RECOVERY_STATUS=PASS
 TEMPORARY_SERVICE_CLEANUP=PASS
 FINAL_PRODUCTION_HEALTH=PASS
-EXIT_CODE=1
-DEPENDENCIES_INSTALLED=0
-NEW_INFERENCE_STARTED=0
+EXIT_CODE=0
 PRODUCTION_STOP_REQUESTED=0
+NEW_INFERENCE_STARTED=0
 TRAINING_STARTED=0
 V87_STARTED=0
 INTEGRATION_AUTHORIZED=0
-STEP_STATUS=FAIL
-NEXT_ACTION=DIAGNOSE_FAILURE
+STEP_STATUS=PASS
+NEXT_ACTION=REVIEW_16K_BENCHMARK_READINESS
