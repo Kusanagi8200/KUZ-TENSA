@@ -1,331 +1,155 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T17:19:32Z
-SOURCE_COMMIT=9334e79454ba90469bf90075222ddc99250de38f
+TIMESTAMP_UTC=2026-12-25T17:21:02Z
+SOURCE_COMMIT=0b972c04ef41cd6fb1c79fe11921baba816e71ea
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-07D-02B-NATIVE-KV-COUNTERS
+STEP_ID=KUZ-TENSA-07D-02C-COUNTER-SEMANTICS
 GIT_PREFLIGHT=PASS
 REFERENCE_INTEGRITY=PASS
 EXCLUSIVE_STATE=PASS
-ANALYSIS_PATH=/opt/KUZ-TENSA/logs/20261225T171929Z-07D-02B-39lzm2
-SOURCE_FILES_SCANNED=101
+ANALYSIS_PATH=/opt/KUZ-TENSA/logs/20261225T172102Z-07D-02C-tCs9Qi
 
-=== PAGE_ACCOUNTING ===
-MATCH_COUNT=54
-SYMBOL=allocated_kv_pages_
-SYMBOL=max_kv_pages_
-SYMBOL=vram_kv_pages_
-include/extensa/models/qwen4_moe/engine.hpp:578
-include/extensa/models/qwen4_moe/engine.hpp:579
-include/extensa/models/qwen4_moe/engine.hpp:582
-include/extensa/models/qwen4_moe/engine.hpp:921
-include/extensa/models/qwen4_moe/engine.hpp:922
-include/extensa/models/qwen4_moe/engine.hpp:923
-src/models/qwen4_moe/engine_cache.cpp:341
-src/models/qwen4_moe/engine_cache.cpp:359
-src/models/qwen4_moe/engine_cache.cpp:598
-src/models/qwen4_moe/engine_init.cpp:259
-src/models/qwen4_moe/engine_init.cpp:260
-src/models/qwen4_moe/engine_init.cpp:481
-src/models/qwen4_moe/engine_init.cpp:482
-src/models/qwen4_moe/engine_init.cpp:614
-src/models/qwen4_moe/engine_init.cpp:615
-src/models/qwen4_moe/engine_init.cpp:616
-src/models/qwen4_moe/engine_init.cpp:618
-src/models/qwen4_moe/engine_init.cpp:619
-src/models/qwen4_moe/engine_init.cpp:632
-src/models/qwen4_moe/engine_init.cpp:635
-src/models/qwen4_moe/engine_init.cpp:1351
-src/models/qwen4_moe/engine_init.cpp:1357
-src/models/qwen4_moe/engine_init.cpp:1362
-src/models/qwen4_moe/engine_init.cpp:1375
-src/models/qwen4_moe/engine_init.cpp:1386
-src/models/qwen4_moe/engine_init.cpp:1435
-src/models/qwen4_moe/engine_init.cpp:1456
-src/models/qwen4_moe/engine_init.cpp:1461
-src/models/qwen4_moe/engine_init.cpp:1502
-src/models/qwen4_moe/engine_init.cpp:1519
-src/models/qwen4_moe/engine_init.cpp:1558
-src/models/qwen4_moe/engine_init.cpp:1565
-src/models/qwen4_moe/engine_init.cpp:1566
-src/models/qwen4_moe/engine_init.cpp:1579
-src/models/qwen4_moe/engine_init.cpp:1580
-ADDITIONAL_MATCHES_LOCAL=1
+=== ENGINE_STATS ===
+64: uint64_t nvme_kv_page_spills{0};
+65: uint64_t nvme_kv_page_reads{0};
+245: inline bool should_spill_kv_page_to_nvme(uint32_t current_host_pages,
+253: return current_host_pages >= explicit_host_cap;
+578: uint32_t max_kv_pages() const { return max_kv_pages_; }
+579: uint32_t allocated_kv_pages() const { return allocated_kv_pages_; }
+581: static constexpr uint32_t kv_page_tokens() { return kernels::QsaKvView::kPageTokens; }
+582: uint32_t vram_kv_pages() const { return vram_kv_pages_; }
+583: uint32_t host_kv_pages() const { return host_kv_pages_; }
+584: uint32_t free_host_kv_pool_pages() const { return static_cast<uint32_t>(free_host_kv_pool_.size()); }
+593: bool stage_nvme_kv_pages(uint32_t qsa_layer,
+599: bool ensure_kv_pages(uint32_t needed_tokens, std::string& err, bool allow_spill_unwritten = false);
+600: bool release_kv_pages(std::string& err, bool reclaim_host_pool = true);
+604: uint64_t kv_page_bytes() const { return kv_view(0u).page_bytes(); }
+614: RadixCacheStats radix_cache_stats() const {
+921: uint32_t max_kv_pages_{0};
+922: uint32_t allocated_kv_pages_{0};
+923: uint32_t vram_kv_pages_{0};
+927: uint32_t host_kv_pages_{0};
+953: std::vector<KvPageMeta> kv_pages_;
+954: std::vector<std::pair<void*, uint8_t*>> free_host_kv_pool_;
+EXTRACTED_LINES=219
 
-=== HOST_ACCOUNTING ===
-MATCH_COUNT=40
-SYMBOL=EXTENSA_KV_HOST_CAP_PAGES
-SYMBOL=current_host_pages
-SYMBOL=free_host_kv_pool_
-SYMBOL=free_host_kv_pool_pages
-SYMBOL=host_kv_page_cap_
-SYMBOL=host_kv_pages
-SYMBOL=host_kv_pages_
-SYMBOL=trim_host_kv_pool
-include/extensa/models/qwen4_moe/engine.hpp:244
-include/extensa/models/qwen4_moe/engine.hpp:245
-include/extensa/models/qwen4_moe/engine.hpp:253
-include/extensa/models/qwen4_moe/engine.hpp:583
-include/extensa/models/qwen4_moe/engine.hpp:584
-include/extensa/models/qwen4_moe/engine.hpp:761
-include/extensa/models/qwen4_moe/engine.hpp:926
-include/extensa/models/qwen4_moe/engine.hpp:927
-include/extensa/models/qwen4_moe/engine.hpp:954
-src/models/qwen4_moe/engine_cache.cpp:759
-src/models/qwen4_moe/engine_cache.cpp:876
-src/models/qwen4_moe/engine_init.cpp:249
-src/models/qwen4_moe/engine_init.cpp:258
-src/models/qwen4_moe/engine_init.cpp:641
-src/models/qwen4_moe/engine_init.cpp:642
-src/models/qwen4_moe/engine_init.cpp:644
-src/models/qwen4_moe/engine_init.cpp:646
-src/models/qwen4_moe/engine_init.cpp:1100
-src/models/qwen4_moe/engine_init.cpp:1101
-src/models/qwen4_moe/engine_init.cpp:1102
-src/models/qwen4_moe/engine_init.cpp:1103
-src/models/qwen4_moe/engine_init.cpp:1105
-src/models/qwen4_moe/engine_init.cpp:1777
-src/models/qwen4_moe/engine_init.cpp:1780
-src/models/qwen4_moe/engine_init.cpp:1784
-src/models/qwen4_moe/engine_init.cpp:1849
-src/models/qwen4_moe/engine_init.cpp:1855
-src/models/qwen4_moe/engine_init.cpp:1921
-src/models/qwen4_moe/engine_init.cpp:1922
-src/models/qwen4_moe/engine_init.cpp:1923
-src/models/qwen4_moe/engine_init.cpp:1924
-src/models/qwen4_moe/engine_init.cpp:1934
-src/models/qwen4_moe/engine_init.cpp:1945
-src/models/qwen4_moe/engine_init.cpp:1953
-src/models/qwen4_moe/engine_init.cpp:1959
-ADDITIONAL_MATCHES_LOCAL=1
+=== SERVER_INTERFACE ===
+42: std::optional<uint32_t> kv_page_tokens;
+237: out.radix = e->radix_cache_stats();
+240: if constexpr (requires { e->kv_page_tokens(); }) out.kv_page_tokens = e->kv_page_tokens();
+EXTRACTED_LINES=122
+
+=== CACHE_STATS ===
+325: const auto rc = radix_cache_stats();
+341: const auto live = std::min(allocated_kv_pages_, (static_cast<uint32_t>(std::max(0, pos_)) + page - 1) / page);
+344: const auto& p = kv_pages_[i];
+359: if (n_pages > allocated_kv_pages_) return true;
+738: // Phase 13A: Stream large disk checkpoints (> 1.5 GiB) directly into live kv_pages_ (0 RAM doubling!).
+753: if (!release_kv_pages(perr, /*reclaim_host_pool=*/false)) return false;
+755: if (!ensure_kv_pages(static_cast<uint32_t>(hdr_info.pos), perr, /*allow_spill_unwritten=*/true)) {
+865: if (cp.state_bytes.size() != state_zero_bytes_ || cp.kv_page_data.size() != cp.kv_pages) {
+871: if (!release_kv_pages(err, /*reclaim_host_pool=*/false)) return false;
+873: if (!ensure_kv_pages(static_cast<uint32_t>(cp.pos), err, /*allow_spill_unwritten=*/true)) return false;
+EXTRACTED_LINES=178
+
+=== CLI_STATS ===
+1194: const auto rc = eng->radix_cache_stats();
+EXTRACTED_LINES=61
+
+=== HTTP_METRICS ===
+655: if (req.method == "GET" && (req.path == "/health" || req.path == "/")) return true;
+3515: if (req.method == "GET" && (req.path == "/health" || req.path == "/")) {
+3548: if (req.method == "GET" && req.path == "/metrics") {
+EXTRACTED_LINES=137
 
 === NVME_ACCOUNTING ===
-MATCH_COUNT=29
-SYMBOL=EXTENSA_KV_NVME_SPILL
-SYMBOL=maybe_stage_nvme_kv_pages
-SYMBOL=nvme_kv_page_reads
-SYMBOL=nvme_kv_page_spills
-SYMBOL=should_spill_kv_page_to_nvme
-SYMBOL=stage_nvme_kv_pages
-include/extensa/models/qwen4_moe/engine.hpp:64
-include/extensa/models/qwen4_moe/engine.hpp:65
-include/extensa/models/qwen4_moe/engine.hpp:245
-include/extensa/models/qwen4_moe/engine.hpp:593
-src/models/qwen4_moe/engine_decode.cpp:207
-src/models/qwen4_moe/engine_decode.cpp:216
-src/models/qwen4_moe/engine_decode.cpp:219
-src/models/qwen4_moe/engine_decode.cpp:802
-src/models/qwen4_moe/engine_decode.cpp:2967
-src/models/qwen4_moe/engine_decode.cpp:2993
-src/models/qwen4_moe/engine_decode.cpp:3031
-src/models/qwen4_moe/engine_init.cpp:638
-src/models/qwen4_moe/engine_init.cpp:1326
-src/models/qwen4_moe/engine_init.cpp:1452
-src/models/qwen4_moe/engine_init.cpp:1783
-src/models/qwen4_moe/engine_init.cpp:1853
-src/models/qwen4_moe/engine_init.cpp:1911
-src/models/qwen4_moe/engine_prefill.cpp:91
-src/models/qwen4_moe/engine_prefill.cpp:93
-src/models/qwen4_moe/engine_prefill.cpp:102
-src/models/qwen4_moe/engine_prefill.cpp:105
-src/models/qwen4_moe/engine_prefill.cpp:2287
-src/models/qwen4_moe/engine_prefill.cpp:2311
-src/models/qwen4_moe/engine_prefill.cpp:2432
-src/models/qwen4_moe/engine_prefill.cpp:2476
-src/models/qwen4_moe/engine_prefill.cpp:2578
-src/models/qwen4_moe/engine_prefill.cpp:2624
-src/models/qwen4_moe/engine_prefill.cpp:2692
-src/models/qwen4_moe/engine_prefill.cpp:2716
+1760: kv_pages_[p] = KvPageMeta{true, vram_kv_pages_, nullptr, dev_p, nullptr, nullptr, -1};
+1761: ++vram_kv_pages_;
+1770: for (uint32_t i = start_idx; i < allocated_kv_pages_; ++i) {
+1771: if (kv_pages_[i].in_vram) {
+1777: // Phase 13A: Cold-KV NVMe spill tier (ONLY activates when host_kv_pages_ hits explicit cap or
+1780: (host_kv_page_cap_ == UINT32_MAX && nvme_spill_enabled_ && free_host_kv_pool_.empty())
+1784: host_kv_pages_, host_kv_page_cap_, mem_avail, page_bytes,
+1799: allow_spill_unwritten ? allocated_kv_pages_ : std::min<uint32_t>(allocated_kv_pages_, write_start_page);
+1805: if (!kv_pages_[i].in_vram && kv_pages_[i].host_ptr != nullptr && kv_pages_[i].nvme_slot < 0) {
+1849: if (host_kv_pages_ > 0u) --host_kv_pages_;
+1853: ++stats_.nvme_kv_page_spills;
+1891: if (!cuda_copy_d2h_async(h_nvme_spill_bounce_.data(), kv_pages_[cold].dev_ptr, page_bytes, stream_, err) ||
+1903: uint8_t* reused_vram = kv_pages_[cold].dev_ptr;
+1904: const uint32_t reused_slab = kv_pages_[cold].vram_slab;
+1905: kv_pages_[cold] = KvPageMeta{false, 0u, nullptr, nullptr, idx_vp, idx_hp, static_cast<int32_t>(slot)};
+1911: ++stats_.nvme_kv_page_spills;
+1912: kv_pages_[p] = KvPageMeta{true, reused_slab, nullptr, reused_vram, nullptr, nullptr, -1};
+1921: if (!free_host_kv_pool_.empty()) {
+1922: host_p = free_host_kv_pool_.back().first;
+1923: host_dev_p = free_host_kv_pool_.back().second;
+1924: free_host_kv_pool_.pop_back();
+1934: free_host_kv_pool_.emplace_back(host_p, host_dev_p);
+1940: const uint8_t* src_idx = kv_pages_[cold].dev_ptr +
+1945: free_host_kv_pool_.emplace_back(host_p, host_dev_p);
+1950: if (!cuda_copy_d2h_async(host_p, kv_pages_[cold].dev_ptr, page_bytes, stream_, err) ||
+1953: free_host_kv_pool_.emplace_back(host_p, host_dev_p);
+1956: uint8_t* reused_vram = kv_pages_[cold].dev_ptr;
+1957: const uint32_t reused_slab = kv_pages_[cold].vram_slab;
+1958: kv_pages_[cold] = KvPageMeta{false, 0u, host_p, host_dev_p, idx_vp, nullptr, -1};
+1959: ++host_kv_pages_;
+1962: kv_pages_[p] = KvPageMeta{true, reused_slab, nullptr, reused_vram, nullptr, nullptr, -1};
+1967: kv_pages_[p] = KvPageMeta{false, 0u, host_p, host_dev_p, idx_vp, nullptr, -1};
+1968: ++host_kv_pages_;
+1974: ++allocated_kv_pages_;
+1980: static_cast<uint64_t>(allocated_kv_pages_) * sizeof(uint8_t*), stream_, err)) {
+1984: static_cast<uint64_t>(allocated_kv_pages_) * sizeof(uint8_t*), stream_, err)) {
+1990: bool Qwen4Engine::release_kv_pages(std::string& err, bool reclaim_host_pool) {
+1991: const bool has_work = (allocated_kv_pages_ > 0u) || (nvme_spilled_pages_ > 0u) ||
+1993: (reclaim_host_pool && (!free_host_kv_pool_.empty() || !nvme_stage_chunks_.empty()));
+2002: for (uint32_t i = 0; i < allocated_kv_pages_; ++i) {
+2003: if (kv_pages_[i].host_ptr) {
+2005: cuda_free_pinned_small(kv_pages_[i].host_ptr);
+2007: free_host_kv_pool_.emplace_back(kv_pages_[i].host_ptr, kv_pages_[i].dev_ptr);
+2010: if (kv_pages_[i].idx_host_ptr) {
+2011: cuda_free_pinned_small(kv_pages_[i].idx_host_ptr);
+2013: kv_pages_[i] = KvPageMeta{};
+2021: host_kv_pages_ = 0;
+2022: allocated_kv_pages_ = 0;
+2023: vram_kv_pages_ = 0;
+EXTRACTED_LINES=229
 
-=== PAGE_SIZE ===
-MATCH_COUNT=154
-SYMBOL=idx_page_bytes
-SYMBOL=kv_idx_page_bytes
-SYMBOL=kv_page_bytes
-SYMBOL=kv_page_tokens
-SYMBOL=kv_slots_per_page
-SYMBOL=new_page_bytes
-SYMBOL=page_bytes
-SYMBOL=page_size
-SYMBOL=slots_per_page
-include/extensa/core/radix_prefix_cache.hpp:493
-include/extensa/core/radix_prefix_cache.hpp:526
-include/extensa/core/radix_prefix_cache.hpp:538
-include/extensa/core/radix_prefix_cache.hpp:552
-include/extensa/core/radix_prefix_cache.hpp:554
-include/extensa/core/radix_prefix_cache.hpp:685
-include/extensa/models/qwen4_moe/engine.hpp:248
-include/extensa/models/qwen4_moe/engine.hpp:256
-include/extensa/models/qwen4_moe/engine.hpp:581
-include/extensa/models/qwen4_moe/engine.hpp:604
-include/extensa/models/qwen4_moe/engine.hpp:607
-include/extensa/models/qwen4_moe/engine.hpp:609
-include/extensa/models/qwen4_moe/ops.hpp:756
-include/extensa/models/qwen4_moe/ops.hpp:759
-include/extensa/models/qwen4_moe/ops.hpp:768
-include/extensa/server/engine_iface.hpp:42
-include/extensa/server/engine_iface.hpp:240
-src/core/memory.cu:1105
-src/core/memory.cu:1109
-src/core/memory.cu:1111
-src/core/memory.cu:1112
-src/core/memory.cu:1139
-src/core/memory.cu:1143
-src/core/radix_prefix_cache.cpp:151
-src/core/radix_prefix_cache.cpp:180
-src/core/radix_prefix_cache.cpp:193
-src/core/radix_prefix_cache.cpp:225
-src/core/radix_prefix_cache.cpp:226
-src/core/radix_prefix_cache.cpp:254
-src/core/radix_prefix_cache.cpp:255
-src/core/radix_prefix_cache.cpp:1157
-src/core/radix_prefix_cache.cpp:1161
-src/core/radix_prefix_cache.cpp:1248
-src/core/radix_prefix_cache.cpp:1252
-src/core/radix_prefix_cache.cpp:1423
-ADDITIONAL_MATCHES_LOCAL=1
-
-=== PAGE_PLACEMENT ===
-MATCH_COUNT=0
-
-=== TRANSFER_ACCOUNTING ===
-MATCH_COUNT=15
-SYMBOL=bytes_written_
-SYMBOL=bytes_written_total
-SYMBOL=read_nvme_spill_bytes
-SYMBOL=write_nvme_spill_bytes
-include/extensa/core/radix_prefix_cache.hpp:667
-include/extensa/core/radix_prefix_cache.hpp:728
-include/extensa/models/qwen4_moe/engine.hpp:757
-include/extensa/models/qwen4_moe/engine.hpp:758
-src/core/radix_prefix_cache.cpp:837
-src/core/radix_prefix_cache.cpp:979
-src/core/radix_prefix_cache.cpp:1727
-src/core/radix_prefix_cache.cpp:2125
-src/models/qwen4_moe/engine_init.cpp:1208
-src/models/qwen4_moe/engine_init.cpp:1249
-src/models/qwen4_moe/engine_init.cpp:1444
-src/models/qwen4_moe/engine_init.cpp:1474
-src/models/qwen4_moe/engine_init.cpp:1515
-src/models/qwen4_moe/engine_init.cpp:1839
-src/models/qwen4_moe/engine_init.cpp:1897
-
-=== MEMORY_STATS ===
-MATCH_COUNT=4
-SYMBOL=radix_cache_stats
-include/extensa/models/qwen4_moe/engine.hpp:614
-include/extensa/server/engine_iface.hpp:237
-src/main.cpp:1194
-src/models/qwen4_moe/engine_cache.cpp:325
-
-=== NVME_IO ===
-MATCH_COUNT=72
-SYMBOL=io_uring
-SYMBOL=pread
-SYMBOL=pwrite
-include/extensa/core/expert_store.hpp:63
-include/extensa/core/io_uring_store.hpp:10
-include/extensa/core/io_uring_store.hpp:22
-include/extensa/core/io_uring_store.hpp:37
-include/extensa/core/io_uring_store.hpp:41
-include/extensa/core/io_uring_store.hpp:84
-include/extensa/core/safetensors.hpp:81
-include/extensa/models/qwen4_moe/weights.hpp:287
-src/core/expert_store.cpp:99
-src/core/expert_store.cpp:115
-src/core/expert_store.cpp:174
-src/core/io_uring_store.cpp:412
-src/core/io_uring_store.cpp:497
-src/core/io_uring_store.cpp:537
-src/core/io_uring_store.cpp:678
-src/core/io_uring_store.cpp:687
-src/core/io_uring_store.cpp:693
-src/core/io_uring_store.cpp:701
-src/core/io_uring_store.cpp:714
-src/core/io_uring_store.cpp:831
-src/core/io_uring_store.cpp:844
-src/core/io_uring_store.cpp:923
-src/core/io_uring_store.cpp:930
-src/core/io_uring_store.cpp:933
-src/core/io_uring_store.cpp:940
-src/core/io_uring_store.cpp:951
-src/core/io_uring_store.cpp:954
-src/core/io_uring_store.cpp:958
-src/core/io_uring_store.cpp:1055
-src/core/io_uring_store.cpp:1096
-src/core/io_uring_store.cpp:1213
-src/core/io_uring_store.cpp:1220
-src/core/io_uring_store.cpp:1230
-src/core/io_uring_store.cpp:1240
-src/core/io_uring_store.cpp:1291
-ADDITIONAL_MATCHES_LOCAL=1
-
-=== CUDA_HOST_MEMORY ===
-MATCH_COUNT=20
-SYMBOL=cudaFreeHost
-SYMBOL=cudaHostAlloc
-SYMBOL=cudaHostGetDevicePointer
-SYMBOL=cudaHostRegister
-include/extensa/core/memory.hpp:154
-include/extensa/core/memory.hpp:181
-src/core/memory.cu:402
-src/core/memory.cu:772
-src/core/memory.cu:780
-src/core/memory.cu:802
-src/core/memory.cu:830
-src/core/memory.cu:839
-src/core/memory.cu:881
-src/core/memory.cu:994
-src/core/memory.cu:1002
-src/core/memory.cu:1021
-src/core/memory.cu:1204
-src/core/memory.cu:1309
-src/core/memory.cu:1314
-src/core/memory.cu:1320
-src/core/memory.cu:1321
-src/core/memory.cu:1322
-src/core/memory.cu:1331
-src/models/qwen4_moe/weights.cpp:1896
-
-=== RUNTIME_OUTPUT ===
-MATCH_COUNT=12
-src/core/radix_prefix_cache.cpp:498
-src/core/radix_prefix_cache.cpp:854
-src/main.cpp:528
-src/main.cpp:705
-src/main.cpp:1189
-src/main.cpp:1612
-src/main.cpp:1772
-src/main.cpp:1775
-src/models/qwen4_moe/config.cpp:260
-src/models/qwen4_moe/config.cpp:271
-src/models/qwen4_moe/weights.cpp:215
-src/models/qwen4_moe/weights.cpp:285
-
-=== API_METRICS ===
-MATCH_COUNT=4
-include/extensa/server/http_server.hpp:174
-src/server/http_server.cpp:655
-src/server/http_server.cpp:3515
-src/server/http_server.cpp:3548
-
-NATIVE_COUNTER_INVENTORY=PASS
-KV_LIFECYCLE_EXTRACTION=PASS
-COUNTER_RUNTIME_VALIDATION=PENDING
-504830a30a550de22bac7fa5eac70daea83639225a37d745d8102c520e959ca3  SHA256SUMS
+=== HTTP ROUTE CANDIDATES ===
+ROUTE=/health LINE=655
+ROUTE=/v1/messages LINE=3466
+ROUTE=/v1/messages/count_tokens LINE=3466
+ROUTE=/health LINE=3515
+ROUTE=/v1/models LINE=3536
+ROUTE=/v1/messages/count_tokens LINE=3542
+ROUTE=/metrics LINE=3548
+ROUTE=/v1/chat/completions LINE=3555
+ROUTE=/v1/messages LINE=3556
+ROUTE=/v1/responses LINE=3557
+ROUTE=/v1/messages LINE=3716
+ROUTE=/v1/chat/completions LINE=3726
+ROUTE=/v1/messages LINE=3726
+ROUTE=/v1/responses LINE=3726
+ROUTE=/v1/messages LINE=3769
+ROUTE=/v1/responses LINE=3771
+HTTP_ROUTE_CANDIDATES=16
+COUNTER_DEFINITION_EXTRACTION=PASS
+SERVER_INTERFACE_EXTRACTION=PASS
+RUNTIME_COUNTER_VALIDATION=PENDING
+fc6a6a842f286720c5daf7cda768cfa5f0726b2398c4c1fe1ef1b22d8b0ad0c0  SHA256SUMS
 ANALYSIS_ARTIFACT_INTEGRITY=PASS
 ENGINE_SOURCE_UNCHANGED=PASS
 ENGINE_BINARY_UNCHANGED=PASS
 LLAMA_CPP_ACTIVE=0
 LLAMA_CPP_ENABLED=0
-NATIVE_KV_COUNTER_INVENTORY=PASS
+COUNTER_SEMANTICS_EXTRACTION=PASS
 EXIT_CODE=0
 ENGINE_MODIFIED=0
 NEW_INFERENCE_STARTED=0
+API_SERVER_STARTED=0
 LLAMA_CPP_START_REQUESTED=0
 TRAINING_STARTED=0
 V87_STARTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=DESIGN_INTERNAL_KV_TELEMETRY
+NEXT_ACTION=SELECT_NATIVE_TELEMETRY_INTERFACE
