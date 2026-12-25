@@ -1,39 +1,94 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T19:19:05Z
-SOURCE_COMMIT=96631180160f7aca553e355b9c653b11c68ea417
+TIMESTAMP_UTC=2026-12-25T19:21:18Z
+SOURCE_COMMIT=5b448b0ee4674563068915b0747bade54aa94fd8
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-INT-11A-02-R1
+STEP_ID=KUZ-TENSA-INT-11A-03
 EXTENSA_ACTIVE=PASS
-CUDA_HEALTHY=PASS
-=== CASE_DEFAULT ===
-CONTENT_TYPE=text/event-stream
-{"case": "DEFAULT", "events": 510, "visible_fragments": 490, "reasoning_fragments": 18, "done": true, "finish_reason": "stop", "error": null, "seconds": 2.942, "first_fragment_seconds": 0.292, "fields": ["choices", "created", "delta.content", "delta.reasoning_content", "delta.role", "id", "model", "object", "system_fingerprint", "usage"], "usage": [{"event": 510, "prompt_tokens": 53, "completion_tokens": 509, "total_tokens": 562}], "metrics_samples": 6, "metrics_during_generation": 5, "global_counter_changed": true}
-=== CASE_NO_THINK_PREFIX ===
-CONTENT_TYPE=text/event-stream
-{"case": "NO_THINK_PREFIX", "events": 508, "visible_fragments": 487, "reasoning_fragments": 19, "done": true, "finish_reason": "stop", "error": null, "seconds": 2.241, "first_fragment_seconds": 0.211, "fields": ["choices", "created", "delta.content", "delta.reasoning_content", "delta.role", "id", "model", "object", "system_fingerprint", "usage"], "usage": [{"event": 508, "prompt_tokens": 57, "completion_tokens": 507, "total_tokens": 564}], "metrics_samples": 5, "metrics_during_generation": 4, "global_counter_changed": true}
-=== CASE_REASONING_NONE ===
-CONTENT_TYPE=text/event-stream
-{"case": "REASONING_NONE", "events": 489, "visible_fragments": 487, "reasoning_fragments": 0, "done": true, "finish_reason": "stop", "error": null, "seconds": 2.831, "first_fragment_seconds": 0.235, "fields": ["choices", "created", "delta.content", "delta.role", "id", "model", "object", "system_fingerprint", "usage"], "usage": [{"event": 489, "prompt_tokens": 54, "completion_tokens": 487, "total_tokens": 541}], "metrics_samples": 6, "metrics_during_generation": 5, "global_counter_changed": true}
-=== CASE_REASONING_LOW ===
-CONTENT_TYPE=text/event-stream
-{"case": "REASONING_LOW", "events": 707, "visible_fragments": 687, "reasoning_fragments": 18, "done": true, "finish_reason": "stop", "error": null, "seconds": 3.678, "first_fragment_seconds": 0.054, "fields": ["choices", "created", "delta.content", "delta.reasoning_content", "delta.role", "id", "model", "object", "system_fingerprint", "usage"], "usage": [{"event": 707, "prompt_tokens": 53, "completion_tokens": 706, "total_tokens": 759}], "metrics_samples": 8, "metrics_during_generation": 7, "global_counter_changed": true}
-CASES_TESTED=4
-VISIBLE_GENERATION_PASS=4
-QUALIFIED_MODES=DEFAULT,NO_THINK_PREFIX,REASONING_NONE,REASONING_LOW
-LIVE_GLOBAL_COUNTER_AVAILABLE=1
-FINAL_USAGE_AVAILABLE=1
-EXTENSA_PID_UNCHANGED=PASS
+LLAMA_CPP_INACTIVE=PASS
+LLAMA_CPP_DISABLED=PASS
+NODE_AVAILABLE=PASS
+HTTP_/KUZAI/api/status.php=PASS
+REAL_CHAT_PREFLIGHT=PASS
+=== PHP CONVERSATION API ===
+CHAT_API_SOURCE_RUNTIME_MATCH=PASS
+SPECIFICATIONS_NOT_INSTALLED=PASS
+SYSTEM_PROMPT_ANCHOR=PASS
+LEGACY_NO_THINK_ANCHOR=PASS
+NATIVE_REASONING_CONTROL=PASS
+INFERENCE_TIMER=PASS
+INDIVIDUAL_THROUGHPUT=PASS
+=== NATIVE METRICS ENDPOINT ===
+METRICS_ENDPOINT_NEW=PASS
+METRICS_ENDPOINT_NEW=PASS
+=== CHAT HEADER AND COUNTER ===
+COUNTER_NOT_INSTALLED=PASS
+CHAT_HEADER_INSERTION=PASS
+ASSET_CACHE_VERSION=PASS
+COUNTER_JS_NOT_INSTALLED=PASS
+BUSY_STATE_HOOK=PASS
+CHAT_RESPONSE_JSON_HOOK=PASS
+COUNTER_CSS_NOT_INSTALLED=PASS
+COUNTER_NOT_INSTALLED=PASS
+CHAT_HEADER_INSERTION=PASS
+ASSET_CACHE_VERSION=PASS
+COUNTER_JS_NOT_INSTALLED=PASS
+BUSY_STATE_HOOK=PASS
+CHAT_RESPONSE_JSON_HOOK=PASS
+COUNTER_CSS_NOT_INSTALLED=PASS
+=== MONITOR GRAPH LABEL ===
+MONITOR_GRAPH_LABEL_ANCHOR=PASS
+=== VERIFIED BACKUP ===
+REGULAR_FILE_chat.php=PASS
+BACKUP_chat.php=PASS
+REGULAR_FILE_chat.php=PASS
+BACKUP_chat.php=PASS
+REGULAR_FILE_index.php=PASS
+BACKUP_index.php=PASS
+REGULAR_FILE_app.js=PASS
+BACKUP_app.js=PASS
+REGULAR_FILE_style.css=PASS
+BACKUP_style.css=PASS
+REGULAR_FILE_index.php=PASS
+BACKUP_index.php=PASS
+REGULAR_FILE_app.js=PASS
+BACKUP_app.js=PASS
+REGULAR_FILE_style.css=PASS
+BACKUP_style.css=PASS
+REGULAR_FILE_index.php=PASS
+BACKUP_index.php=PASS
+No syntax errors detected in /root/KUZ-TENSA-backups/20261225T192117Z-INT-11A-03-qy0wpgzi/candidate-0.php
+No syntax errors detected in /root/KUZ-TENSA-backups/20261225T192117Z-INT-11A-03-qy0wpgzi/candidate-1.php
+No syntax errors detected in /root/KUZ-TENSA-backups/20261225T192117Z-INT-11A-03-qy0wpgzi/candidate-2.php
+No syntax errors detected in /root/KUZ-TENSA-backups/20261225T192117Z-INT-11A-03-qy0wpgzi/candidate-3.php
+No syntax errors detected in /root/KUZ-TENSA-backups/20261225T192117Z-INT-11A-03-qy0wpgzi/candidate-4.php
+No syntax errors detected in /root/KUZ-TENSA-backups/20261225T192117Z-INT-11A-03-qy0wpgzi/candidate-7.php
+No syntax errors detected in /root/KUZ-TENSA-backups/20261225T192117Z-INT-11A-03-qy0wpgzi/candidate-10.php
+BACKUP_PATH=/root/KUZ-TENSA-backups/20261225T192117Z-INT-11A-03-qy0wpgzi
+BACKUP_INTEGRITY=PASS
+=== CANDIDATE VALIDATION ===
+CANDIDATE_VALIDATION=PASS
+=== HTTP REGRESSION ===
+HTTP_/KUZAI/=PASS
+CHAT_COUNTER_HTML=PASS
+CHAT_CACHE_VERSION=PASS
+CHAT_MODEL_IDENTITY=PASS
+HTTP_/KUZAI/api/generation-metrics.php=PASS
+CHAT_NATIVE_METRICS=PASS
+HTTP_/KUZAI/api/chat.php=PASS
+CHAT_INFERENCE=PASS
+INDIVIDUAL_TOKEN_COUNT=PASS
+INDIVIDUAL_THROUGHPUT=PASS
+COMPLETION_TOKENS=5
+INFERENCE_SECONDS=1.00947413
+AVERAGE_TOKENS_PER_SECOND=4.95307393365296
+HTTP_/KUZAI-MONITOR/=PASS
+ROLLBACK_INTEGRITY=PASS
 Traceback (most recent call last):
-  File "<stdin>", line 270, in <module>
-  File "<stdin>", line 11, in cmd
-  File "/usr/lib/python3.12/subprocess.py", line 466, in check_output
-    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.12/subprocess.py", line 571, in run
-    raise CalledProcessError(retcode, process.args,
-subprocess.CalledProcessError: Command '('systemctl', 'is-active', 'llama-server-a.service')' returned non-zero exit status 3.
+  File "<stdin>", line 752, in <module>
+  File "<stdin>", line 27, in require
+RuntimeError: MONITOR_GRAPH_UNIT
 STEP_STATUS=FAIL
 EXIT_CODE=1
