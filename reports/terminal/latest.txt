@@ -1,45 +1,45 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T16:26:24Z
-SOURCE_COMMIT=040229f910f70a6f82e651225893b143ccad7074
+TIMESTAMP_UTC=2026-12-25T16:29:40Z
+SOURCE_COMMIT=adfe5c3254d76430656759ef8324ea87a33a85d1
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-07C-03B-EXCLUSIVE-PREFLIGHT
-=== LLAMA.CPP SERVICE ===
-Restart=always
-MainPID=52974
-PartOf=
-RequiredBy=
-WantedBy=multi-user.target
-BoundBy=
-ConsistsOf=
-TriggeredBy=
-LoadState=loaded
-ActiveState=active
-SubState=running
-FragmentPath=/etc/systemd/system/llama-server-a.service
-UnitFileState=enabled
-=== REVERSE DEPENDENCIES ===
-llama-server-a.service
-  multi-user.target
-  graphical.target
-=== GPU PROCESSES ===
-pid, process_name, used_gpu_memory [MiB]
-52974, /opt/src/llama.cpp/build/bin/llama-server, 6030 MiB
-=== GPU STATE ===
-memory.total [MiB], memory.used [MiB], memory.free [MiB], temperature.gpu
-8151 MiB, 6040 MiB, 1667 MiB, 38
-=== EXTENSA SESSION SAFETY ===
-PENDING_RESTORATION=0
-EXPERIMENTAL_UNIT_PRESENT=0
+STEP_ID=KUZ-TENSA-07C-03C-EXCLUSIVE-TRANSITION
+=== SAFETY PREFLIGHT ===
 {"status":"ok"}
-PRODUCTION_HEALTH=PASS
-EXCLUSIVE_PREFLIGHT=PASS
+PREFLIGHT=PASS
+=== BACKUP ===
+BACKUP_PATH=/root/KUZ-TENSA-backups/20261225T162938Z-07C-03C-lRQRPG
+llama-server-a.service: Réussi
+effective-unit.txt: Réussi
+enabled-state.txt: Réussi
+active-state.txt: Réussi
+BACKUP_INTEGRITY=PASS
+=== GPU BEFORE ===
+memory.total [MiB], memory.used [MiB], memory.free [MiB], temperature.gpu
+8151 MiB, 6040 MiB, 1667 MiB, 39
+=== LLAMA.CPP STOP ===
+LLAMA_CPP_STOP=PASS
+=== DISABLE AUTOMATIC START ===
+Removed "/etc/systemd/system/multi-user.target.wants/llama-server-a.service".
+LLAMA_CPP_AUTOSTART=DISABLED
+=== GPU RELEASE VALIDATION ===
+memory.total [MiB], memory.used [MiB], memory.free [MiB], temperature.gpu
+8151 MiB, 2 MiB, 7705 MiB, 40
+pid, process_name, used_gpu_memory [MiB]
+GPU_USED_MIB=2
+GPU_RELEASE=PASS
+=== FINAL VALIDATION ===
+LLAMA_CPP_CONFIG_UNCHANGED=PASS
+LLAMA_CPP_ACTIVE=0
+LLAMA_CPP_ENABLED=0
+PORT_8080_LISTENING=0
+GPU_EXCLUSIVE_TRANSITION=PASS
 EXIT_CODE=0
-PRODUCTION_STOP_REQUESTED=0
+PRODUCTION_STOP_REQUESTED=1
 NEW_INFERENCE_STARTED=0
 TRAINING_STARTED=0
 V87_STARTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=EXCLUSIVE_GPU_TRANSITION
+NEXT_ACTION=QUALIFY_EXCLUSIVE_GPU_LAUNCHER
