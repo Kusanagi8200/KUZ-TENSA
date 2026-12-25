@@ -1,64 +1,23 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T16:32:22Z
-SOURCE_COMMIT=9145616ff140847be1b1148b99888fa0eea8b8ea
+TIMESTAMP_UTC=2026-12-25T16:37:44Z
+SOURCE_COMMIT=a0dd3abdc7b3f5c7a42d7e2ce19143ada6364a08
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-07C-03E-EXCLUSIVE-LAUNCHER-BUILD
-EXCLUSIVE_PREFLIGHT=PASS
-/opt/KUZ-TENSA/logs/20261225T161036Z-07C-02K-M0kkb0/SHA256SUMS: Réussi
-gpu_launcher.py: Réussi
-supervisor.py: Réussi
-restore_wrapper.py: Réussi
-safety-policy.json: Réussi
-benchmark.service.template: Réussi
-kuz-tensa-07c-benchmark.service: Réussi
-launcher-plan.jsonl: Réussi
-production-before.txt: Réussi
-production-after.txt: Réussi
-gpu_launcher.py: Réussi
-supervisor.py: Réussi
-restore_wrapper.py: Réussi
-safety-policy.json: Réussi
-benchmark.service.template: Réussi
-kuz-tensa-07c-benchmark.service: Réussi
-launcher-plan.jsonl: Réussi
-production-before.txt: Réussi
-production-after.txt: Réussi
-BACKUP_PATH=/root/KUZ-TENSA-backups/20261225T163221Z-07C-03E-Q4TSZ0
-BACKUP_INTEGRITY=PASS
-LAUNCHER_PATH=/opt/KUZ-TENSA/logs/20261225T163221Z-07C-03E-PnNZ8K
-EXCLUSIVE_LAUNCHER_BUILD=PASS
-SYSTEMD_TEMPLATE_BUILD=PASS
-PYTHON_SYNTAX=PASS
-{"mode": "EXPERIMENTAL_EXCLUSIVE", "corpus": "C", "prompt_tokens": 31744, "context": 32768, "max_new_tokens": 512, "command": ["/opt/KUZ-TENSA/extensa/build/extensa", "generate", "/opt/KUZ-TENSA/models/qwen4-35b-a3b-nvfp4", "--prompt-ids-file", "/opt/KUZ-TENSA/logs/20261225T154759Z-07C-02C-02-Y2i0Ry/corpus-C.ids", "--dflash", "/opt/KUZ-TENSA/models/qwen4-35b-a3b-dflash2", "--ctx", "32768", "--kv-mode", "int8", "--max-tokens", "512", "--temp", "0", "--seed", "42", "--effort", "low", "--prefix-cache-disk-mib", "0", "--expert-profile", "/EXPERIMENT/expert-profile.bin"]}
-LAUNCHER_PLAN=PASS
-SYSTEMD_SYNTAX=PASS
-exclusive_launcher.py: Réussi
-supervisor.py: Réussi
-safety-policy.json: Réussi
-exclusive.service.template: Réussi
-kuz-tensa-07c-exclusive.service: Réussi
-a913a0269516ffe5c1054010f55584ed57bc0cb03d517c8a1463107022ffbb18  SHA256SUMS
+STEP_ID=KUZ-TENSA-07C-03F-R2
+ORIGINAL_QUALIFICATION=PASS
+QUALIFICATION_TESTS=19/19
+QUALIFICATION_ARTIFACT_INTEGRITY=PASS
 LAUNCHER_ARTIFACT_INTEGRITY=PASS
-gpu_launcher.py: Réussi
-supervisor.py: Réussi
-restore_wrapper.py: Réussi
-safety-policy.json: Réussi
-benchmark.service.template: Réussi
-kuz-tensa-07c-benchmark.service: Réussi
-launcher-plan.jsonl: Réussi
-production-before.txt: Réussi
-production-after.txt: Réussi
-REFERENCE_LAUNCHER_UNCHANGED=PASS
-EXCLUSIVE_GATE=PASS
-EXCLUSIVE_LAUNCHER_BUILD_STATUS=PASS
-EXIT_CODE=0
+DYNAMIC_CPU_QUALIFICATION=PASS
+EXCLUSIVE_LAUNCHER_QUALIFICATION=PASS
+LLAMA_CPP_ACTIVE=0
+LLAMA_CPP_ENABLED=0
 NEW_INFERENCE_STARTED=0
-LLAMA_CPP_START_REQUESTED=0
 CONTEXT_32K_STARTED=0
 TRAINING_STARTED=0
 V87_STARTED=0
+EXIT_CODE=0
 STEP_STATUS=PASS
-NEXT_ACTION=QUALIFY_EXCLUSIVE_32K_LAUNCHER
+NEXT_ACTION=AUTHORIZE_32K_BENCHMARK
