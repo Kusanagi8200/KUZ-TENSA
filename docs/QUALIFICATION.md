@@ -229,6 +229,70 @@ Corpus manifest SHA-256:
 Raw outputs, telemetry and systemd journals remain local.
 No training, V87 launch or production integration is authorized.
 
+<!-- KUZ-TENSA-07D-FINAL-START -->
+
+## Native API and KV telemetry - STEP 07D
+
+Operational status: CLOSED WITH RESERVATIONS.
+Scientific qualification: PARTIAL.
+
+Extensa native HTTP API was qualified at 16K and 128K
+on the NVIDIA RTX 5060 Laptop GPU (8151 MiB VRAM).
+
+- Loopback endpoint: 127.0.0.1:8087.
+- Health, model discovery, metrics and chat completions: PASS.
+- Reference KV mode: INT8.
+- DFlash2: enabled and operational.
+- Temporary systemd supervision and controlled shutdown: PASS.
+- Engine source and binary integrity: PASS.
+- No permanent API service installed.
+
+The 128K API workload processed exactly 130048 prompt
+tokens and generated 512 completion tokens.
+All three contextual markers were recovered.
+Native token counting matched the reference CLI corpus.
+
+### Memory instrumentation and limitations
+
+Native KV page granularity: 1024 tokens.
+128K workload: 128 expected pages.
+Reported VRAM page capacity: 46.
+Reported KV spill counter: 82.
+Radix unique pages: 128.
+Radix unique RAM accounting: 1437.81 MiB.
+
+The arithmetic 46 + 82 = 128 is consistent with the
+observed context. Capacity and cache accounting are not
+direct measurements of physical memory placement.
+
+Active expert slots decreased from 3274 to 2935
+(-339 slots, -10.3543 percent).
+
+Of 147 native telemetry samples, 142 reported position
+zero. No intermediate prefill position was observed.
+The first nonzero sample reported position 130069 and
+82 spill pages at 142.20 seconds.
+
+This is the first observed publication of the state,
+not the actual onset of spill.
+
+The API remained responsive during the workload.
+Prefill counter granularity remains unqualified.
+Internal tokens_processed is not equivalent to API usage.
+
+Source evidence was collected dynamically across 101 files
+and seven symbol groups. Full counter semantics remain
+partially qualified.
+
+NVMe KV spill and disk prefix cache were disabled.
+Physical KV placement and NVMe migration are not directly
+demonstrated. No intentional NVMe saturation was performed.
+
+Three recovered markers do not constitute full semantic
+or factual qualification.
+
+<!-- KUZ-TENSA-07D-FINAL-END -->
+
 **THE KUZ NETWORK**
 
 BUILD LOCAL. KEEP CONTROL. OWN THE STACK.

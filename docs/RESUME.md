@@ -222,4 +222,64 @@ No training, V87 launch or production integration is authorized.
 
 ---
 
+<!-- KUZ-TENSA-07D-FINAL-START -->
+
+## Native API and KV telemetry - STEP 07D
+
+Operational status: CLOSED WITH RESERVATIONS.
+Scientific qualification: PARTIAL.
+
+Extensa native HTTP API was qualified at 16K and 128K
+on the NVIDIA RTX 5060 Laptop GPU (8151 MiB VRAM).
+
+- Loopback endpoint: 127.0.0.1:8087.
+- Health, model discovery, metrics and chat completions: PASS.
+- Reference KV mode: INT8.
+- DFlash2: enabled and operational.
+- Temporary systemd supervision and controlled shutdown: PASS.
+- Engine source and binary integrity: PASS.
+- No permanent API service installed.
+
+The 128K API workload processed exactly 130048 prompt
+tokens and generated 512 completion tokens.
+All three contextual markers were recovered.
+Native token counting matched the reference CLI corpus.
+
+### Resume checkpoint
+
+Next step: 07E - controlled cold/warm cache qualification.
+
+Preserve the validated native Extensa binary and INT8
+reference mode. Use controlled, reproducible workloads
+and distinguish expert cache, Radix prefix cache,
+filesystem cache and persistent disk prefix cache.
+
+The production llama-server-a.service remains stopped
+and disabled by explicit operator decision.
+Do not restart or enable it automatically.
+
+Experimental API port 8087 is closed after testing.
+No permanent Extensa service is authorized.
+
+SSE streaming, tool calling, extended semantic evaluation,
+long-duration stability and final integration remain pending.
+
+### Evidence and traceability
+
+- 07D-03G: native API 16K runtime qualification PASS.
+- 07D-04A: native metrics analysis PASS.
+- 07D-04B: 128K API launcher preparation PASS.
+- 07D-04C: native API 128K workload PASS.
+- 07D-04D: KV timeline analysis PASS.
+- 07D-04E: source/runtime arithmetic correlation PASS.
+- 07D-04F-R2: dynamic source evidence extraction PASS.
+
+Earlier 07D-04F and R1 extraction failures were caused
+by qualification script assumptions, not engine failures.
+
+Latest evidence receipt: 2026-12-25 17:48:05 UTC.
+Raw source excerpts remain local.
+
+<!-- KUZ-TENSA-07D-FINAL-END -->
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

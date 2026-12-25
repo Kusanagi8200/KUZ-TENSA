@@ -213,6 +213,54 @@ Corpus manifest SHA-256:
 Raw outputs, telemetry and systemd journals remain local.
 No training, V87 launch or production integration is authorized.
 
+<!-- KUZ-TENSA-07D-FINAL-START -->
+
+### Native API benchmark results
+
+| Metric | 16K API | 128K API |
+|---|---:|---:|
+| Configured context | 16384 | 131072 |
+| Prompt tokens | 33 | 130048 |
+| Completion tokens | 97 | 512 |
+| Total API tokens | 130 | 130560 |
+| Peak VRAM (MiB) | 7646 | 7648 |
+| Peak GPU temperature (C) | 46 | 58 |
+| Minimum available RAM (MiB) | 10077.34 | 8843.44 |
+| DFlash2 acceptance (%) | 60.3960 | 59.4096 |
+| DFlash2 tokens per round | 2.694 | 2.713 |
+| Expert cache hit rate (%) | 69.40 | 12.62 |
+| Decode expert hit rate (%) | 76.09 | 79.31 |
+| KV VRAM capacity (pages) | 16 | 46 |
+| KV spill counter (pages) | 0 | 82 |
+| Final GPU allocation (MiB) | 2 | 2 |
+
+128K HTTP request duration: 147.1707 seconds.
+Native telemetry: 147/147 valid samples.
+External telemetry: 286 samples.
+Contextual markers: 3/3.
+
+The HTTP duration is not a standalone prefill or decode
+measurement. The workloads are not a controlled throughput
+comparison between context sizes.
+
+### Evidence and traceability
+
+- 07D-03G: native API 16K runtime qualification PASS.
+- 07D-04A: native metrics analysis PASS.
+- 07D-04B: 128K API launcher preparation PASS.
+- 07D-04C: native API 128K workload PASS.
+- 07D-04D: KV timeline analysis PASS.
+- 07D-04E: source/runtime arithmetic correlation PASS.
+- 07D-04F-R2: dynamic source evidence extraction PASS.
+
+Earlier 07D-04F and R1 extraction failures were caused
+by qualification script assumptions, not engine failures.
+
+Latest evidence receipt: 2026-12-25 17:48:05 UTC.
+Raw source excerpts remain local.
+
+<!-- KUZ-TENSA-07D-FINAL-END -->
+
 **THE KUZ NETWORK**
 
 BUILD LOCAL. KEEP CONTROL. OWN THE STACK.

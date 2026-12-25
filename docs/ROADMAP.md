@@ -1,35 +1,6 @@
 # Roadmap
 
-<!-- KUZ-TENSA-07C-FINAL-START -->
 
-## Current roadmap checkpoint (2026-12-25)
-
-| Step | Scope | Status |
-|---|---|---|
-| 07A | Controlled DFlash2 comparison | CLOSED WITH RESERVATIONS |
-| 07B | INT8 versus INT4 qualification | CLOSED WITH RESERVATIONS |
-| 07C | Context scaling through 128K | OPERATIONALLY COMPLETE |
-| 07C-08A | 128K launcher qualification | PASS |
-| 07C-08B | Real 128K inference | PASS |
-| 07C-08C | Context scaling analysis | PASS |
-| 07C-08D | Final documentation | CONSOLIDATED |
-| 07D-E | Cold/warm cache and KV telemetry | PROPOSED |
-| 08A-B | Isolated REST API, SSE and tool calling | PLANNED |
-| 08 extension | Extended semantic qualification | PROPOSED |
-| 09 | Stability and restoration | PLANNED |
-| 10 | Final experimental report | PLANNED |
-| 11 | Integration decision | LOCKED |
-
-Next technical priority: qualify memory instrumentation
-and distinguish VRAM, host RAM and NVMe KV placement.
-
-INT8 remains the reference KV mode.
-
-No context beyond 128K, intentional NVMe spill experiment,
-permanent service, training, Mini-Kuzai V87 launch or
-production integration is authorized.
-
-<!-- KUZ-TENSA-07C-FINAL-END -->
 
 
 Completed: repository registration, hardware preflight, isolated dependencies, native build, CPU/GPU tests, model download and local integrity checks, first CLI inference and log review.
@@ -48,13 +19,40 @@ Next:
 - 07C-06: consolidated context scaling analysis complete.
 - 07C-07: consolidated documentation checkpoint.
 - 128K: execution and analysis PASS; scientific qualification PARTIAL.
-- 07D-E: cold/warm cache and telemetry
+- 07D: native API and KV telemetry closed with reservations.
+- 07E: controlled cold/warm cache qualification next.
 - 08A-B: isolated REST API, SSE and tool calling
 - 09: stability and restoration
 - 10: final experimental report
 - 11: integration decision (locked pending explicit authorization)
 
 No training or V87 launch.
+
+<!-- KUZ-TENSA-07D-FINAL-START -->
+
+### Current technical priority
+
+STEP 07D is operationally closed with scientific reservations.
+
+| Step | Scope | Status |
+|---|---|---|
+| 07A | DFlash2 comparison | CLOSED WITH RESERVATIONS |
+| 07B | INT8 versus INT4 | CLOSED WITH RESERVATIONS |
+| 07C | Context scaling through 128K | OPERATIONALLY COMPLETE |
+| 07D | Native API and KV telemetry | CLOSED WITH RESERVATIONS |
+| 07E | Controlled cold/warm cache benchmarks | NEXT |
+| 08A | REST and SSE streaming | REST PASS; SSE PENDING |
+| 08B | Tool calling | PLANNED |
+| 08 extension | Extended semantic qualification | PROPOSED |
+| 09 | Stability and restoration | PLANNED |
+| 10 | Final experimental report | PLANNED |
+| 11 | Integration decision | LOCKED |
+
+No context beyond 128K, intentional NVMe spill, permanent
+service, training, V87 launch or production integration
+is authorized.
+
+<!-- KUZ-TENSA-07D-FINAL-END -->
 
 **THE KUZ NETWORK**
 
