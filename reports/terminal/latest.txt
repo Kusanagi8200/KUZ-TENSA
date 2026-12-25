@@ -1,130 +1,326 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T17:18:07Z
-SOURCE_COMMIT=3e15259ae391842adc6b9b0a6898bb7e92f18003
+TIMESTAMP_UTC=2026-12-25T17:19:32Z
+SOURCE_COMMIT=9334e79454ba90469bf90075222ddc99250de38f
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-07D-02A-EXTERNAL-PROBES
+STEP_ID=KUZ-TENSA-07D-02B-NATIVE-KV-COUNTERS
 GIT_PREFLIGHT=PASS
-ENGINE_REFERENCE_INTEGRITY=PASS
+REFERENCE_INTEGRITY=PASS
 EXCLUSIVE_STATE=PASS
-PROBE_PATH=/opt/KUZ-TENSA/logs/20261225T171747Z-07D-02A-2FIkhF
-=== GPU PCIE POWER PROBE ===
-# gpu    pwr  gtemp  mtemp     sm    mem    enc    dec    jpg    ofa   mclk   pclk  rxpci  txpci     fb   bar1   ccpm
-# Idx      W      C      C      %      %      %      %      %      %    MHz    MHz   MB/s   MB/s     MB     MB     MB
-    0      9     39      -     25      0      0      0      0      0   9001    225      0      2      2      2      0
-    0      8     39      -     25      0      0      0      0      0   9001   1455      0      0      2      2      0
-    0      8     39      -      0      0      0      0      0      0   9001   1545      0      1      2      2      0
-    0      7     39      -      0      0      0      0      0      0   9001   1552      0      0      2      2      0
-    0      7     39      -      0      0      0      0      0      0   9001   1552      0      1      2      2      0
-=== GPU QUERY PROBE ===
-memory.total [MiB], memory.used [MiB], temperature.gpu, power.draw [W], utilization.gpu [%], utilization.memory [%], pcie.link.gen.current, pcie.link.width.current
-8151 MiB, 2 MiB, 40, 7.17 W, 0 %, 0 %, 4, 4
-=== RAM PROBE ===
---procs-- -----------------------mémoire--------------------- -échange- -----io---- -système- ----------cpu----------
-   r    b         swpd        libre       tampon        cache   si   so    bi    bo   in   cs  us  sy  id  wa  st  gu
-   0    0            0     22755344        63248      8763344    0    0 60372   341 1503    0   2   0  98   0   0   0
-   0    0            0     22755168        63248      8763404    0    0     0     0  206  173   0   0 100   0   0   0
-   0    0            0     22755168        63248      8763404    0    0     0     0  140  143   0   0 100   0   0   0
-   0    0            0     22755168        63248      8763404    0    0     0     0  141  142   0   0 100   0   0   0
-   0    0            0     22755168        63248      8763404    0    0     0    12  164  148   0   0 100   0   0   0
-=== NVME IO PROBE ===
-Linux 7.0.0-38-generic (fhc2) 	25/12/2026 	_x86_64_	(20 CPU)
+ANALYSIS_PATH=/opt/KUZ-TENSA/logs/20261225T171929Z-07D-02B-39lzm2
+SOURCE_FILES_SCANNED=101
 
+=== PAGE_ACCOUNTING ===
+MATCH_COUNT=54
+SYMBOL=allocated_kv_pages_
+SYMBOL=max_kv_pages_
+SYMBOL=vram_kv_pages_
+include/extensa/models/qwen4_moe/engine.hpp:578
+include/extensa/models/qwen4_moe/engine.hpp:579
+include/extensa/models/qwen4_moe/engine.hpp:582
+include/extensa/models/qwen4_moe/engine.hpp:921
+include/extensa/models/qwen4_moe/engine.hpp:922
+include/extensa/models/qwen4_moe/engine.hpp:923
+src/models/qwen4_moe/engine_cache.cpp:341
+src/models/qwen4_moe/engine_cache.cpp:359
+src/models/qwen4_moe/engine_cache.cpp:598
+src/models/qwen4_moe/engine_init.cpp:259
+src/models/qwen4_moe/engine_init.cpp:260
+src/models/qwen4_moe/engine_init.cpp:481
+src/models/qwen4_moe/engine_init.cpp:482
+src/models/qwen4_moe/engine_init.cpp:614
+src/models/qwen4_moe/engine_init.cpp:615
+src/models/qwen4_moe/engine_init.cpp:616
+src/models/qwen4_moe/engine_init.cpp:618
+src/models/qwen4_moe/engine_init.cpp:619
+src/models/qwen4_moe/engine_init.cpp:632
+src/models/qwen4_moe/engine_init.cpp:635
+src/models/qwen4_moe/engine_init.cpp:1351
+src/models/qwen4_moe/engine_init.cpp:1357
+src/models/qwen4_moe/engine_init.cpp:1362
+src/models/qwen4_moe/engine_init.cpp:1375
+src/models/qwen4_moe/engine_init.cpp:1386
+src/models/qwen4_moe/engine_init.cpp:1435
+src/models/qwen4_moe/engine_init.cpp:1456
+src/models/qwen4_moe/engine_init.cpp:1461
+src/models/qwen4_moe/engine_init.cpp:1502
+src/models/qwen4_moe/engine_init.cpp:1519
+src/models/qwen4_moe/engine_init.cpp:1558
+src/models/qwen4_moe/engine_init.cpp:1565
+src/models/qwen4_moe/engine_init.cpp:1566
+src/models/qwen4_moe/engine_init.cpp:1579
+src/models/qwen4_moe/engine_init.cpp:1580
+ADDITIONAL_MATCHES_LOCAL=1
 
-Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
-nvme0n1          0,00      0,00     0,00   0,00    0,00     0,00   15,00    460,00    86,00  85,15    2,07    30,67    0,00      0,00     0,00   0,00    0,00     0,00    5,00    1,20    0,04   3,30
+=== HOST_ACCOUNTING ===
+MATCH_COUNT=40
+SYMBOL=EXTENSA_KV_HOST_CAP_PAGES
+SYMBOL=current_host_pages
+SYMBOL=free_host_kv_pool_
+SYMBOL=free_host_kv_pool_pages
+SYMBOL=host_kv_page_cap_
+SYMBOL=host_kv_pages
+SYMBOL=host_kv_pages_
+SYMBOL=trim_host_kv_pool
+include/extensa/models/qwen4_moe/engine.hpp:244
+include/extensa/models/qwen4_moe/engine.hpp:245
+include/extensa/models/qwen4_moe/engine.hpp:253
+include/extensa/models/qwen4_moe/engine.hpp:583
+include/extensa/models/qwen4_moe/engine.hpp:584
+include/extensa/models/qwen4_moe/engine.hpp:761
+include/extensa/models/qwen4_moe/engine.hpp:926
+include/extensa/models/qwen4_moe/engine.hpp:927
+include/extensa/models/qwen4_moe/engine.hpp:954
+src/models/qwen4_moe/engine_cache.cpp:759
+src/models/qwen4_moe/engine_cache.cpp:876
+src/models/qwen4_moe/engine_init.cpp:249
+src/models/qwen4_moe/engine_init.cpp:258
+src/models/qwen4_moe/engine_init.cpp:641
+src/models/qwen4_moe/engine_init.cpp:642
+src/models/qwen4_moe/engine_init.cpp:644
+src/models/qwen4_moe/engine_init.cpp:646
+src/models/qwen4_moe/engine_init.cpp:1100
+src/models/qwen4_moe/engine_init.cpp:1101
+src/models/qwen4_moe/engine_init.cpp:1102
+src/models/qwen4_moe/engine_init.cpp:1103
+src/models/qwen4_moe/engine_init.cpp:1105
+src/models/qwen4_moe/engine_init.cpp:1777
+src/models/qwen4_moe/engine_init.cpp:1780
+src/models/qwen4_moe/engine_init.cpp:1784
+src/models/qwen4_moe/engine_init.cpp:1849
+src/models/qwen4_moe/engine_init.cpp:1855
+src/models/qwen4_moe/engine_init.cpp:1921
+src/models/qwen4_moe/engine_init.cpp:1922
+src/models/qwen4_moe/engine_init.cpp:1923
+src/models/qwen4_moe/engine_init.cpp:1924
+src/models/qwen4_moe/engine_init.cpp:1934
+src/models/qwen4_moe/engine_init.cpp:1945
+src/models/qwen4_moe/engine_init.cpp:1953
+src/models/qwen4_moe/engine_init.cpp:1959
+ADDITIONAL_MATCHES_LOCAL=1
 
+=== NVME_ACCOUNTING ===
+MATCH_COUNT=29
+SYMBOL=EXTENSA_KV_NVME_SPILL
+SYMBOL=maybe_stage_nvme_kv_pages
+SYMBOL=nvme_kv_page_reads
+SYMBOL=nvme_kv_page_spills
+SYMBOL=should_spill_kv_page_to_nvme
+SYMBOL=stage_nvme_kv_pages
+include/extensa/models/qwen4_moe/engine.hpp:64
+include/extensa/models/qwen4_moe/engine.hpp:65
+include/extensa/models/qwen4_moe/engine.hpp:245
+include/extensa/models/qwen4_moe/engine.hpp:593
+src/models/qwen4_moe/engine_decode.cpp:207
+src/models/qwen4_moe/engine_decode.cpp:216
+src/models/qwen4_moe/engine_decode.cpp:219
+src/models/qwen4_moe/engine_decode.cpp:802
+src/models/qwen4_moe/engine_decode.cpp:2967
+src/models/qwen4_moe/engine_decode.cpp:2993
+src/models/qwen4_moe/engine_decode.cpp:3031
+src/models/qwen4_moe/engine_init.cpp:638
+src/models/qwen4_moe/engine_init.cpp:1326
+src/models/qwen4_moe/engine_init.cpp:1452
+src/models/qwen4_moe/engine_init.cpp:1783
+src/models/qwen4_moe/engine_init.cpp:1853
+src/models/qwen4_moe/engine_init.cpp:1911
+src/models/qwen4_moe/engine_prefill.cpp:91
+src/models/qwen4_moe/engine_prefill.cpp:93
+src/models/qwen4_moe/engine_prefill.cpp:102
+src/models/qwen4_moe/engine_prefill.cpp:105
+src/models/qwen4_moe/engine_prefill.cpp:2287
+src/models/qwen4_moe/engine_prefill.cpp:2311
+src/models/qwen4_moe/engine_prefill.cpp:2432
+src/models/qwen4_moe/engine_prefill.cpp:2476
+src/models/qwen4_moe/engine_prefill.cpp:2578
+src/models/qwen4_moe/engine_prefill.cpp:2624
+src/models/qwen4_moe/engine_prefill.cpp:2692
+src/models/qwen4_moe/engine_prefill.cpp:2716
 
-Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
-nvme0n1          0,00      0,00     0,00   0,00    0,00     0,00    1,00      8,00     1,00  50,00    2,00     8,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,20
+=== PAGE_SIZE ===
+MATCH_COUNT=154
+SYMBOL=idx_page_bytes
+SYMBOL=kv_idx_page_bytes
+SYMBOL=kv_page_bytes
+SYMBOL=kv_page_tokens
+SYMBOL=kv_slots_per_page
+SYMBOL=new_page_bytes
+SYMBOL=page_bytes
+SYMBOL=page_size
+SYMBOL=slots_per_page
+include/extensa/core/radix_prefix_cache.hpp:493
+include/extensa/core/radix_prefix_cache.hpp:526
+include/extensa/core/radix_prefix_cache.hpp:538
+include/extensa/core/radix_prefix_cache.hpp:552
+include/extensa/core/radix_prefix_cache.hpp:554
+include/extensa/core/radix_prefix_cache.hpp:685
+include/extensa/models/qwen4_moe/engine.hpp:248
+include/extensa/models/qwen4_moe/engine.hpp:256
+include/extensa/models/qwen4_moe/engine.hpp:581
+include/extensa/models/qwen4_moe/engine.hpp:604
+include/extensa/models/qwen4_moe/engine.hpp:607
+include/extensa/models/qwen4_moe/engine.hpp:609
+include/extensa/models/qwen4_moe/ops.hpp:756
+include/extensa/models/qwen4_moe/ops.hpp:759
+include/extensa/models/qwen4_moe/ops.hpp:768
+include/extensa/server/engine_iface.hpp:42
+include/extensa/server/engine_iface.hpp:240
+src/core/memory.cu:1105
+src/core/memory.cu:1109
+src/core/memory.cu:1111
+src/core/memory.cu:1112
+src/core/memory.cu:1139
+src/core/memory.cu:1143
+src/core/radix_prefix_cache.cpp:151
+src/core/radix_prefix_cache.cpp:180
+src/core/radix_prefix_cache.cpp:193
+src/core/radix_prefix_cache.cpp:225
+src/core/radix_prefix_cache.cpp:226
+src/core/radix_prefix_cache.cpp:254
+src/core/radix_prefix_cache.cpp:255
+src/core/radix_prefix_cache.cpp:1157
+src/core/radix_prefix_cache.cpp:1161
+src/core/radix_prefix_cache.cpp:1248
+src/core/radix_prefix_cache.cpp:1252
+src/core/radix_prefix_cache.cpp:1423
+ADDITIONAL_MATCHES_LOCAL=1
 
+=== PAGE_PLACEMENT ===
+MATCH_COUNT=0
 
-Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
-nvme0n1          0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+=== TRANSFER_ACCOUNTING ===
+MATCH_COUNT=15
+SYMBOL=bytes_written_
+SYMBOL=bytes_written_total
+SYMBOL=read_nvme_spill_bytes
+SYMBOL=write_nvme_spill_bytes
+include/extensa/core/radix_prefix_cache.hpp:667
+include/extensa/core/radix_prefix_cache.hpp:728
+include/extensa/models/qwen4_moe/engine.hpp:757
+include/extensa/models/qwen4_moe/engine.hpp:758
+src/core/radix_prefix_cache.cpp:837
+src/core/radix_prefix_cache.cpp:979
+src/core/radix_prefix_cache.cpp:1727
+src/core/radix_prefix_cache.cpp:2125
+src/models/qwen4_moe/engine_init.cpp:1208
+src/models/qwen4_moe/engine_init.cpp:1249
+src/models/qwen4_moe/engine_init.cpp:1444
+src/models/qwen4_moe/engine_init.cpp:1474
+src/models/qwen4_moe/engine_init.cpp:1515
+src/models/qwen4_moe/engine_init.cpp:1839
+src/models/qwen4_moe/engine_init.cpp:1897
 
+=== MEMORY_STATS ===
+MATCH_COUNT=4
+SYMBOL=radix_cache_stats
+include/extensa/models/qwen4_moe/engine.hpp:614
+include/extensa/server/engine_iface.hpp:237
+src/main.cpp:1194
+src/models/qwen4_moe/engine_cache.cpp:325
 
-Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
-nvme0n1          0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+=== NVME_IO ===
+MATCH_COUNT=72
+SYMBOL=io_uring
+SYMBOL=pread
+SYMBOL=pwrite
+include/extensa/core/expert_store.hpp:63
+include/extensa/core/io_uring_store.hpp:10
+include/extensa/core/io_uring_store.hpp:22
+include/extensa/core/io_uring_store.hpp:37
+include/extensa/core/io_uring_store.hpp:41
+include/extensa/core/io_uring_store.hpp:84
+include/extensa/core/safetensors.hpp:81
+include/extensa/models/qwen4_moe/weights.hpp:287
+src/core/expert_store.cpp:99
+src/core/expert_store.cpp:115
+src/core/expert_store.cpp:174
+src/core/io_uring_store.cpp:412
+src/core/io_uring_store.cpp:497
+src/core/io_uring_store.cpp:537
+src/core/io_uring_store.cpp:678
+src/core/io_uring_store.cpp:687
+src/core/io_uring_store.cpp:693
+src/core/io_uring_store.cpp:701
+src/core/io_uring_store.cpp:714
+src/core/io_uring_store.cpp:831
+src/core/io_uring_store.cpp:844
+src/core/io_uring_store.cpp:923
+src/core/io_uring_store.cpp:930
+src/core/io_uring_store.cpp:933
+src/core/io_uring_store.cpp:940
+src/core/io_uring_store.cpp:951
+src/core/io_uring_store.cpp:954
+src/core/io_uring_store.cpp:958
+src/core/io_uring_store.cpp:1055
+src/core/io_uring_store.cpp:1096
+src/core/io_uring_store.cpp:1213
+src/core/io_uring_store.cpp:1220
+src/core/io_uring_store.cpp:1230
+src/core/io_uring_store.cpp:1240
+src/core/io_uring_store.cpp:1291
+ADDITIONAL_MATCHES_LOCAL=1
 
+=== CUDA_HOST_MEMORY ===
+MATCH_COUNT=20
+SYMBOL=cudaFreeHost
+SYMBOL=cudaHostAlloc
+SYMBOL=cudaHostGetDevicePointer
+SYMBOL=cudaHostRegister
+include/extensa/core/memory.hpp:154
+include/extensa/core/memory.hpp:181
+src/core/memory.cu:402
+src/core/memory.cu:772
+src/core/memory.cu:780
+src/core/memory.cu:802
+src/core/memory.cu:830
+src/core/memory.cu:839
+src/core/memory.cu:881
+src/core/memory.cu:994
+src/core/memory.cu:1002
+src/core/memory.cu:1021
+src/core/memory.cu:1204
+src/core/memory.cu:1309
+src/core/memory.cu:1314
+src/core/memory.cu:1320
+src/core/memory.cu:1321
+src/core/memory.cu:1322
+src/core/memory.cu:1331
+src/models/qwen4_moe/weights.cpp:1896
 
-Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
-nvme0n1          0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+=== RUNTIME_OUTPUT ===
+MATCH_COUNT=12
+src/core/radix_prefix_cache.cpp:498
+src/core/radix_prefix_cache.cpp:854
+src/main.cpp:528
+src/main.cpp:705
+src/main.cpp:1189
+src/main.cpp:1612
+src/main.cpp:1772
+src/main.cpp:1775
+src/models/qwen4_moe/config.cpp:260
+src/models/qwen4_moe/config.cpp:271
+src/models/qwen4_moe/weights.cpp:215
+src/models/qwen4_moe/weights.cpp:285
 
+=== API_METRICS ===
+MATCH_COUNT=4
+include/extensa/server/http_server.hpp:174
+src/server/http_server.cpp:655
+src/server/http_server.cpp:3515
+src/server/http_server.cpp:3548
 
-=== PROCESS TELEMETRY ===
-Linux 7.0.0-38-generic (fhc2) 	25/12/2026 	_x86_64_	(20 CPU)
-
-18:18:03      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
-18:18:04        0      6787      0,00      0,00   15592    9292   0,03  bash
-
-18:18:03      UID       PID   kB_rd/s   kB_wr/s kB_ccwr/s iodelay  Command
-18:18:04        0      6787      0,00      0,00      0,00       0  bash
-
-18:18:04      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
-18:18:05        0      6787      0,00      0,00   15592    9292   0,03  bash
-
-18:18:04      UID       PID   kB_rd/s   kB_wr/s kB_ccwr/s iodelay  Command
-18:18:05        0      6787      0,00      0,00      0,00       0  bash
-
-18:18:05      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
-18:18:06        0      6787      0,00      0,00   15592    9292   0,03  bash
-
-18:18:05      UID       PID   kB_rd/s   kB_wr/s kB_ccwr/s iodelay  Command
-18:18:06        0      6787      0,00      0,00      0,00       0  bash
-
-Moyenne :    UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
-Moyenne :      0      6787      0,00      0,00   15592    9292   0,03  bash
-
-Moyenne :    UID       PID   kB_rd/s   kB_wr/s kB_ccwr/s iodelay  Command
-Moyenne :      0      6787      0,00      0,00      0,00       0  bash
-=== KERNEL MEMORY COUNTERS ===
-MemTotal:       32539552 kB
-MemAvailable:   31091408 kB
-Unevictable:       10548 kB
-Mlocked:               0 kB
-SwapTotal:       8388604 kB
-SwapFree:        8388604 kB
-Dirty:              7476 kB
-Writeback:             0 kB
-=== BLOCK DEVICE INVENTORY ===
-NAME        TYPE   SIZE ROTA TRAN
-nvme0n1     disk 953,9G    0 nvme
-├─nvme0n1p1 part     1G    0 nvme
-└─nvme0n1p2 part 952,8G    0 nvme
-=== NVIDIA PROFILER VERSIONS ===
-NVIDIA Nsight Systems version 2025.6.3.541-256337736014v0
-NVIDIA (R) Nsight Compute Command Line Profiler
-Copyright (c) 2018-2026 NVIDIA Corporation
-Version 2026.1.1.0 (build 37634170) (public-release)
-DMON_GPU=AVAILABLE
-DMON_PWR=AVAILABLE
-DMON_GTEMP=AVAILABLE
-DMON_MTEMP=UNAVAILABLE
-DMON_SM=AVAILABLE
-DMON_MEM=AVAILABLE
-DMON_ENC=AVAILABLE
-DMON_DEC=AVAILABLE
-DMON_JPG=AVAILABLE
-DMON_OFA=AVAILABLE
-DMON_MCLK=AVAILABLE
-DMON_PCLK=AVAILABLE
-DMON_RXPCI=AVAILABLE
-DMON_TXPCI=AVAILABLE
-DMON_FB=AVAILABLE
-DMON_BAR1=AVAILABLE
-DMON_CCPM=AVAILABLE
-PROBE_FILES_VERIFIED=PASS
-GPU_DMON_SAMPLE_COUNT=5
-EXTERNAL_PROBE_EXECUTION=PASS
-2ac56dd137cb54f0d33d26d504ed920ad1125a46ad459ba0fb290df128e2cd2f  SHA256SUMS
-PROBE_ARTIFACT_INTEGRITY=PASS
+NATIVE_COUNTER_INVENTORY=PASS
+KV_LIFECYCLE_EXTRACTION=PASS
+COUNTER_RUNTIME_VALIDATION=PENDING
+504830a30a550de22bac7fa5eac70daea83639225a37d745d8102c520e959ca3  SHA256SUMS
+ANALYSIS_ARTIFACT_INTEGRITY=PASS
 ENGINE_SOURCE_UNCHANGED=PASS
 ENGINE_BINARY_UNCHANGED=PASS
-EXTERNAL_PROBE_QUALIFICATION=PASS
 LLAMA_CPP_ACTIVE=0
 LLAMA_CPP_ENABLED=0
+NATIVE_KV_COUNTER_INVENTORY=PASS
 EXIT_CODE=0
 ENGINE_MODIFIED=0
 NEW_INFERENCE_STARTED=0
@@ -132,4 +328,4 @@ LLAMA_CPP_START_REQUESTED=0
 TRAINING_STARTED=0
 V87_STARTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=QUALIFY_NATIVE_KV_COUNTERS
+NEXT_ACTION=DESIGN_INTERNAL_KV_TELEMETRY
