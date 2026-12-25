@@ -1,24 +1,113 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T18:45:31Z
-SOURCE_COMMIT=f5916f0114815441be5cc16bf5f74731245be35e
+TIMESTAMP_UTC=2026-12-25T18:47:29Z
+SOURCE_COMMIT=711db3ed1bad1a24b5adb5671ab3e15d32f7e63e
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-INT-05I
-SOURCE_INTEGRITY=PASS
-EXCLUSIVE_GATE=PASS
-BACKUP_PATH=/root/KUZ-TENSA-backups/20261225T184529Z-INT-05I-HeBhJY
-BACKUP_INTEGRITY=PASS
-SYSTEMD_UNIT_VERIFY=PASS
-SERVICE_WRAPPER_SYNTAX=PASS
-PERMANENT_UNIT_INSTALLED=1
-SESSION_AUTOMATION_INSTALLED=1
+STEP_ID=KUZ-TENSA-INT-05J
+=== SYSTEMD STATE ===
+MainPID=0
+Result=exit-code
+ExecMainCode=1
+ExecMainStatus=1
+WorkingDirectory=/opt/KUZ-TENSA/service
+KillMode=mixed
+LoadState=loaded
+ActiveState=failed
+SubState=failed
+UnitFileState=disabled
+=== DEPLOYMENT INTEGRITY ===
 DEPLOYMENT_INTEGRITY=PASS
-FAILED_DEPLOYMENT_DEACTIVATION_REQUESTED=1
-Traceback (most recent call last):
-  File "<stdin>", line 125, in <module>
-  File "<stdin>", line 48, in start_and_test
-AssertionError
-STEP_STATUS=FAIL
-EXIT_CODE=1
+=== JOURNAL DIAGNOSTIC ===
+TRACE_FILE=api_execution.py LINE=326 FUNCTION=main
+TRACE_FILE=api_execution.py LINE=184 FUNCTION=execute
+TRACE_FILE=api_execution.py LINE=146 FUNCTION=verify_context
+EXCEPTION_TYPE=AssertionError
+=== LAUNCHER CONTEXT CONTRACT ===
+FUNCTION=exclusive_gate
+def exclusive_gate():
+    assert query('[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]') == 'inactive'
+    assert query('[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]') == 'disabled'
+    assert not query('[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]')
+    assert not list((BASE / '[REDACTED]').glob('[REDACTED]'))
+FUNCTION=port_gate
+def port_gate():
+    assert not query('[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]')
+FUNCTION=load_configuration
+def load_configuration():
+    config = json.loads((ROOT / '[REDACTED]').read_text())
+    policy = json.loads((ROOT / '[REDACTED]').read_text())
+    command = json.loads((ROOT / '[REDACTED]').read_text())
+    assert config['[REDACTED]'] == '[REDACTED]'
+    assert config['[REDACTED]'] == 8087
+    assert config['[REDACTED]'] == 16384
+    assert config['[REDACTED]'] == '[REDACTED]'
+    assert config['[REDACTED]'] == 600
+    assert config['[REDACTED]'] is False
+    assert config['[REDACTED]'] is False
+    assert config['[REDACTED]'] is False
+    assert policy['[REDACTED]'] is False
+    assert policy['[REDACTED]'] is False
+    assert policy['[REDACTED]'] is False
+    expected = [config['[REDACTED]'], '[REDACTED]', config['[REDACTED]'], '[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]', config['[REDACTED]'], '[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]']
+    assert command == expected
+    assert digest(config['[REDACTED]']) == BINARY_SHA
+    assert digest(config['[REDACTED]']) == PROFILE_SHA
+    assert Path(config['[REDACTED]']).is_dir()
+    assert Path(config['[REDACTED]']).is_dir()
+    return (config, policy, command)
+FUNCTION=verify_session
+def verify_session(session):
+    session = session.resolve(strict=True)
+    assert session.parent == BASE / '[REDACTED]'
+    assert session.name.startswith('[REDACTED]')
+    assert session.is_dir()
+    assert session.stat().st_uid == 0
+    assert session.stat().st_mode & 63 == 0
+    auth = session / '[REDACTED]'
+    assert auth.is_file()
+    assert not auth.is_symlink()
+    assert auth.stat().st_uid == 0
+    assert auth.stat().st_mode & 63 == 0
+    assert auth.read_text().strip() == AUTHORIZATION
+    return session
+FUNCTION=verify_context
+def verify_context():
+    lines = Path('[REDACTED]').read_text().splitlines()
+    assert f'[REDACTED]{UNIT}' in lines, '[REDACTED]'
+=== PERMANENT SESSIONS ===
+SESSION_COUNT=1
+SESSION_PATH=/opt/KUZ-TENSA/logs/07D-API-PERMANENT-n7itbvs9
+ARTIFACT=authorization PRESENT=1
+SIZE_BYTES=23
+ARTIFACT=controlled-stop PRESENT=0
+ARTIFACT=expert-profile.bin PRESENT=0
+ARTIFACT=cache PRESENT=0
+ARTIFACT=telemetry.jsonl PRESENT=0
+ARTIFACT=stdout.txt PRESENT=0
+ARTIFACT=stderr.txt PRESENT=0
+ARTIFACT=result.json PRESENT=0
+ARTIFACT=shutdown-status.json PRESENT=0
+=== DEPLOYMENT PATH BINDINGS ===
+FILE=api_execution.py LOGS_REFERENCES=0 SERVICE_REFERENCES=0 FILE_CONTEXT_REFERENCES=1
+FILE=api-config.json LOGS_REFERENCES=0 SERVICE_REFERENCES=0 FILE_CONTEXT_REFERENCES=0
+FILE=api-command-plan.json LOGS_REFERENCES=0 SERVICE_REFERENCES=0 FILE_CONTEXT_REFERENCES=0
+FILE=validated-command.json LOGS_REFERENCES=0 SERVICE_REFERENCES=0 FILE_CONTEXT_REFERENCES=0
+FILE=safety-policy.json LOGS_REFERENCES=0 SERVICE_REFERENCES=0 FILE_CONTEXT_REFERENCES=0
+FAILURE_DIAGNOSTIC=PASS
+=== FINAL SAFETY STATE ===
+MainPID=0
+ActiveState=inactive
+UnitFileState=disabled
+2, 39
+PORTS_FREE=PASS
+ENGINE_MODIFIED=0
+APPLICATION_CONFIG_MODIFIED=0
+EXTENSA_START_REQUESTED=0
+LLAMA_CPP_START_REQUESTED=0
+TRAINING_STARTED=0
+BLIND_ACCESS=0
+V87_STARTED=0
+STEP_STATUS=PASS
+NEXT_ACTION=CORRECT_PERMANENT_LAUNCHER_AND_ACTIVATE
