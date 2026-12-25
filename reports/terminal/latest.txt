@@ -1,118 +1,73 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T14:31:17Z
-SOURCE_COMMIT=4db87f50de65cd32f5ba022dfa9ce4779cc4803e
+TIMESTAMP_UTC=2026-12-25T14:38:35Z
+SOURCE_COMMIT=f92399787dafc49d28bcd48373e096636667a567
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-07A-03A-NATIVE-SELFTEST
-=== PROFILE INTEGRITY BEFORE ===
-/opt/KUZ-TENSA/runtime-cache/extensa/warm-cache/qwen4-35b-a3b-nvfp4-2db6ba5fd8cc4656.bin: Réussi
-=== BENCH_AB SELFTEST ===
-[PASS] bench_ab.py self-test (parser, wall/joins telemetry, --no-profile, --frozen-profile cleanup, per-side drafter/extra args, ratio-of-sums, decode_round_ms kill-line, nvidia-smi telemetry, suite manifest)
-BENCH_AB_SELFTEST=PASS
-=== BENCH_SUITE SELFTEST ===
-PASS six chats + long probe, JSON, Markdown, inline baseline config, separate means, frozen profile snapshot/validation/per-run dir, option arity
-BENCH_SUITE_SELFTEST=PASS
-=== BENCH_AB CLI ===
-usage: bench_ab.py [-h] [--bin-a BIN_A] [--bin-b BIN_B] [--aa] [--model MODEL]
-                   [--dflash DFLASH] [--dflash-a DFLASH_A]
-                   [--dflash-b DFLASH_B] [--prompt-file PROMPT_FILE]
-                   [--prompt-ids-file PROMPT_IDS_FILE] [--prompt PROMPT]
-                   [--kv-mode {int4,int8,auto}] [--ctx CTX] [--effort EFFORT]
-                   [--temp TEMP] [--max-tokens MAX_TOKENS] [--seed SEED]
-                   [--pairs PAIRS] [--warmup] [--no-profile]
-                   [--frozen-profile FROZEN_PROFILE]
-                   [--stage-metric STAGE_METRIC] [--min-gain-ms MIN_GAIN_MS]
-                   [--min-decode-gain-pct MIN_DECODE_GAIN_PCT]
-                   [--max-decode-regress-pct MAX_DECODE_REGRESS_PCT]
-                   [--max-gpu-temp MAX_GPU_TEMP]
-                   [--max-gpu-mem-mib MAX_GPU_MEM_MIB]
-                   [--cooldown-timeout-s COOLDOWN_TIMEOUT_S]
-                   [--cooldown-sec COOLDOWN_SEC] [--no-gpu-wait]
-                   [--allow-busy-gpu] [--cuda-lib-dir CUDA_LIB_DIR]
-                   [--env-a ENV_A] [--env-b ENV_B] [--extra-args EXTRA_ARGS]
-                   [--extra-args-a EXTRA_ARGS_A] [--extra-args-b EXTRA_ARGS_B]
-                   [--json-out JSON_OUT] [--self-test]
-
-Interleaved A/B/B/A benchmark judge for Extensa (stdlib-only, dev-only).
-
-options:
-  -h, --help            show this help message and exit
-  --bin-a BIN_A         Incumbent extensa binary path
-  --bin-b BIN_B         Candidate extensa binary path (omitted in --aa mode)
-  --aa                  Run A/A noise-floor measurement using --bin-a
-  --model MODEL         Model directory path
-  --dflash DFLASH       Optional DFlash2 drafter directory (both sides)
-  --dflash-a DFLASH_A   Drafter directory for A only (overrides --dflash; '' =
-                        none)
-  --dflash-b DFLASH_B   Drafter directory for B only (overrides --dflash; '' =
-                        none)
-  --prompt-file PROMPT_FILE
-                        Prompt file path
-  --prompt-ids-file PROMPT_IDS_FILE
-                        Optional pre-tokenized IDs file
-  --prompt PROMPT       Optional inline prompt text
-  --kv-mode {int4,int8,auto}
-  --ctx CTX
-  --effort EFFORT
-  --temp TEMP
-  --max-tokens MAX_TOKENS
-  --seed SEED
-  --pairs PAIRS         Number of ABBA quads (1 quad = A,B,B,A = 2 paired
-                        measurements; default 1)
-  --warmup              Run one discarded A warmup before ABBA
-  --no-profile          Omit --profile so unprofiled production paths
-                        (overlap/probing/deferred combine) are measured
-  --frozen-profile FROZEN_PROFILE
-                        Copy PATH to a fresh temp file per run, passing
-                        --expert-profile <tmp> --prefix-cache-disk-mib 0
-  --stage-metric STAGE_METRIC
-                        Metric checked by --min-gain-ms (prefill_total_ms,
-                        decode_round_ms, qsa, gdn, moe, hc, ple, restore,
-                        dflash_total_ms, verify_lm_head_ms, etc.)
-  --min-gain-ms MIN_GAIN_MS
-                        Kill line: require median (A - B) >= X ms on --stage-
-                        metric (exit 1 if missed)
-  --min-decode-gain-pct MIN_DECODE_GAIN_PCT
-                        Kill line: require median decode tok/s gain >= X%
-                        (exit 1 if missed)
-  --max-decode-regress-pct MAX_DECODE_REGRESS_PCT
-                        Regression guard: fail if median decode tok/s drops by
-                        more than X%
-  --max-gpu-temp MAX_GPU_TEMP
-                        Wait until GPU temp <= C before each run
-  --max-gpu-mem-mib MAX_GPU_MEM_MIB
-                        Wait until GPU mem <= MiB and 0 compute apps
-  --cooldown-timeout-s COOLDOWN_TIMEOUT_S
-                        Max wait seconds for GPU cooldown
-  --cooldown-sec COOLDOWN_SEC
-                        Min pause seconds between runs
-  --no-gpu-wait         Skip nvidia-smi cooldown/idle wait
-  --allow-busy-gpu      Proceed with a warning instead of failing if compute
-                        apps still hold GPU memory after cooldown timeout
-  --cuda-lib-dir CUDA_LIB_DIR
-                        Prepended to LD_LIBRARY_PATH if present
-  --env-a ENV_A         Extra KEY=VAL env for A (repeatable)
-  --env-b ENV_B         Extra KEY=VAL env for B (repeatable)
-  --extra-args EXTRA_ARGS
-                        Extra CLI args forwarded to both binaries
-  --extra-args-a EXTRA_ARGS_A
-                        Extra CLI args for A only, after --extra-args
-  --extra-args-b EXTRA_ARGS_B
-                        Extra CLI args for B only, after --extra-args (e.g. '
-                        --lora DIR')
-  --json-out JSON_OUT   Optional path to write full JSON results
-  --self-test           Run built-in non-GPU parser/math self-test and exit
-=== PROFILE INTEGRITY AFTER ===
-/opt/KUZ-TENSA/runtime-cache/extensa/warm-cache/qwen4-35b-a3b-nvfp4-2db6ba5fd8cc4656.bin: Réussi
+STEP_ID=KUZ-TENSA-07A-04-DFLASH2-ABBA
+RUN_PATH=/opt/KUZ-TENSA/logs/20261225T143303Z-07A-04-UfSkiM
+BACKUP_PATH=/root/KUZ-TENSA-backups/20261225T143303Z-07A-04-UqsmLw
+BACKUP_INTEGRITY=PASS
 EXPERT_PROFILE_INTEGRITY=PASS
-=== PRODUCTION HEALTH ===
-active
-{"status":"ok"}
-NEW_INFERENCE_STARTED=0
-SERVICE_STOPPED=0
+CONDITION_A=DFLASH2_OFF
+CONDITION_B=DFLASH2_ON
+ABBA_QUADS_REQUESTED=2
+RUNS_REQUESTED=8
+KV_MODE=INT8
+CONTEXT_SIZE=16384
+MAX_TOKENS=2048
+SEED=42
+TEMPERATURE=0
+BENCHMARK_DURATION_SECONDS=329
+BENCHMARK_EXIT_CODE=0
+=== ARTIFACT INTEGRITY ===
+baaf1a42df4980bac69d2d190a21aa646c56ebbee847ad4040c873f5909ebb17  prompt.txt
+387544b801387db57dc21f30232e08f7fc060e1e61de4ea5de4ee8851a5e88fa  benchmark.json
+3edf311e5ec032a5b9dc95e9513c7e9f8c9f1d6109005e3396ffe817a8d71853  benchmark.log
+=== BENCHMARK SUMMARY ===
+[bench_ab] run 1/8 [A] (extensa)...
+[bench_ab] run 2/8 [B] (extensa)...
+[bench_ab] run 3/8 [B] (extensa)...
+[bench_ab] run 4/8 [A] (extensa)...
+[bench_ab] run 5/8 [A] (extensa)...
+[bench_ab] run 6/8 [B] (extensa)...
+[bench_ab] run 7/8 [B] (extensa)...
+[bench_ab] run 8/8 [A] (extensa)...
+
+=== Interleaved A/B/B/A Paired Report (4 pairs, 8 runs) ===
+Per-run summary:
+  #00 [A] prefill=  590.0ms (  181.2 tok/s) decode= 59.47 tok/s (   n/a, AL= n/a, rounds=0) | pin=full | pre_temp=38C | pwr=8.14/NoneW clk=307/9001MHz pcie=Gen4(max4)x4
+  #01 [B] prefill=  610.0ms (  176.2 tok/s) decode=121.66 tok/s (16.55ms/r, AL=2.01, rounds=1017) | pin=full | pre_temp=50C | pwr=7.38/NoneW clk=180/9001MHz pcie=Gen4(max4)x4
+  #02 [B] prefill=  610.0ms (  176.3 tok/s) decode=126.57 tok/s (16.80ms/r, AL=2.12, rounds=963) | pin=full | pre_temp=51C | pwr=3.7/NoneW clk=180/405MHz pcie=Gen1(max4)x4
+  #03 [A] prefill=  590.0ms (  181.4 tok/s) decode= 58.69 tok/s (   n/a, AL= n/a, rounds=0) | pin=full | pre_temp=52C | pwr=7.52/NoneW clk=172/9001MHz pcie=Gen2(max4)x4
+  #04 [A] prefill=  600.0ms (  178.4 tok/s) decode= 58.67 tok/s (   n/a, AL= n/a, rounds=0) | pin=full | pre_temp=54C | pwr=7.65/NoneW clk=180/9001MHz pcie=Gen4(max4)x4
+  #05 [B] prefill=  610.0ms (  176.2 tok/s) decode=117.87 tok/s (16.71ms/r, AL=1.97, rounds=1040) | pin=full | pre_temp=54C | pwr=7.59/NoneW clk=180/9001MHz pcie=Gen4(max4)x4
+  #06 [B] prefill=  610.0ms (  175.9 tok/s) decode=108.66 tok/s (16.26ms/r, AL=1.77, rounds=1159) | pin=full | pre_temp=54C | pwr=3.71/NoneW clk=180/405MHz pcie=Gen1(max4)x4
+  #07 [A] prefill=  590.0ms (  180.6 tok/s) decode= 58.43 tok/s (   n/a, AL= n/a, rounds=0) | pin=full | pre_temp=55C | pwr=7.71/NoneW clk=180/9001MHz pcie=Gen4(max4)x4
+Ratio-of-sums A: n/a
+Ratio-of-sums B: decode_round_ms=16.568ms AL=1.959 tok/r decode=118.32 tok/s (rounds=4179)
+
+Metric                    A med      B med     B-A med            [min, max]   % delta
+--------------------------------------------------------------------------------------
+prefill_total (ms)       590.00     610.00      +20.00      [+10.00, +20.00]    +3.39%
+prefill_tok/s (tok/s)     180.90     176.20       -4.85        [-5.10, -2.20]    -2.68%
+decode_tok/s (tok/s)      58.68     119.77      +60.70      [+50.23, +67.88]  +102.74%
+
+Verdict:
+  DONE: no kill line specified (informational A/B/B/A).
+=== GPU AFTER RESTORATION ===
+name, memory.used [MiB], memory.free [MiB], temperature.gpu, utilization.gpu [%]
+NVIDIA GeForce RTX 5060 Laptop GPU, 6040 MiB, 1667 MiB, 59, 0 %
+LLAMA_CPP_RESTORATION=PASS
+LLAMA_CPP_HTTP_HEALTH=PASS
+CUDA_MODIFIED=0
+DRIVER_MODIFIED=0
+SERVICE_CONFIGURATION_MODIFIED=0
 TRAINING_STARTED=0
 V87_STARTED=0
+INTEGRATION_AUTHORIZED=0
+BENCHMARK_EXECUTION=PASS
+SCIENTIFIC_REVIEW=PENDING
 STEP_STATUS=PASS
-NEXT_ACTION=PREPARE_CONTROLLED_AB_EXECUTION
+NEXT_ACTION=ANALYZE_ABBA_RESULTS
