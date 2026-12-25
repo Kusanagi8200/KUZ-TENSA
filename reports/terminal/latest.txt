@@ -1,85 +1,154 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T18:51:36Z
-SOURCE_COMMIT=852ac154d59f0e118ea7c93f7f0e259582decb0c
+TIMESTAMP_UTC=2026-12-25T18:53:11Z
+SOURCE_COMMIT=e5feaa94a2c0639e7af4fe78791650f23bb64dff
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-INT-06-07A
-EXTENSA_ACTIVE=PASS
-EXTENSA_ENABLED=PASS
+STEP_ID=KUZ-TENSA-INT-06-07B-08-09-10
+=== SERVICE PREFLIGHT ===
+SERVICE=kuz-tensa.service STATE=active
+kuz-tensa.service_ACTIVE=PASS
+SERVICE=kuzai-agents.service STATE=active
+kuzai-agents.service_ACTIVE=PASS
+SERVICE=apache2.service STATE=active
+apache2.service_ACTIVE=PASS
+SERVICE=kuzai-git-rag.service STATE=active
+kuzai-git-rag.service_ACTIVE=PASS
 LLAMA_CPP_INACTIVE=PASS
 LLAMA_CPP_DISABLED=PASS
-AGENTS_INITIAL_STATE=PASS
-EXTENSA_MODEL_IDENTITY=PASS
-KUZAI-CHAT_BRANCH=PASS
-KUZAI-CHAT_CLEAN=PASS
-KUZAI-CHAT_REMOTE_SYNC=PASS
-KUZAI-AGENTS_BRANCH=PASS
-KUZAI-AGENTS_CLEAN=PASS
-KUZAI-AGENTS_REMOTE_SYNC=PASS
-AGENTS_UNIT_PATH=PASS
-AGENTS_SOURCE_RUNTIME_MATCH=PASS
-AGENTS_UNIT_SOURCE_RUNTIME_MATCH=PASS
-No syntax errors detected in /root/KUZ-TENSA-backups/20261225T185134Z-INT-06-07A-eugiptoh/candidates/0/config.php
-No syntax errors detected in /var/www/KUZAI-CHAT/app/config.php
-Syntax OK
-TARGET=/var/www/KUZAI-CHAT/app/config.php URL_REPLACEMENTS=3 MODEL_REPLACEMENTS=1
-TARGET=/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/agent_engine.py URL_REPLACEMENTS=1 MODEL_REPLACEMENTS=1
-TARGET=/opt/kuzai-agents/core/agent_engine.py URL_REPLACEMENTS=1 MODEL_REPLACEMENTS=1
-MIGRATION_PLAN=PASS
-BACKUP_PATH=/root/KUZ-TENSA-backups/20261225T185134Z-INT-06-07A-eugiptoh
-BACKUP_INTEGRITY=PASS
-CANDIDATE_VALIDATION=PASS
-CONFIGURATION_MIGRATION=PASS
-GIT_DIFF_CHECK=PASS
-APACHE_CONFIGURATION=PASS
-AGENTS_RESTART=PASS
-AGENTS_MAIN_PROCESS=PASS
-AGENTS_SYSTEMD_DEPENDENCY=PASS
-AGENTS_FINAL_RUNTIME_MATCH=PASS
-AGENTS_FINAL_UNIT_MATCH=PASS
-BACKEND_INFERENCE=PASS
-EXTENSA_FINAL_STATE=PASS
-LLAMA_CPP_FINAL_STATE=PASS
+=== EXTENSA API ===
+HEALTH_STATUS=ok
+MODEL_IDENTITY=PASS
+=== KUZAI CHAT APPLICATION STATUS ===
+CHAT_STATUS=PASS
+CHAT_CONFIGURED_MODEL=PASS
+CHAT_ACTIVE_MODEL=PASS
+CHAT_API_BASE=PASS
+=== AGENT RUNTIME CONFIGURATION ===
+AGENT_MODEL_BINDING=PASS
+AGENT_URL_BINDING=PASS
+=== AGENT ACCOUNT API ACCESS ===
+AGENT_ACCOUNT_MODEL_ACCESS=PASS
+=== AGENT INTERFACE INVENTORY ===
+FILE=core/agent_engine.py
+FUNCTION=dispatch ARGS=name,raw,allowed_tools
+FUNCTION=request ARGS=messages,tool_names
+FILE=core/agent_stream.py
+FUNCTION=read_stream ARGS=response,started_ns
+FUNCTION=stream_request ARGS=messages,tool_names,tool_choice
+FILE=tools/agent_runtime_daemon.py
+=== MINI-KUZAI AND TRAIN BINDINGS ===
+TOOL_DECLARED_get_mini_kuzai_v86=PASS
+TOOL_DECLARED_get_kuzai_train_status=PASS
+TOOL_DECLARED_get_kuzai_train_live=PASS
+=== EXTENSA METRICS CONTRACT ===
+METRIC_COUNT=0
+=== MONITOR COLLECTOR CONTRACT ===
+OLD_ENDPOINT_COUNT=2
+NEW_ENDPOINT_COUNT=0
+MONITOR_FUNCTION=collectActiveModel
+MONITOR_FUNCTION=collectLlmMetrics
+=== RESIDUAL BACKEND REFERENCES ===
+REPOSITORY=KUZAI-CHAT
+FILE=app/config.php OLD_ENGINE=1
+FILE=public/assets/js/app.js OLD_ENGINE=1
+FILE=public/assets/js/git-rag-page.js OLD_ENGINE=1
+FILE=public/index.php OLD_ENGINE=1
+REPOSITORY=KUZAI-AGENTS
+FILE=core/agent_stream.py OLD_ENGINE=1
+FILE=tools/cross_profile_deploy.py OLD_SERVICE=1
+FILE=tools/install_agent_runtime.py OLD_SERVICE=1
+FILE=tools/install_monitor.sh OLD_SERVICE=2
+FILE=tools/install_qwen35_profile.py OLD_ENDPOINT=2 OLD_MODEL=1 OLD_SERVICE=1
+FILE=tools/monitor_layout.py OLD_ENDPOINT=1
+FILE=tools/public-audits/agent_mini_kuzai_readonly.py OLD_SERVICE=2
+FILE=tools/public-audits/agent_orchestration.py OLD_SERVICE=2
+FILE=tools/public-audits/agent_orchestration_v2.py OLD_SERVICE=2
+FILE=tools/public-audits/agent_project_readonly.py OLD_SERVICE=2
+FILE=tools/public-audits/agent_runtime_hardening.py OLD_SERVICE=2
+FILE=tools/public-audits/agent_runtime_isolation.py OLD_SERVICE=1
+FILE=tools/public-audits/ci_status_runtime.py OLD_SERVICE=2
+FILE=tools/public-audits/engine_version.py OLD_SERVICE=1
+FILE=tools/public-audits/gogit_runtime.py OLD_SERVICE=1
+FILE=tools/public-audits/migration_preflight.py OLD_ENDPOINT=1 OLD_SERVICE=1
+FILE=tools/public-audits/monitor_final.py OLD_SERVICE=1
+FILE=tools/public-audits/monitor_inventory.py OLD_SERVICE=1
+FILE=tools/public-audits/qwen35_benchmark.py OLD_ENDPOINT=1 OLD_MODEL=2
+FILE=tools/public-audits/qwen35_budget_1024_on.py OLD_ENDPOINT=1 OLD_MODEL=1
+FILE=tools/public-audits/qwen35_budget_128_on.py OLD_ENDPOINT=1 OLD_MODEL=1
+FILE=tools/public-audits/qwen35_budget_2048_on.py OLD_ENDPOINT=1 OLD_MODEL=1
+FILE=tools/public-audits/qwen35_budget_512_on.py OLD_ENDPOINT=1 OLD_MODEL=1
+FILE=tools/public-audits/qwen35_budget_options.py OLD_MODEL=1
+FILE=tools/public-audits/qwen35_context_16384.py OLD_ENDPOINT=1 OLD_MODEL=1
+FILE=tools/public-audits/qwen35_context_32768.py OLD_ENDPOINT=1 OLD_MODEL=1
+FILE=tools/public-audits/qwen35_context_61440.py OLD_ENDPOINT=1 OLD_MODEL=1
+FILE=tools/public-audits/qwen35_context_8192.py OLD_ENDPOINT=1 OLD_MODEL=1
+FILE=tools/public-audits/qwen35_multi_tools.py OLD_ENDPOINT=1 OLD_MODEL=1
+FILE=tools/public-audits/qwen35_native_capacity.py OLD_ENDPOINT=1 OLD_MODEL=1
+FILE=tools/public-audits/qwen35_production.py OLD_ENDPOINT=1 OLD_MODEL=1 OLD_SERVICE=1
+FILE=tools/public-audits/qwen35_runtime.py OLD_ENDPOINT=1 OLD_MODEL=1 OLD_SERVICE=1
+FILE=tools/public-audits/qwen35_streaming.py OLD_ENDPOINT=1 OLD_MODEL=1
+FILE=tools/public-audits/qwen35_thinking_4096_on.py OLD_ENDPOINT=1 OLD_MODEL=1
+FILE=tools/public-audits/qwen35_thinking_8192_on.py OLD_ENDPOINT=1 OLD_MODEL=1
+FILE=tools/public-audits/qwen35_thinking_off.py OLD_ENDPOINT=1 OLD_MODEL=1
+FILE=tools/public-audits/qwen35_thinking_on.py OLD_ENDPOINT=1 OLD_MODEL=1
+FILE=tools/public-audits/qwen35_thinking_tools.py OLD_ENDPOINT=1 OLD_MODEL=1
+FILE=tools/public-audits/qwen35_tool_calling.py OLD_ENDPOINT=1 OLD_MODEL=1
+FILE=tools/public-audits/qwen_multi_tools.py OLD_ENDPOINT=1
+FILE=tools/public-audits/qwen_streaming.py OLD_ENDPOINT=1
+FILE=tools/public-audits/qwen_tool_calling.py OLD_ENDPOINT=1
+FILE=tools/public-audits/scientific_runtime.py OLD_SERVICE=1
+FILE=tools/public-audits/step11_flow_runtime.py OLD_SERVICE=2
+FILE=tools/public-audits/step12_final_integration.py OLD_SERVICE=1
+FILE=tools/public-audits/step12_start_runtime.py OLD_SERVICE=2
+FILE=tools/qualify_ci_status.sh OLD_SERVICE=5
+FILE=tools/runtime_maintenance.py OLD_ENGINE=1 OLD_SERVICE=2
+REPOSITORY=Mini-Kuzai
+FILE=tools/run_v74_frequency_prior_001_job.py OLD_SERVICE=1
+FILE=tools/run_v75_train_fitted_geometry_transfer_001_job.py OLD_SERVICE=1
+FILE=tools/run_v76_frequency_residualized_pc1_control_001_job.py OLD_SERVICE=1
+FILE=tools/run_v77_residual_context_order_sensitivity_001_job.py OLD_SERVICE=1
+FILE=tools/run_v78_identical_context_rebatching_numerical_control_001_job.py OLD_SERVICE=1
+FILE=tools/run_v79_same_path_context_order_control_001_job.py OLD_SERVICE=1
+REPOSITORY=KUZAI-TRAIN
+=== CONTROLLED INFERENCE CAMPAIGN ===
+INFERENCE_1=PASS
+LATENCY_SECONDS=0.501
+INFERENCE_2=PASS
+LATENCY_SECONDS=0.348
+INFERENCE_3=PASS
+LATENCY_SECONDS=0.480
+INFERENCE_4=PASS
+LATENCY_SECONDS=0.344
+INFERENCE_5=PASS
+LATENCY_SECONDS=0.371
+MAX_LATENCY_SECONDS=0.501
+EXTENSA_PID_UNCHANGED=PASS
+EXTENSA_FINAL_ACTIVE=PASS
+=== TELEMETRY SESSION ===
+SESSION_PATH=/opt/KUZ-TENSA/logs/07D-API-PERMANENT-dgqn_5ub
+TELEMETRY_BYTES=123972
+LATEST_VERDICT=CONTINUE
+ELAPSED_SECONDS=285.3115212900011
+SUPERVISION_CONTINUE=PASS
+=== QUALIFICATION SUMMARY ===
+FAILED_CHECKS=0
+APPLICATION_STATUS_QUALIFICATION=PASS
+MONITOR_CONTRACT_INVENTORY=PASS
+=== GPU ===
+8151, 7646, 42
+=== APPLICATION GIT STATUS ===
 ## main...origin/main
  M app/config.php
 ## main...origin/main
  M config/kuzai-agents.service
  M core/agent_engine.py
-=== GIT STATUS ===
-REPOSITORY=KUZAI-CHAT
-REPOSITORY=KUZAI-AGENTS
-CHAT_CONFIGURATION_MIGRATED=1
-AGENTS_CONFIGURATION_MIGRATED=1
-AGENTS_RUNTIME_MIGRATED=1
-APPLICATION_MIGRATION_STATUS=PASS
-=== SERVICES ===
-SERVICE=kuz-tensa.service
-MainPID=116882
-ActiveState=active
-UnitFileState=enabled
-SERVICE=kuzai-agents.service
-MainPID=120304
-ActiveState=active
-UnitFileState=enabled
-SERVICE=llama-server-a.service
-MainPID=0
-ActiveState=inactive
-UnitFileState=disabled
-SERVICE=apache2.service
-MainPID=1040
-ActiveState=active
-UnitFileState=enabled
-=== GPU ===
-8151, 7646, 43
-ENGINE_MODIFIED=0
+APPLICATION_CONFIG_MODIFIED=0
 EXTENSA_RESTART_REQUESTED=0
 LLAMA_CPP_START_REQUESTED=0
 TRAINING_STARTED=0
 BLIND_ACCESS=0
 V87_STARTED=0
-APPLICATION_COMMIT_REQUESTED=0
-APPLICATION_PUSH_REQUESTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=APPLICATION_E2E_AND_MONITOR_MIGRATION
+NEXT_ACTION=FINAL_APPLICATION_ADAPTERS_AND_MONITOR
