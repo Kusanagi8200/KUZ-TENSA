@@ -1,188 +1,50 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T15:45:02Z
-SOURCE_COMMIT=6ef871f89d7721fd8aa818a24935260d821e6006
+TIMESTAMP_UTC=2026-12-25T15:45:46Z
+SOURCE_COMMIT=235720e47120e40e2ab098cf0a6bb1f4623d9771
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-07C-02C-01-TOKENIZER-FORMAT
-/opt/KUZ-TENSA/extensa/build/extensa: Réussi
+STEP_ID=KUZ-TENSA-07C-02C-01R-TOKENIZER-RECOVERY
 PREFLIGHT=PASS
-RUN_PATH=/opt/KUZ-TENSA/logs/20261225T154501Z-07C-02C-01-t0kFmh
-=== TOKENIZER SOURCE ===
-L107: "Extensa v%s — 8 GB+ Consumer GPU Inference Engine [models=%s]\n"
-L108: "Usage:\n"
-L109: "  extensa inspect     <model_dir> [--ctx N] [--kv-mode auto|int8|int4]\n"
-L110: "  extensa tokenize    <model_dir> --prompt TEXT [--prompt-file PATH] [--effort LEVEL]\n"
-L111: "  extensa load-test   <model_dir> [--lora <lora_dir>] [--lora-scale F] [--ctx N] [--kv-mode auto|int8|int4] [--buffered-ple|--direct-ple]\n"
-L112: "  extensa generate    <model_dir> (--prompt TEXT | --prompt-file PATH | --prompt-ids-file PATH) [--image PATH]...\n"
-L113: "                      [--lora <lora_dir>] [--lora-scale F] [--dflash <dflash_dir>] [--spec-window N] [--spec-relaxed TAU[/H]] [--max-tokens N]\n"
-L114: "                      [--temp F] [--top-p F] [--top-k N] [--rep-penalty F] [--seed N] [--effort LEVEL]\n"
-L115: "                      [--ctx N] [--kv-mode auto|int8|int4] [--vram-headroom MiB] [--ple-cache-mb N] [--buffered-ple|--direct-ple] [--raw] [--profile]\n"
-L116: "                      [--prefix-cache-dir PATH] [--prefix-cache-disk-mib N] [--json-object | --json-schema PATH]\n"
-L117: "                      [--expert-profile PATH] [--deterministic-promotions]\n"
-L118: "  extensa dump-logits <model_dir> (--prompt TEXT | --prompt-file PATH | --prompt-ids-file PATH) --out FILE.f32\n"
-L119: "                      [--lora <lora_dir>] [--lora-scale F] [--ctx N] [--kv-mode auto|int8|int4] [--ple-cache-mb N] [--rows-from N]\n"
-L120: "  extensa serve       <model_dir> [--lora <lora_dir>] [--lora-scale F] [--dflash <dflash_dir>] [--spec-window N] [--spec-relaxed TAU[/H]]\n"
-L122: "                      [--sse-keepalive-ms N]\n"
-L123: "                      [--temp F] [--top-p F] [--top-k N] [--ctx N] [--kv-mode auto|int8|int4] [--vram-headroom MiB] [--ple-cache-mb N] [--effort LEVEL] [--buffered-ple|--direct-ple]\n"
-L124: "                      [--prefix-cache-dir PATH] [--prefix-cache-disk-mib N]\n"
-L126: "  extensa --help | --version\n"
-L127: "\n"
-L128: "  qwen4_moe defaults: --kv-mode auto picks int4 on <= 10 GiB GPUs at --ctx >= 32768 (else int8); serve enables a\n"
-L129: "  2,048 MiB lazy NVMe prefix cache when >= 16 GiB disk is free (--prefix-cache-disk-mib 0 disables); pass --expert-store mmap on 16 GB Linux hosts.\n"
-L130: "  --effort LEVEL: off|none|disabled, minimal, low, medium, high, xhigh|max, or a number in [0, 1]; qwen4_moe folds\n"
-L131: "  minimal->low and medium->high and maps numbers onto those levels.\n"
-L132: "  Warm expert profile (generate/serve, override with --expert-profile): $XDG_CACHE_HOME/extensa/warm-cache/<model>-<hash>.bin\n"
-L133: "  (~/.cache/... without XDG_CACHE_HOME), read fallback <model_dir>/.extensa-warm-cache.bin.\n"
-L134: "  --spec-relaxed (qwen4_moe): bare, 1, on or true = preset 0.5/1.2; 1.0 = tau 1; 0 or off disables.\n"
-L135: "  dump-logits --rows-from N still runs every token but writes only rows >= N (default 0).\n"
-L136: "  generate --deterministic-promotions (qwen4_moe): drain async expert-cache promotions at fixed boundaries (removes cache-timing races; not bit-exact text across batched GPU reductions); off by default.\n"
-L137: "  serve --sse-keepalive-ms N: SSE keepalive comment period while streaming prefill runs (default 15000, 0 disables).\n"
-L139: kExtensaVersion, mods.c_str());
-L140: }
-L141:
-L142: bool parse_u32_cli(std::string_view s, uint32_t& out, uint32_t min_v = 0u, uint32_t max_v = UINT32_MAX) {
-L143: if (s.empty()) return false;
-L144: uint64_t v = 0;
-L331: #endif
-L332: }
-L333:
-L334: int cmd_tokenize(const std::string& model_dir, const std::string& prompt, const std::string& effort) {
-L335: extensa::tokenizer::TiktokenTokenizer tok;
-L336: std::string err;
-L337: const auto t0 = std::chrono::steady_clock::now();
-L338: if (!tok.load(model_dir, err)) {
-L339: std::fprintf(stderr, "error: %s\n", err.c_str());
-L340: return 1;
-L341: }
-L342: const double load_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
-L343:
-L344: std::vector<extensa::tokenizer::ChatMessage> msgs = {{"user", prompt, ""}};
-L345: extensa::tokenizer::ChatOptions opts;
-L346: opts.reasoning_effort = effort;
-L347: const auto ids = tok.encode_chat(msgs, opts);
-L348:
-L349: std::printf("Loaded %u tokens (qwen4) in %.1f ms. Encoded %zu tokens:\n",
-L350: tok.vocab_size(),
-L351: load_ms, ids.size());
-L352: for (int32_t id : ids) {
-L353: const std::string piece = tok.decode_token(id);
-L354: std::printf("%6d  '", id);
-L355: for (unsigned char c : piece) {
-L356: if (c == '\n') std::printf("\\n");
-L357: else if (c == '\r') std::printf("\\r");
-L358: else if (c == '\t') std::printf("\\t");
-L359: else if (c < 0x20 || c >= 0x7F) std::printf("\\x%02x", c);
-L360: else std::putchar(c);
-L361: }
-L362: std::printf("'\n");
-L363: }
-L364: return 0;
-L365: }
-L366:
-L367: #ifdef EXTENSA_MODEL_QWEN4_MOE
-L368:
-L1679: std::fprintf(stderr, "invalid/out-of-range token ID in --prompt-ids-file at byte %zu\n", pos);
-L1680: return 2;
-L1681: }
-L1682: pretokenized_ids.push_back(tid);
-L1683: pos = end;
-L1684: }
-L1685: }
-L1686:
-L1687: #ifndef EXTENSA_MODEL_QWEN4_MOE
-L1688: (void) lora_dir;
-L1689: (void) lora_scale;
-L1690: (void) dflash_dir;
-L1691: (void) spec_window;
-L1692: (void) spec_relaxed_set;
-L1693: (void) spec_relaxed_tau;
-L1694: (void) spec_relaxed_entropy;
-L1695: (void) deterministic_promotions;
-L1696: (void) expert_profile;
-L1697: (void) direct_ple;
-L1698: (void) ple_mode_explicit;
-L1699: (void) q4_kv;
-L1700: (void) kv_mode_explicit;
-L1701: (void) profile;
-L1702: (void) ple_cache_mb;
-L1703: #endif
-L1704: extensa::ExpertStoreOptions expert_store;
-L1705: {
-L1706: std::string serr;
-L1707: if (!extensa::resolve_expert_store_options(expert_store_mode, expert_store_path, expert_store, serr)) {
-L1708: std::fprintf(stderr, "%s\n", serr.c_str());
-L1709: return 2;
-L1710: }
-L1711: }
-L1712: extensa::DiskPrefixCacheOptions prefix_cache_opts;
-L1713: {
-L1714: std::string perr;
-L1715: if (!extensa::resolve_prefix_cache_options(prefix_cache_dir, prefix_cache_disk_mib, prefix_cache_opts, perr)) {
-L1716: std::fprintf(stderr, "%s\n", perr.c_str());
-L1739: }
-L1740: }
-L1741:
-L1742: if (cmd == "tokenize") {
-L1743: if (prompt.empty()) {
-L1744: std::fprintf(stderr, "tokenize requires --prompt TEXT or --prompt-file PATH\n");
-L1745: return 2;
-L1746: }
-L1747: return cmd_tokenize(model_dir, prompt, effort);
-L1748: }
-L1749: if (cmd != "inspect" && cmd != "load-test" && cmd != "generate" &&
-L1750: cmd != "dump-logits" && cmd != "serve") {
-L1751: std::fprintf(stderr, "unknown command: %s\n", cmd.c_str());
-L1752: print_usage();
-L1753: return 2;
-L1754: }
-L1755: std::string raw_type, detect_err;
-L1756: const ModelArch arch = detect_model_arch(model_dir, raw_type, detect_err);
-L1757: if (arch == ModelArch::Unknown) {
-L1758: std::fprintf(stderr, "error: %s\n", detect_err.c_str());
-L1759: return 1;
-L1760: }
-L1761:
-L1762: if (arch == ModelArch::Qwen4Moe) {
-L1763: #ifdef EXTENSA_MODEL_QWEN4_MOE
-L1764: const std::string eff_name = model_name.empty() ? "qwen4-35b-a3b" : model_name;
-L1765: // High-RAM auto policy: buffered PLE reads. Never for inspect (no PLE I/O) or dump-logits (KLD gold stays on
-L1766: // the deterministic O_DIRECT path with the default row cache).
-L1767: if (!ple_mode_explicit && cmd != "inspect" && cmd != "dump-logits" &&
-L1768: extensa::models::qwen4_moe::high_ram_ple_host(expert_store.mode == extensa::ExpertStoreMode::Mmap)) {
-L1769: direct_ple = false;
-L1770: const bool auto_cache = (ple_cache_mb == 0u) && (std::getenv("EXTENSA_PLE_CACHE_MB") == nullptr);
-L1771: #ifndef _WIN32
-L1772: std::fprintf(stderr, "[extensa] PLE: buffered page-cache reads%s (>= 48 GiB RAM auto policy; "
-L1773: "--direct-ple forces O_DIRECT)\n", auto_cache ? " + 256 MiB row cache" : "");
-L1774: #else
-L1775: std::fprintf(stderr, "[extensa] PLE: buffered page-cache reads%s (>= 48 GiB RAM auto policy; "
-L1776: "--direct-ple forces unbuffered reads)\n", auto_cache ? " + 256 MiB row cache" : "");
-L1777: #endif
-L1778: }
-L1779: if (cmd == "inspect") return cmd_inspect_qwen4(model_dir, ctx_tokens, q4_kv);
-L1780: if (cmd == "load-test") return cmd_load_test_qwen4(model_dir, lora_dir, lora_scale, ctx_tokens, q4_kv, direct_ple, expert_store);
-L1781: if (cmd == "generate") {
-=== TOKENIZER MODEL FILE INVENTORY ===
-tokenizer_config.json 7334 bytes
-tokenizer-compat/tokenizer_config.json 8645 bytes
-tokenizer-compat/vocab.json 6970804 bytes
-tokenizer-compat/tokenizer.json 13305274 bytes
-tokenizer-compat/merges.txt 3600846 bytes
-tiktoken.model 4827458 bytes
-README-tokenizer.md 7431 bytes
-tokenization_qwen4.py 14766 bytes
-test_tokenization_qwen4.py 4003 bytes
-=== NATIVE CPU TOKENIZATION ===
-TOKENIZE_RUN_1=PASS
-TOKENIZE_RUN_2=PASS
-
-
-##### SECTION RESULTS FOR ASSISTANT ######
-REPORT_PATH=/tmp/kuz-tensa-07c-02c-01-Pys3Ke
-ARTED=0
+RUN1_LOAD_MS=39.6
+RUN2_LOAD_MS=41.1
+RUN1_TOKEN_COUNT=46
+RUN2_TOKEN_COUNT=46
+TOKENIZER_VOCAB_SIZE=248320
+TOKEN_COUNT=46
+TOKEN_MIN_ID=12
+TOKEN_MAX_ID=248068
+TOKENIZER_OUTPUT_FORMAT=HEADER_AND_ID_PIECE_ROWS
+TIMING_EXCLUDED_FROM_COMPARISON=1
+TOKENIZER_REPRODUCIBILITY=PASS
+TOKEN_IDS_RANGE=PASS
+TOKENIZER_PARSER=PASS
+PRETOKENIZED_FILE_FORMAT=CSV_INTEGER_IDS
+PRETOKENIZED_FILE_READBACK=PASS
+=== TOKEN SEQUENCE ===
+248045,8678,198,24342,286,4879,369,716,310,3238,13,248046,198,248045,846,198,44780,3972,4779,13,15473,32,13,21966,42903,13,21808,80577,401,77350,710,196114,15015,12,19,23,17,22,16,13,248046,198,248045,74455,198,248068
+=== ARTIFACT SHA256 ===
+f2f3ebaf0ec2b591b96ea7662346bedef19b184a69c390866149de946d9acc1e  sample.txt
+3ebe472b5d552091f0e3ae7dbd7d560ecb65e84dbff9a008f7d5c70982de9960  tokenize-1.out
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  tokenize-1.err
+22f4dbcbcdc37912278f174b8a56821e0a7761cdbee8042e1c45ffe882422682  tokenize-2.out
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  tokenize-2.err
+03f54079d8ca21df6d5b62a6c7fce15f3dc890f6b159f8712e034b2c70d1e315  sample.ids
+sample.txt: Réussi
+tokenize-1.out: Réussi
+tokenize-1.err: Réussi
+tokenize-2.out: Réussi
+tokenize-2.err: Réussi
+sample.ids: Réussi
+ARTIFACT_INTEGRITY=PASS
+{"status":"ok"}
+PRODUCTION_HEALTH=PASS
+EXIT_CODE=0
+NEW_INFERENCE_STARTED=0
+TOKENIZATION_RESTARTED=0
+SERVICE_STOPPED=0
+TRAINING_STARTED=0
 V87_STARTED=0
-INTEGRATION_AUTHORIZED=0
-STEP_STATUS=FAIL
-NEXT_ACTION=DIAGNOSE_FAILURE
+STEP_STATUS=PASS
+NEXT_ACTION=BUILD_EXACT_TOKEN_CORPUS
