@@ -1,151 +1,78 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T18:58:09Z
-SOURCE_COMMIT=c04d0a84ce62c298a8697882f6dd6f517b842370
+TIMESTAMP_UTC=2026-12-25T18:59:50Z
+SOURCE_COMMIT=9f6b99a078f5580cc88811897d0c174d49ff07fe
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-INT-08-09-10B
-=== APACHE CONFIGURATION ===
+STEP_ID=KUZ-TENSA-INT-08-09-10C
+EXTENSA_ACTIVE=PASS
+LLAMA_CPP_INACTIVE=PASS
+LLAMA_CPP_DISABLED=PASS
+VHOST_CANONICAL_PATH=PASS
 Syntax OK
-VirtualHost configuration:
-*:80                   10.141.52.19 (/etc/apache2/sites-enabled/kuzchat-llm-duo.conf:1)
-ServerRoot: "/etc/apache2"
-Main DocumentRoot: "/var/www/html"
-Main ErrorLog: "/var/log/apache2/error.log"
-Mutex watchdog-callback: using_defaults
-Mutex default: dir="/var/run/apache2/" mechanism=default
-Mutex mpm-accept: using_defaults
-PidFile: "/var/run/apache2/apache2.pid"
-Define: DUMP_VHOSTS
-Define: DUMP_RUN_CFG
-User: name="www-data" id=33
-Group: name="www-data" id=33
-1:<VirtualHost *:80>
-2:    ServerName 10.141.52.19
-3:    ServerAlias fhc2 localhost
-6:    DocumentRoot /var/www/html/KUZCHAT-LLM-DUO/public
-15:        DirectoryIndex index.php index.html
-=== APPLICATION PATHS ===
-DIRECTORY=/var/www/KUZAI-CHAT
-/var/www/KUZAI-CHAT
-/var/www/KUZAI-CHAT/public/api/chat.php
-/var/www/KUZAI-CHAT/public/api/status.php
-/var/www/KUZAI-CHAT/backups/kuzai-current/public/api/chat.php
-/var/www/KUZAI-CHAT/backups/kuzai-current/public/api/status.php
-DIRECTORY=/var/www/html/KUZCHAT-LLM-DUO
-/var/www/html/KUZCHAT-LLM-DUO
-/var/www/html/KUZCHAT-LLM-DUO/public/api/status.php
-=== HTTP ROUTE DISCOVERY ===
-ROUTE=/ HTTP=200 TYPE=text/html
-ROUTE=/api/status.php ERROR=TimeoutError
-ROUTE=/api/chat.php HTTP=404
-ROUTE=/public/api/status.php HTTP=404
-ROUTE=/public/api/chat.php HTTP=404
-ROUTE=/KUZAI-CHAT/public/api/status.php HTTP=404
-ROUTE=/KUZCHAT-LLM-DUO/public/api/status.php HTTP=404
-=== AGENT PROFILE CONTRACT ===
-PROFILE=MODEL VALUE='qwen4-35b-a3b'
-PROFILE=URL VALUE='http://127.0.0.1:8087/v1/chat/completions'
-PROFILE=TRAIN_STATUS_TOOLS VALUE=('get_kuzai_train_status',)
-PROFILE=TRAIN_LIVE_TOOLS VALUE=('get_kuzai_train_live',)
-PROFILE=MINI_TOOLS VALUE=('get_mini_kuzai_v86',)
-PROFILE=PROFILE_AGENTS VALUE={TOOL_NAMES: frozenset(('KUZ-AUDIT', 'KUZ-CI')), CI_ADD_TOOLS: frozenset(('KUZ-CI',)), AUDIT_TOOLS: frozenset(('KUZ-AUDIT',)), MINI_TOOLS: frozenset(('KUZ-MINI',)), GOGIT_TOOLS: frozenset(('KUZ-AUDIT',)), SCIENCE_TOOLS: frozenset(('KUZ-MINI',)), TRAIN_STATUS_TOOLS: frozenset(('KUZ-MINI',)), TRAIN_LIVE_TOOLS: frozenset(('KUZ-MINI',)), CI_STATUS_TOOLS: frozenset(('KUZ-CI',))}
-=== MONITOR COLLECTOR ===
-<?php
-declare(strict_types=1);
-
-function collectActiveModel(): ?string
-{
-    $curl = curl_init('http://127.0.0.1:8080/v1/models');
-    curl_setopt_array($curl, [
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_CONNECTTIMEOUT_MS => 300,
-        CURLOPT_TIMEOUT_MS => 800,
-        CURLOPT_FOLLOWLOCATION => false,
-        CURLOPT_PROXY => '',
-    ]);
-    $body = curl_exec($curl);
-    $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
-    curl_close($curl);
-    if (!is_string($body) || $status !== 200) return null;
-    $data = json_decode($body, true);
-    $id = $data['data'][0]['id'] ?? null;
-    return is_string($id) && strlen($id) <= 256 ? $id : null;
-}
-
-function collectLlmMetrics(): array
-{
-    $allowed = [
-        'prompt_tokens_total', 'prompt_seconds_total',
-        'tokens_predicted_total', 'tokens_predicted_seconds_total',
-        'n_decode_total', 'n_tokens_max', 'n_busy_slots_per_decode',
-        'prompt_tokens_seconds', 'predicted_tokens_seconds',
-        'requests_processing', 'requests_deferred',
-    ];
-    $metrics = array_fill_keys($allowed, null);
-    $curl = curl_init('http://127.0.0.1:8080/metrics');
-    curl_setopt_array($curl, [
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_CONNECTTIMEOUT_MS => 500,
-        CURLOPT_TIMEOUT_MS => 1500,
-        CURLOPT_FOLLOWLOCATION => false,
-        CURLOPT_PROXY => '',
-    ]);
-    $body = curl_exec($curl);
-    $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
-    curl_close($curl);
-    if (!is_string($body) || $status !== 200) {
-        return ['available' => false, 'metrics' => $metrics];
-    }
-    foreach (explode("\n", $body) as $line) {
-        if (preg_match('/^llamacpp:([a-z_]+)\s+(\S+)(?:\s+\d+)?\s*$/D', $line, $match)
-            && array_key_exists($match[1], $metrics)
-            && is_numeric($match[2])) {
-            $value = (float) $match[2];
-            if (is_finite($value) && $value >= 0) {
-                $metrics[$match[1]] = $value;
-            }
-        }
-    }
-    return ['available' => !in_array(null, $metrics, true), 'metrics' => $metrics, 'model' => collectActiveModel()];
-}
-
-=== MONITOR UI BINDINGS ===
-FILE=app/agent_metrics.php LINE=54 'prompt_tokens','completion_tokens','total_tokens','effective_output_tokens_s','prompt_tokens_s',
-FILE=app/agent_metrics.php LINE=61 foreach (['prompt_tokens','completion_tokens','total_tokens','ttft_ms','first_visible_ms'] as $k)
-FILE=app/agent_metrics.php LINE=63 foreach (['effective_output_tokens_s','prompt_tokens_s','generation_tokens_s'] as $k)
-FILE=app/llm_metrics.php LINE=4 function collectActiveModel(): ?string
-FILE=app/llm_metrics.php LINE=6 $curl = curl_init('http://127.0.0.1:8080/v1/models');
-FILE=app/llm_metrics.php LINE=23 function collectLlmMetrics(): array
-FILE=app/llm_metrics.php LINE=26 'prompt_tokens_total', 'prompt_seconds_total',
-FILE=app/llm_metrics.php LINE=29 'prompt_tokens_seconds', 'predicted_tokens_seconds',
-FILE=app/llm_metrics.php LINE=33 $curl = curl_init('http://127.0.0.1:8080/metrics');
-FILE=app/llm_metrics.php LINE=48 if (preg_match('/^llamacpp:([a-z_]+)\s+(\S+)(?:\s+\d+)?\s*$/D', $line, $match)
-FILE=app/llm_metrics.php LINE=57 return ['available' => !in_array(null, $metrics, true), 'metrics' => $metrics, 'model' => collectActiveModel()];
-FILE=app/training_metrics.php LINE=107 'tokens_per_second','steps_per_second',
-=== EXTENSA HEALTH ===
-EXTENSA_HEALTH=PASS
-EXTENSA_MODEL_IDENTITY=PASS
-DIAGNOSTIC_COLLECTION=PASS
-=== FINAL SERVICE STATE ===
-SERVICE=kuz-tensa.service
-MainPID=116882
-ActiveState=active
-UnitFileState=enabled
-SERVICE=kuzai-agents.service
-MainPID=120304
-ActiveState=active
-UnitFileState=enabled
-SERVICE=apache2.service
-MainPID=1040
-ActiveState=active
-UnitFileState=enabled
-SERVICE=llama-server-a.service
-MainPID=0
-ActiveState=inactive
-UnitFileState=disabled
-APPLICATION_CONFIG_MODIFIED=0
+FILE_public/index.php=PASS
+No syntax errors detected in /var/www/KUZAI-CHAT/public/index.php
+FILE_public/api/chat.php=PASS
+No syntax errors detected in /var/www/KUZAI-CHAT/public/api/chat.php
+FILE_public/api/status.php=PASS
+No syntax errors detected in /var/www/KUZAI-CHAT/public/api/status.php
+FILE_app/config.php=PASS
+No syntax errors detected in /var/www/KUZAI-CHAT/app/config.php
+APACHE_READ_ACCESS=PASS
+TARGET_APPLICATION_STATUS=PASS
+DOCUMENT_ROOT_ANCHOR=PASS
+DIRECTORY_ACCESS_ANCHOR=PASS
+NO_UNHANDLED_LEGACY_VHOST_PATH=PASS
+BACKUP_COPY=PASS
+BACKUP_PATH=/root/KUZ-TENSA-backups/20261225T185940Z-INT-08-09-10C-yts5fftz
+BACKUP_INTEGRITY=PASS
+VHOST_UNCHANGED=PASS
+VHOST_UPDATE=PASS
+Syntax OK
+HTTP_PATH=/ STATUS=200
+CHAT_FRONTEND_HTTP=PASS
+HTTP_PATH=/api/status.php STATUS=200
+CHAT_HTTP_STATUS=PASS
+CHAT_HTTP_ACTIVE_MODEL=PASS
+HTTP_PATH=/api/chat.php STATUS=200
+CHAT_HTTP_RESPONSE=PASS
+CHAT_HTTP_RESPONSE_MODEL=PASS
+CHAT_INFERENCE_E2E=PASS
+MINI_KUZAI_V86_REST=PASS
+REQUESTS=2
+TOOL_ACCEPTED=1
+MINI_KUZAI_V86_SSE=PASS
+REQUESTS=2
+TOOL_ACCEPTED=1
+KUZAI_TRAIN_STATUS_REST=PASS
+REQUESTS=2
+TOOL_ACCEPTED=1
+KUZAI_TRAIN_STATUS_SSE=PASS
+REQUESTS=2
+TOOL_ACCEPTED=1
+KUZAI_TRAIN_LIVE_REST=PASS
+REQUESTS=2
+TOOL_ACCEPTED=1
+KUZAI_TRAIN_LIVE_SSE=PASS
+REQUESTS=2
+TOOL_ACCEPTED=1
+AGENT_FAILED_CASES=0
+APACHE_DOCUMENT_ROOT_MIGRATION=PASS
+LEGACY_APPLICATION_PRESERVED=1
+CHAT_E2E=PASS
+=== AGENT TOOL CAMPAIGN ===
+AGENT_CAMPAIGN_RC=0
+=== FINAL SAFETY ===
+EXTENSA_PID_UNCHANGED=PASS
+EXTENSA_FINAL_ACTIVE=PASS
+AGENTS_FINAL_ACTIVE=PASS
+APACHE_FINAL_ACTIVE=PASS
+LLAMA_CPP_FINAL_INACTIVE=PASS
+AGENT_TOOL_CAMPAIGN=PASS
+MINI_KUZAI_READONLY_TOOLS=PASS
+KUZAI_TRAIN_READONLY_TOOLS=PASS
+APPLICATION_E2E=PASS
 MONITOR_MODIFIED=0
 EXTENSA_RESTART_REQUESTED=0
 LLAMA_CPP_START_REQUESTED=0
@@ -153,4 +80,4 @@ TRAINING_STARTED=0
 BLIND_ACCESS=0
 V87_STARTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=CORRECT_HTTP_E2E_AND_MONITOR_ADAPTER
+NEXT_ACTION=DEPLOY_EXTENSA_MONITOR_ADAPTER
