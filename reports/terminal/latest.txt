@@ -1,89 +1,160 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T18:39:12Z
-SOURCE_COMMIT=805311611358aedbd0c8b0bf9093c9113b5a6705
+TIMESTAMP_UTC=2026-12-25T18:39:49Z
+SOURCE_COMMIT=3edb64472ff6a610f11b8a27c20d208ecf642bb4
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-INT-04-05E
-=== TELEMETRY_REFERENCE ===
-RECORDS=25
-TAIL_RECORD_1={"elapsed_seconds": 9.62689902800048, "metrics": {"disk_free_gib": 785.1239356994629, "gpu_temp_c": 43, "gpu_total_mib": 8151, "gpu_used_mib": 7644, "ram_available_mib": 11183.51953125}, "timestamp_ns": 1798222487984519047, "verdict": "CONTINUE"}
-TAIL_RECORD_2={"elapsed_seconds": 10.179191375998926, "metrics": {"disk_free_gib": 785.1239356994629, "gpu_temp_c": 45, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 11095.17578125}, "timestamp_ns": 1798222488536811677, "verdict": "CONTINUE"}
-TAIL_RECORD_3={"elapsed_seconds": 10.729288312999415, "metrics": {"disk_free_gib": 785.1239051818848, "gpu_temp_c": 46, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 11033.6953125}, "timestamp_ns": 1798222489086908426, "verdict": "CONTINUE"}
-TAIL_RECORD_4={"elapsed_seconds": 11.273524057000031, "metrics": {"disk_free_gib": 785.1239318847656, "gpu_temp_c": 44, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10923.73046875}, "timestamp_ns": 1798222489631144100, "verdict": "CONTINUE"}
-TAIL_RECORD_5={"elapsed_seconds": 11.825696914998844, "metrics": {"disk_free_gib": 785.1239318847656, "gpu_temp_c": 46, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10849.609375}, "timestamp_ns": 1798222490183316879, "verdict": "CONTINUE"}
-TAIL_RECORD_6={"elapsed_seconds": 12.372833377998177, "metrics": {"disk_free_gib": 785.1239318847656, "gpu_temp_c": 46, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10745.21484375}, "timestamp_ns": 1798222490730453282, "verdict": "CONTINUE"}
-TAIL_RECORD_7={"elapsed_seconds": 12.929956449999736, "metrics": {"disk_free_gib": 785.1239318847656, "gpu_temp_c": 47, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10658.7421875}, "timestamp_ns": 1798222491287576472, "verdict": "CONTINUE"}
-TAIL_RECORD_8={"elapsed_seconds": 13.493843643998844, "metrics": {"disk_free_gib": 785.1239318847656, "gpu_temp_c": 47, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10583.04296875}, "timestamp_ns": 1798222491851462809, "verdict": "CONTINUE"}
-METRIC=metrics.disk_free_gib FIRST=785.1239471435547 LAST=785.1239318847656 MIN=785.1239051818848 MAX=785.1239471435547 MEDIAN=785.1239395141602
-METRIC=metrics.gpu_temp_c FIRST=40 LAST=47 MIN=40 MAX=47 MEDIAN=42
-METRIC=metrics.ram_available_mib FIRST=30190.1875 LAST=10583.04296875 MIN=9711.34375 MAX=30190.1875 MEDIAN=13311.23828125
-=== TELEMETRY_EXTENDED ===
-RECORDS=1178
-TAIL_RECORD_1={"elapsed_seconds": 666.6701574789986, "metrics": {"disk_free_gib": 785.1230926513672, "gpu_temp_c": 39, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10020.68359375}, "timestamp_ns": 1798223822945872611, "verdict": "CONTINUE"}
-TAIL_RECORD_2={"elapsed_seconds": 667.2374816419979, "metrics": {"disk_free_gib": 785.1230926513672, "gpu_temp_c": 39, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10022.078125}, "timestamp_ns": 1798223823513196879, "verdict": "CONTINUE"}
-TAIL_RECORD_3={"elapsed_seconds": 667.8107633089967, "metrics": {"disk_free_gib": 785.1230773925781, "gpu_temp_c": 39, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10017.84765625}, "timestamp_ns": 1798223824086478191, "verdict": "CONTINUE"}
-TAIL_RECORD_4={"elapsed_seconds": 668.3771021839966, "metrics": {"disk_free_gib": 785.1230926513672, "gpu_temp_c": 39, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10011.71484375}, "timestamp_ns": 1798223824652817312, "verdict": "CONTINUE"}
-TAIL_RECORD_5={"elapsed_seconds": 668.9469461469998, "metrics": {"disk_free_gib": 785.1230926513672, "gpu_temp_c": 39, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10009.6796875}, "timestamp_ns": 1798223825222661260, "verdict": "CONTINUE"}
-TAIL_RECORD_6={"elapsed_seconds": 669.5147551789996, "metrics": {"disk_free_gib": 785.1230926513672, "gpu_temp_c": 39, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10003.71484375}, "timestamp_ns": 1798223825790470608, "verdict": "CONTINUE"}
-TAIL_RECORD_7={"elapsed_seconds": 670.0796682719993, "metrics": {"disk_free_gib": 785.1230888366699, "gpu_temp_c": 39, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10011.71484375}, "timestamp_ns": 1798223826355383628, "verdict": "CONTINUE"}
-TAIL_RECORD_8={"elapsed_seconds": 670.6476480369965, "metrics": {"disk_free_gib": 785.1230850219727, "gpu_temp_c": 39, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10019.74609375}, "timestamp_ns": 1798223826923363255, "verdict": "CONTINUE"}
-METRIC=metrics.disk_free_gib FIRST=785.12353515625 LAST=785.1230850219727 MIN=785.1230621337891 MAX=785.12353515625 MEDIAN=785.1233005523682
-METRIC=metrics.gpu_temp_c FIRST=40 LAST=39 MIN=38 MAX=46 MEDIAN=39.0
-METRIC=metrics.ram_available_mib FIRST=30191.890625 LAST=10019.74609375 MIN=9798.16015625 MAX=30191.890625 MEDIAN=10625.818359375
-=== SUPERVISOR_CONTROL_FLOW ===
+STEP_ID=KUZ-TENSA-INT-04-05F
+SOURCE_INTEGRITY=PASS
+SOURCE=supervisor.py
 FUNCTION=request_stop
+def request_stop(self, signum, frame):
+    self.stop_requested = True
 FUNCTION=read_metrics
-FUNCTION=evaluate
-EXIT_REASON=ABORT_GPU_IDENTITY LINE=71
-EXIT_REASON=ABORT_INVALID_METRIC LINE=74
-EXIT_REASON=ABORT_GPU_TEMP LINE=77
-EXIT_REASON=ABORT_RAM LINE=80
-EXIT_REASON=ABORT_DISK LINE=83
-EXIT_REASON=ABORT_INVALID_METRIC LINE=65
-EXIT_REASON=ABORT_INVALID_METRIC LINE=68
+def read_metrics(self):
+    raw = subprocess.check_output(['[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]'], text=True, timeout=3).strip()
+    total, used, temp = [int(x.strip()) for x in raw.split('[REDACTED]')]
+    meminfo = {}
+    for line in Path('[REDACTED]').read_text().splitlines():
+        key, value = line.split('[REDACTED]', 1)
+        meminfo[key] = int(value.split()[0])
+    return {'[REDACTED]': total, '[REDACTED]': used, '[REDACTED]': temp, '[REDACTED]': meminfo['[REDACTED]'] / 1024, '[REDACTED]': shutil.disk_usage(self.storage_path).free / 1024 ** 3}
 FUNCTION=terminate_group
-TRY_LINE=113
-EXCEPTION_HANDLER_LINE=115
-EXCEPTION_TYPE=ProcessLookupError
-TRY_LINE=129
-EXCEPTION_HANDLER_LINE=131
-EXCEPTION_TYPE=ProcessLookupError
+def terminate_group(self, process):
+    pgid = process.pid
+    if self.group_exists(pgid):
+        try:
+            os.killpg(pgid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+    deadline = time.monotonic() + 3
+    while time.monotonic() < deadline:
+        process.poll()
+        if not self.group_exists(pgid):
+            break
+        time.sleep(0.05)
+    if self.group_exists(pgid):
+        try:
+            os.killpg(pgid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+    process.wait(timeout=5)
+    deadline = time.monotonic() + 5
+    while self.group_exists(pgid):
+        if time.monotonic() >= deadline:
+            raise RuntimeError('[REDACTED]')
+        time.sleep(0.05)
 FUNCTION=run
-EXIT_REASON=ABORT_TELEMETRY LINE=188
-EXIT_REASON=ABORT_SIGNAL LINE=194
-EXIT_REASON=ABORT_SIGNAL LINE=225
-EXIT_REASON=ABORT_TIMEOUT LINE=229
-EXIT_REASON=ABORT_TELEMETRY LINE=250
-EXIT_REASON=COMPLETED LINE=261
-EXIT_REASON=ABORT_PROCESS_EXIT LINE=263
-TRY_LINE=176
-TRY_LINE=270
-TRY_LINE=178
-EXCEPTION_HANDLER_LINE=187
-EXCEPTION_TYPE=Exception
-EXCEPTION_EXIT_REASON=ABORT_TELEMETRY
-TRY_LINE=276
-TRY_LINE=232
-EXCEPTION_HANDLER_LINE=249
-EXCEPTION_TYPE=Exception
-EXCEPTION_EXIT_REASON=ABORT_TELEMETRY
-=== STOP_AND_TELEMETRY_ORDER ===
-CONDITION_LINE=193 EXPRESSION=self.stop_requested
-CONDITION_LINE=224 EXPRESSION=self.stop_requested
-CONDITION_LINE=228 EXPRESSION=time.monotonic() - started >= timeout_seconds
-TELEMETRY_CAUSAL_INVENTORY=PASS
-=== CURRENT RESOURCES ===
-               total       utilisé      libre     partagé tamp/cache   disponible
-Mem:           31776        1726       21835          17        8681       30050
-Échange:        8191           0        8191
-2, 40
-=== SYSTEMD RESULT ===
-MainPID=0
-Result=exit-code
-ExecMainStatus=1
-ActiveState=failed
+def run(self, command, telemetry_path, restore, metrics_reader=None, timeout_seconds=30, enforce_start_gate=True, stdout_path=None, stderr_path=None):
+    reader = metrics_reader or self.read_metrics
+    interval = self.policy['[REDACTED]'] / 1000
+    process = None
+    reason = '[REDACTED]'
+    samples = 0
+    restored = False
+    returncode = None
+    self.stop_requested = False
+    previous_term = signal.signal(signal.SIGTERM, self.request_stop)
+    previous_int = signal.signal(signal.SIGINT, self.request_stop)
+    started = time.monotonic()
+    try:
+        with Path(telemetry_path).open('[REDACTED]') as telemetry:
+            try:
+                initial = reader()
+                gate = self.start_gate(initial) if enforce_start_gate else self.evaluate(initial)
+            except Exception:
+                gate = 'ABORT_TELEMETRY'
+            if gate not in ('[REDACTED]', 'CONTINUE'):
+                reason = gate
+            elif self.stop_requested:
+                reason = 'ABORT_SIGNAL'
+            else:
+                from contextlib import ExitStack
+                with ExitStack() as stack:
+                    stdout = stack.enter_context(Path(stdout_path).open('[REDACTED]')) if stdout_path is not None else subprocess.DEVNULL
+                    stderr = stack.enter_context(Path(stderr_path).open('[REDACTED]')) if stderr_path is not None else subprocess.DEVNULL
+                    process = subprocess.Popen(command, start_new_session=True, stdout=stdout, stderr=stderr)
+                while True:
+                    if self.stop_requested:
+                        reason = 'ABORT_SIGNAL'
+                        break
+                    if time.monotonic() - started >= timeout_seconds:
+                        reason = 'ABORT_TIMEOUT'
+                        break
+                    try:
+                        metrics = reader()
+                        verdict = self.evaluate(metrics)
+                        telemetry.write(json.dumps({'[REDACTED]': time.time_ns(), '[REDACTED]': time.monotonic() - started, '[REDACTED]': metrics, '[REDACTED]': verdict}, allow_nan=False) + '[REDACTED]')
+                        telemetry.flush()
+                        samples += 1
+                    except Exception:
+                        reason = 'ABORT_TELEMETRY'
+                        break
+                    if verdict != 'CONTINUE':
+                        reason = verdict
+                        break
+                    returncode = process.poll()
+                    if returncode is not None:
+                        reason = 'COMPLETED' if returncode == 0 else 'ABORT_PROCESS_EXIT'
+                        break
+                    time.sleep(interval)
+    finally:
+        try:
+            if process is not None:
+                self.terminate_group(process)
+                returncode = process.returncode
+        finally:
+            try:
+                restore()
+                restored = True
+            finally:
+                signal.signal(signal.SIGTERM, previous_term)
+                signal.signal(signal.SIGINT, previous_int)
+    return {'reason': reason, 'samples': samples, 'returncode': returncode, 'restore_called': restored, 'process_group_gone': process is None or not self.group_exists(process.pid)}
+SOURCE=api_execution.py
+FUNCTION=exclusive_gate
+def exclusive_gate():
+    assert query('[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]') == 'inactive'
+    assert query('[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]') == 'disabled'
+    assert not query('[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]')
+    assert not list((BASE / '[REDACTED]').glob('[REDACTED]'))
+FUNCTION=shutdown_accepted
+def shutdown_accepted(result, controlled_stop):
+    if result.get('process_group_gone') is not True:
+        return False
+    reason = result.get('reason')
+    code = result.get('returncode')
+    if reason == 'COMPLETED' and code == 0:
+        return True
+    return controlled_stop is True and reason == 'ABORT_SIGNAL' and (code in (-15, 0))
+FUNCTION=controlled_stop_requested
+def controlled_stop_requested(session):
+    marker = session / '[REDACTED]'
+    if not marker.is_file() or marker.is_symlink():
+        return False
+    info = marker.stat()
+    return info.st_uid == 0 and info.st_mode & 63 == 0 and (marker.read_text().strip() == '[REDACTED]')
+FUNCTION=guarded_metrics
+def guarded_metrics():
+    exclusive_gate()
+    return supervisor.read_metrics()
+CONTROL_FLOW_EXTRACTION=PASS
+=== SYSTEMD JOURNAL CLASSIFICATION ===
+SIGTERM_COUNT=0
+SIGKILL_COUNT=0
+STOPPING_COUNT=1
+STOPPED_COUNT=1
+EXIT_CODE_COUNT=1
+TELEMETRY_ABORT_COUNT=0
+SIGNAL_ABORT_COUNT=0
+CALLED_PROCESS_ERROR_COUNT=0
+TIMEOUT_EXPIRED_COUNT=0
+PROCESS_LOOKUP_ERROR_COUNT=0
+PERMISSION_ERROR_COUNT=0
+OS_ERROR_COUNT=0
+ASSERTION_ERROR_COUNT=0
+TRACEBACK_COUNT=0
 === FINAL GUARDS ===
 PORTS_FREE=PASS
 ENGINE_MODIFIED=0
@@ -94,4 +165,4 @@ TRAINING_STARTED=0
 BLIND_ACCESS=0
 V87_STARTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=TELEMETRY_FAILURE_RESOLUTION
+NEXT_ACTION=SUPERVISOR_PATCH_AND_REGRESSION
