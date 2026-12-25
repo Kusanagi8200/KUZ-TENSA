@@ -1,63 +1,210 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T15:22:30Z
-SOURCE_COMMIT=808983ac3eedb4c03c12743981ec022bb7b08ab5
+TIMESTAMP_UTC=2026-12-25T15:28:05Z
+SOURCE_COMMIT=b8fb57fe67aa889b15a3bc8ee739f9f3ba8c53a6
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-07B-06C-DOCUMENTATION-FINAL
-=== BACKUP INTEGRITY ===
-README.md: Réussi
-docs/BENCHMARKS.md: Réussi
-docs/QUALIFICATION.md: Réussi
-docs/ROADMAP.md: Réussi
-docs/RESUME.md: Réussi
-BACKUP_PATH=/root/KUZ-TENSA-backups/20261225T151830Z-07B-06-t7pUa4
-BACKUP_INTEGRITY=PASS
-=== REMOTE SYNCHRONIZATION ===
-Depuis https://github.com/Kusanagi8200/KUZ-TENSA
- * branch            main       -> FETCH_HEAD
-   ec7e6ff..808983a  main       -> origin/main
-Mise à jour ec7e6ff..808983a
-Fast-forward
- README.md             | 31 +++++++++++++++++++++++++++++--
- docs/BENCHMARKS.md    | 31 ++++++++++++++++++++++++++++++-
- docs/QUALIFICATION.md | 35 +++++++++++++++++++++++++++++++++++
- docs/RESUME.md        | 37 ++++++++++++++++++++++++++++++++++---
- docs/ROADMAP.md       |  7 ++++---
- 5 files changed, 132 insertions(+), 9 deletions(-)
-=== DOCUMENTATION INTEGRITY ===
-README.md=PASS
-docs/BENCHMARKS.md=PASS
-docs/QUALIFICATION.md=PASS
-docs/ROADMAP.md=PASS
-docs/RESUME.md=PASS
-DOCUMENTATION_FILES=5
-DOCUMENTATION_INTEGRITY=PASS
-DOCUMENTATION_PUBLICATION=PASS
-DOCUMENTATION_COMMIT=808983ac3eedb4c03c12743981ec022bb7b08ab5
-REMOTE_SYNC=PASS
-=== SCIENTIFIC CHECKPOINT ===
-BENCHMARK_RUNS=8
-TOTAL_GENERATED_TOKENS=16384
-INT8_MEDIAN_TPS=115.97
-INT4_MEDIAN_TPS=115.78
-PEAK_DECODE_TPS=146.27
-KLD_EVALUATED_ROWS=85
-KLD_MEAN=0.030781454
-INT4_NUMERICAL_GATE=FAIL
-KV_RUNTIME_CONFIRMATION=PARTIAL
-SCIENTIFIC_QUALIFICATION=PARTIAL
-RECOMMENDED_KV=INT8
-KLD_LEVEL2=DEFERRED
+STEP_ID=KUZ-TENSA-07C-01-CONTEXT-PREFLIGHT
+/opt/KUZ-TENSA/extensa/build/extensa: Réussi
+PREFLIGHT=PASS
+=== HARDWARE RESOURCES ===
+name, memory.total [MiB], memory.used [MiB], memory.free [MiB], temperature.gpu, utilization.gpu [%], power.draw [W], pcie.link.gen.current, pcie.link.width.current
+NVIDIA GeForce RTX 5060 Laptop GPU, 8151 MiB, 6040 MiB, 1667 MiB, 39, 0 %, 3.33 W, 1, 4
+               total       utilisé      libre     partagé tamp/cache   disponible
+Mem:           31776        1749       20454         109       10131       30027
+Échange:        8191           0        8191
+NAME      TYPE SIZE USED PRIO
+/swap.img file   8G   0B   -1
+Sys. de fichiers Type Taille Utilisé Dispo Uti% Monté sur
+/dev/nvme0n1p2   ext4   937G    104G  786G  12% /
+NAME      SIZE ROTA TRAN
+nvme0n1 953,9G    0 nvme
+=== CONTEXT AND CACHE SOURCE INVENTORY ===
+SOURCE_FILES_SCANNED=58
+CONTEXT_LIMIT_MATCH_COUNT=44
+src/main.cpp:1333
+src/models/qwen4_moe/config.cpp:47
+src/models/qwen4_moe/engine_cache.cpp:961
+src/models/qwen4_moe/engine_decode.cpp:611
+src/models/qwen4_moe/engine_decode.cpp:612
+src/models/qwen4_moe/engine_decode.cpp:1990
+src/models/qwen4_moe/engine_decode_spec.cpp:109
+src/models/qwen4_moe/engine_decode_spec.cpp:118
+src/models/qwen4_moe/engine_init.cpp:393
+src/models/qwen4_moe/engine_init.cpp:404
+src/models/qwen4_moe/engine_init.cpp:481
+src/models/qwen4_moe/engine_init.cpp:483
+src/models/qwen4_moe/engine_init.cpp:496
+src/models/qwen4_moe/engine_init.cpp:610
+src/models/qwen4_moe/engine_init.cpp:1581
+src/models/qwen4_moe/engine_init.cpp:2207
+src/models/qwen4_moe/engine_prefill.cpp:609
+src/models/qwen4_moe/engine_prefill_cache.cpp:65
+src/models/qwen4_moe/engine_prefill_cache.cpp:66
+src/models/qwen4_moe/engine_prefill_cache.cpp:551
+src/models/qwen4_moe/engine_prefill_cache.cpp:552
+src/models/qwen4_moe/engine_prefill_cache.cpp:720
+src/models/qwen4_moe/engine_prefill_cache.cpp:732
+src/models/qwen4_moe/engine_prefill_cache.cpp:734
+src/models/qwen4_moe/engine_prefill_cache.cpp:746
+KV_ALLOCATION_MATCH_COUNT=384
+src/core/radix_prefix_cache.cpp:55
+src/core/radix_prefix_cache.cpp:150
+src/core/radix_prefix_cache.cpp:151
+src/core/radix_prefix_cache.cpp:160
+src/core/radix_prefix_cache.cpp:161
+src/core/radix_prefix_cache.cpp:177
+src/core/radix_prefix_cache.cpp:179
+src/core/radix_prefix_cache.cpp:180
+src/core/radix_prefix_cache.cpp:186
+src/core/radix_prefix_cache.cpp:193
+src/core/radix_prefix_cache.cpp:220
+src/core/radix_prefix_cache.cpp:221
+src/core/radix_prefix_cache.cpp:222
+src/core/radix_prefix_cache.cpp:225
+src/core/radix_prefix_cache.cpp:226
+src/core/radix_prefix_cache.cpp:254
+src/core/radix_prefix_cache.cpp:255
+src/core/radix_prefix_cache.cpp:550
+src/core/radix_prefix_cache.cpp:652
+src/core/radix_prefix_cache.cpp:1142
+src/core/radix_prefix_cache.cpp:1143
+src/core/radix_prefix_cache.cpp:1144
+src/core/radix_prefix_cache.cpp:1153
+src/core/radix_prefix_cache.cpp:1157
+src/core/radix_prefix_cache.cpp:1161
+HOST_SPILL_MATCH_COUNT=2
+src/models/qwen4_moe/engine_init.cpp:641
+src/models/qwen4_moe/engine_init.cpp:1778
+NVME_SPILL_MATCH_COUNT=63
+src/models/qwen4_moe/engine_decode.cpp:215
+src/models/qwen4_moe/engine_decode.cpp:218
+src/models/qwen4_moe/engine_decode.cpp:630
+src/models/qwen4_moe/engine_decode.cpp:2187
+src/models/qwen4_moe/engine_init.cpp:251
+src/models/qwen4_moe/engine_init.cpp:254
+src/models/qwen4_moe/engine_init.cpp:256
+src/models/qwen4_moe/engine_init.cpp:637
+src/models/qwen4_moe/engine_init.cpp:638
+src/models/qwen4_moe/engine_init.cpp:639
+src/models/qwen4_moe/engine_init.cpp:647
+src/models/qwen4_moe/engine_init.cpp:1109
+src/models/qwen4_moe/engine_init.cpp:1111
+src/models/qwen4_moe/engine_init.cpp:1113
+src/models/qwen4_moe/engine_init.cpp:1179
+src/models/qwen4_moe/engine_init.cpp:1187
+src/models/qwen4_moe/engine_init.cpp:1189
+src/models/qwen4_moe/engine_init.cpp:1193
+src/models/qwen4_moe/engine_init.cpp:1195
+src/models/qwen4_moe/engine_init.cpp:1196
+src/models/qwen4_moe/engine_init.cpp:1197
+src/models/qwen4_moe/engine_init.cpp:1200
+src/models/qwen4_moe/engine_init.cpp:1201
+src/models/qwen4_moe/engine_init.cpp:1202
+src/models/qwen4_moe/engine_init.cpp:1205
+DFLASH_CONTEXT_MATCH_COUNT=90
+src/core/radix_prefix_cache.cpp:153
+src/core/radix_prefix_cache.cpp:184
+src/core/radix_prefix_cache.cpp:258
+src/core/radix_prefix_cache.cpp:259
+src/core/radix_prefix_cache.cpp:1141
+src/core/radix_prefix_cache.cpp:1230
+src/core/radix_prefix_cache.cpp:1436
+src/core/radix_prefix_cache.cpp:1451
+src/core/radix_prefix_cache.cpp:1612
+src/core/radix_prefix_cache.cpp:1613
+src/core/radix_prefix_cache.cpp:1652
+src/core/radix_prefix_cache.cpp:1653
+src/core/radix_prefix_cache.cpp:1654
+src/core/radix_prefix_cache.cpp:1656
+src/core/radix_prefix_cache.cpp:1704
+src/core/radix_prefix_cache.cpp:1768
+src/core/radix_prefix_cache.cpp:1771
+src/core/radix_prefix_cache.cpp:1779
+src/core/radix_prefix_cache.cpp:1794
+src/core/radix_prefix_cache.cpp:2006
+src/core/radix_prefix_cache.cpp:2033
+src/core/radix_prefix_cache.cpp:2034
+src/core/radix_prefix_cache.cpp:2035
+src/core/radix_prefix_cache.cpp:2037
+src/core/radix_prefix_cache.cpp:2091
+POSITION_ENCODING_MATCH_COUNT=108
+src/models/qwen4_moe/config.cpp:54
+src/models/qwen4_moe/dflash2.cpp:54
+src/models/qwen4_moe/dflash2.cpp:57
+src/models/qwen4_moe/dflash2.cpp:1089
+src/models/qwen4_moe/dflash2.cpp:1295
+src/models/qwen4_moe/dflash2.cpp:1546
+src/models/qwen4_moe/dflash2.cpp:1596
+src/models/qwen4_moe/dflash2.cpp:1627
+src/models/qwen4_moe/dflash2.cpp:1687
+src/models/qwen4_moe/dflash2.cpp:1692
+src/models/qwen4_moe/dflash2.cpp:1694
+src/models/qwen4_moe/dflash2_ops.cu:571
+src/models/qwen4_moe/dflash2_ops.cu:619
+src/models/qwen4_moe/dflash2_ops.cu:633
+src/models/qwen4_moe/dflash2_ops.cu:718
+src/models/qwen4_moe/dflash2_ops.cu:830
+src/models/qwen4_moe/dflash2_ops.cu:950
+src/models/qwen4_moe/dflash2_ops.cu:1091
+src/models/qwen4_moe/dflash2_ops.cu:1175
+src/models/qwen4_moe/dflash2_ops.cu:3552
+src/models/qwen4_moe/dflash2_ops.cu:3566
+src/models/qwen4_moe/dflash2_ops.cu:3572
+src/models/qwen4_moe/dflash2_ops.cu:3590
+src/models/qwen4_moe/dflash2_ops.cu:3611
+src/models/qwen4_moe/dflash2_ops.cu:3649
+=== MODEL CONTEXT METADATA ===
+config.json_PRESENT=1
+config.json.text_config.hidden_size=2048
+config.json.text_config.max_position_embeddings=1048576
+config.json.text_config.mtp.num_hidden_layers=1
+config.json.text_config.mtp.rope_theta=10000000
+config.json.text_config.num_hidden_layers=40
+config.json.text_config.rope_parameters.rope_theta=10000000
+config.json.text_config.vocab_size=248320
+config.json.vision_config.hidden_size=1152
+tokenizer_config.json_PRESENT=1
+tokenizer_config.json.model_max_length=1048576
+generation_config.json_PRESENT=1
+=== NATIVE BENCHMARK TOOLS ===
+bench_ab.py
+bench_suite.py
+eval_kld.py
+lora_eval_gate.py
+=== NATIVE BENCHMARK CAPABILITIES ===
+bench_ab.py:CTX_REFERENCE=1
+bench_ab.py:PROMPT_FILE_REFERENCE=1
+bench_ab.py:PROMPT_IDS_FILE_REFERENCE=1
+bench_ab.py:MAX_TOKENS_REFERENCE=1
+bench_ab.py:FROZEN_PROFILE_REFERENCE=1
+bench_ab.py:KV_MODE_REFERENCE=1
+bench_ab.py:JSON_OUT_REFERENCE=1
+bench_ab.py:PAIRS_REFERENCE=1
+bench_suite.py:CTX_REFERENCE=1
+bench_suite.py:PROMPT_FILE_REFERENCE=1
+bench_suite.py:PROMPT_IDS_FILE_REFERENCE=1
+bench_suite.py:MAX_TOKENS_REFERENCE=1
+bench_suite.py:FROZEN_PROFILE_REFERENCE=1
+bench_suite.py:KV_MODE_REFERENCE=1
+bench_suite.py:JSON_OUT_REFERENCE=0
+bench_suite.py:PAIRS_REFERENCE=0
+SOURCE_INVENTORY=PASS
+=== THEORETICAL KV MEMORY ESTIMATES ===
+CONTEXT=16384 INT8_KV_MIB=170.08 INT4_KV_MIB=95.04
+CONTEXT=32768 INT8_KV_MIB=340.16 INT4_KV_MIB=190.08
+CONTEXT=65536 INT8_KV_MIB=680.32 INT4_KV_MIB=380.16
+CONTEXT=131072 INT8_KV_MIB=1360.64 INT4_KV_MIB=760.32
+ESTIMATES_ONLY=1
 === PRODUCTION HEALTH ===
 {"status":"ok"}
 PRODUCTION_HEALTH=PASS
 EXIT_CODE=0
 NEW_INFERENCE_STARTED=0
+SERVICE_STOPPED=0
 TRAINING_STARTED=0
 V87_STARTED=0
 INTEGRATION_AUTHORIZED=0
-SERIES_07B_STATUS=CLOSED_WITH_RESERVATIONS
 STEP_STATUS=PASS
-NEXT_ACTION=PREPARE_07C_CONTEXT_PREFLIGHT
+NEXT_ACTION=DEFINE_CONTEXT_PROTOCOL
