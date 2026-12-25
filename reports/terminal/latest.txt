@@ -1,81 +1,292 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T19:00:53Z
-SOURCE_COMMIT=602dd51e9e36489b7d7880dbb0eb45cbfcb4afdd
+TIMESTAMP_UTC=2026-12-25T19:01:45Z
+SOURCE_COMMIT=1150e7aa62041aca6ba77ba3668745c316a38222
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-INT-10A
-EXTENSA_ACTIVE=PASS
-LLAMA_CPP_INACTIVE=PASS
-LLAMA_CPP_DISABLED=PASS
-CUDA_HEALTHY=PASS
-CONTEXT_IDENTITY=PASS
-DFLASH2_ENABLED=PASS
-COLLECTOR_EXISTS=PASS
-COLLECTOR_REGULAR_FILE=PASS
-LEGACY_COLLECTOR_ANCHOR=PASS
-BACKUP_COPY=PASS
-No syntax errors detected in /root/KUZ-TENSA-backups/20261225T190052Z-INT-10A-6gfu0ni4/llm_metrics.candidate.php
-BACKUP_PATH=/root/KUZ-TENSA-backups/20261225T190052Z-INT-10A-6gfu0ni4
-BACKUP_INTEGRITY=PASS
-CANDIDATE_SYNTAX=PASS
-COLLECTOR_UNCHANGED=PASS
-COLLECTOR_DEPLOYMENT=PASS
-No syntax errors detected in /var/www/html/KUZAI-MONITOR/app/llm_metrics.php
-MONITOR_AVAILABLE=PASS
-MONITOR_PROVIDER=PASS
-MONITOR_MODEL=PASS
-NO_FABRICATED_LEGACY_METRICS=PASS
-MONITOR_CUDA=PASS
-MONITOR_CONTEXT=PASS
-MONITOR_DFLASH2=PASS
-MONITOR_DISK_CACHE_DISABLED=PASS
-METRIC_REQUESTS_TOTAL=PASS
-REQUESTS_TOTAL=22
-METRIC_TOKENS_PROCESSED=PASS
-TOKENS_PROCESSED=1492
-METRIC_ACTIVE_EXPERT_SLOTS=PASS
-ACTIVE_EXPERT_SLOTS=3267
-METRIC_KV_SPILL_PAGES=PASS
-KV_SPILL_PAGES=0
-EXPERT_CACHE_HITS=792366
-EXPERT_CACHE_MISSES=349074
-EXPERT_CACHE_HIT_RATE_PCT=69.42
-EXPERT_CACHE_DECODE_HITS=302482
-EXPERT_CACHE_DECODE_MISSES=36398
-EXPERT_CACHE_DECODE_HIT_RATE_PCT=89.26
-SPECULATIVE_ACCEPTED=478
-SPECULATIVE_DRAFTED=817
-SPECULATIVE_ROUNDS=195
-SPECULATIVE_AVG_TOKENS_PER_ROUND=3.451
-SPECULATIVE_BRANCH_B_WINS=7
-SPECULATIVE_GRAMMAR_FORCED_TOKENS=0
-SPECULATIVE_ENABLED=True
-SPECULATIVE_ACCEPTANCE_PCT=58.506731946144434
-EXTENSA_PID_UNCHANGED=PASS
-EXTENSA_FINAL_ACTIVE=PASS
-EXTENSA_MONITOR_COLLECTOR=PASS
-=== MONITOR FRONTEND INVENTORY ===
-FILE=app/agent_metrics.php SIZE=4802 SHA256=d8d04b9c13ca1b23637f4da90d6b840b8319a876abd8460034b4865d3f95fe61
-UI_LINE=24 function decodeAgentSnapshot(string $raw, int $nowMs): array {
-UI_LINE=31 $d = json_decode($raw, false, 32, JSON_THROW_ON_ERROR);
-UI_LINE=74 return ['available'=>true,'age_ms'=>$age,'snapshot'=>json_decode($raw,true,32,JSON_THROW_ON_ERROR)];
-UI_LINE=83 return decodeAgentSnapshot($raw,(int)floor(microtime(true)*1000));
-FILE=app/llm_metrics.php SIZE=4527 SHA256=d7a00a57404cb505105e4d82b6d8bbde0857677e21649435daf39f7ae999d4bf
-UI_LINE=34 $data = json_decode($body, true);
-UI_LINE=64 function collectLlmMetrics(): array
-UI_LINE=72 'n_decode_total',
-UI_LINE=74 'n_busy_slots_per_decode',
-UI_LINE=121 'decode_hits', 'decode_misses',
-UI_LINE=122 'decode_hit_rate_pct',
-FILE=app/system_metrics.php SIZE=2768 SHA256=cbd71599146e10747f9a3efc4b9b7b6423e3c2150013154e7f54d400920882c2
-FILE=app/training_metrics.php SIZE=4411 SHA256=5322e67b09672756514f8aeb1113e27ad2457e1697492f6157b4816da1e2ba55
-UI_LINE=11 function decodeTrainingSnapshot(string $raw, int $now): array {
-UI_LINE=30 $d = json_decode($raw,true,32,JSON_THROW_ON_ERROR);
-UI_LINE=148 return decodeTrainingSnapshot($raw,time());
-MONITOR_FRONTEND_INVENTORY=PASS
-=== FINAL SERVICE STATE ===
+STEP_ID=KUZ-TENSA-INT-10B-WEB-RECOVERY
+=== APACHE VHOSTS ===
+VirtualHost configuration:
+*:80                   10.141.52.19 (/etc/apache2/sites-enabled/kuzchat-llm-duo.conf:1)
+ServerRoot: "/etc/apache2"
+Main DocumentRoot: "/var/www/html"
+Main ErrorLog: "/var/log/apache2/error.log"
+Mutex mpm-accept: using_defaults
+Mutex watchdog-callback: using_defaults
+Mutex default: dir="/var/run/apache2/" mechanism=default
+PidFile: "/var/run/apache2/apache2.pid"
+Define: DUMP_VHOSTS
+Define: DUMP_RUN_CFG
+User: name="www-data" id=33
+Group: name="www-data" id=33
+Syntax OK
+=== APACHE ROUTING ===
+/etc/apache2/sites-enabled/kuzchat-llm-duo.conf.bk-20260425-220848:2:    ServerName 10.141.52.19
+/etc/apache2/sites-enabled/kuzchat-llm-duo.conf.bk-20260425-220848:3:    ServerAlias fhc2 localhost
+/etc/apache2/sites-enabled/kuzchat-llm-duo.conf.bk-20260425-220848:6:    DocumentRoot /var/www/KUZAI-CHAT/public
+/etc/apache2/sites-enabled/kuzchat-llm-duo.conf.bk-20260425-220848:11:    <Directory /var/www/KUZAI-CHAT/public>
+/etc/apache2/sites-enabled/kuzchat-llm-duo.conf.bk-20260425-220848:15:        DirectoryIndex index.php index.html
+/etc/apache2/sites-enabled/kuzchat-llm-duo.conf:2:    ServerName 10.141.52.19
+/etc/apache2/sites-enabled/kuzchat-llm-duo.conf:3:    ServerAlias fhc2 localhost
+/etc/apache2/sites-enabled/kuzchat-llm-duo.conf:6:    DocumentRoot /var/www/KUZAI-CHAT/public
+/etc/apache2/sites-enabled/kuzchat-llm-duo.conf:11:    <Directory /var/www/KUZAI-CHAT/public>
+/etc/apache2/sites-enabled/kuzchat-llm-duo.conf:15:        DirectoryIndex index.php index.html
+/etc/apache2/conf-enabled/servername.conf:1:ServerName fhc2
+/etc/apache2/conf-enabled/serve-cgi-bin.conf:12:		<Directory "/usr/lib/cgi-bin">
+/etc/apache2/conf-enabled/kuzai-monitor.conf:1:Alias /KUZAI-MONITOR/ /var/www/html/KUZAI-MONITOR/
+/etc/apache2/conf-enabled/kuzai-monitor.conf:2:<Directory "/var/www/html/KUZAI-MONITOR">
+/etc/apache2/conf-enabled/kuzai-monitor.conf:5:    DirectoryIndex index.php
+/etc/apache2/conf-enabled/kuzai.conf:1:Alias /KUZAI /var/www/html/KUZAI/public
+/etc/apache2/conf-enabled/kuzai.conf:3:<Directory /var/www/html/KUZAI/public>
+/etc/apache2/conf-enabled/kuzai.conf:8:    DirectoryIndex index.php
+=== APPLICATION FILESYSTEM ===
+DIRECTORY=/var/www/KUZAI-CHAT
+drwxr-xr-x 9 root root 4096 déc.  25 18:58 /var/www/KUZAI-CHAT
+/var/www/KUZAI-CHAT
+f 644 /var/www/KUZAI-CHAT/WHITE-PAPER_KUZAI_AI.md.bk-20260714-131629 ->
+f 644 /var/www/KUZAI-CHAT/MAJ-THEKUZNETWORK.md ->
+f 644 /var/www/KUZAI-CHAT/KUZAI_GIT_RAG_INSTALL.md ->
+f 644 /var/www/KUZAI-CHAT/KUZAI-SYNOPTIC2.png ->
+f 644 /var/www/KUZAI-CHAT/README.md.bk-20260714-131629 ->
+f 644 /var/www/KUZAI-CHAT/MANIFEST.md ->
+f 644 /var/www/KUZAI-CHAT/.gitignore ->
+f 644 /var/www/KUZAI-CHAT/KUZAI_TTS_WEB.md ->
+f 644 /var/www/KUZAI-CHAT/WHITE-PAPER_KUZAI_AI.md ->
+f 644 /var/www/KUZAI-CHAT/01-A KUZ NETWORK SOLUTION - Beta-0.01.2026.png ->
+f 644 /var/www/KUZAI-CHAT/03-A KUZ NETWORK SOLUTION - Beta-0.01.2026.png ->
+f 644 /var/www/KUZAI-CHAT/public/profiles.php ->
+f 644 /var/www/KUZAI-CHAT/public/index.php ->
+f 644 /var/www/KUZAI-CHAT/public/git-rag.php ->
+f 644 /var/www/KUZAI-CHAT/public/personality.php ->
+f 644 /var/www/KUZAI-CHAT/01-KUZAI-SYNOPTIC-GIT-RAG.png ->
+f 644 /var/www/KUZAI-CHAT/INFERENCE-ARCHITECTURE.md ->
+f 644 /var/www/KUZAI-CHAT/02-KUZAI-CHAT-SYNOPTIC.png ->
+f 600 /var/www/KUZAI-CHAT/.git/ORIG_HEAD ->
+f 644 /var/www/KUZAI-CHAT/.git/COMMIT_EDITMSG ->
+f 644 /var/www/KUZAI-CHAT/.git/FETCH_HEAD ->
+f 644 /var/www/KUZAI-CHAT/.git/HEAD ->
+f 644 /var/www/KUZAI-CHAT/.git/config ->
+f 644 /var/www/KUZAI-CHAT/.git/description ->
+f 644 /var/www/KUZAI-CHAT/.git/packed-refs ->
+f 644 /var/www/KUZAI-CHAT/.git/index ->
+f 644 /var/www/KUZAI-CHAT/KUZAI-INSTALL-DEV.md ->
+f 640 /var/www/KUZAI-CHAT/app/git-rag.config.php ->
+f 640 /var/www/KUZAI-CHAT/app/git-rag.repos.php ->
+f 644 /var/www/KUZAI-CHAT/app/config.php ->
+f 644 /var/www/KUZAI-CHAT/README.md ->
+DIRECTORY=/var/www/KUZAI-CHAT/public
+drwxr-xr-x 4 www-data www-data 4096 déc.  19 17:02 /var/www/KUZAI-CHAT/public
+/var/www/KUZAI-CHAT/public
+f 644 /var/www/KUZAI-CHAT/public/profiles.php ->
+f 644 /var/www/KUZAI-CHAT/public/index.php ->
+f 644 /var/www/KUZAI-CHAT/public/git-rag.php ->
+f 644 /var/www/KUZAI-CHAT/public/api/tts.php ->
+f 640 /var/www/KUZAI-CHAT/public/api/git-rag-file-write.php ->
+f 640 /var/www/KUZAI-CHAT/public/api/git-rag-index.php ->
+f 640 /var/www/KUZAI-CHAT/public/api/git-rag-query.php ->
+f 640 /var/www/KUZAI-CHAT/public/api/git-rag-git-commit.php ->
+f 640 /var/www/KUZAI-CHAT/public/api/git-rag-git-push.php ->
+f 640 /var/www/KUZAI-CHAT/public/api/chat.php ->
+f 640 /var/www/KUZAI-CHAT/public/api/git-rag-git-status.php ->
+f 644 /var/www/KUZAI-CHAT/public/api/web-search.php ->
+f 640 /var/www/KUZAI-CHAT/public/api/git-rag-git-pull.php ->
+f 640 /var/www/KUZAI-CHAT/public/api/git-rag-git-diff.php ->
+f 644 /var/www/KUZAI-CHAT/public/api/status.php ->
+f 644 /var/www/KUZAI-CHAT/public/api/personality.php ->
+f 640 /var/www/KUZAI-CHAT/public/api/git-rag-files.php ->
+f 640 /var/www/KUZAI-CHAT/public/api/git-rag-status.php ->
+f 640 /var/www/KUZAI-CHAT/public/api/git-rag-file-read.php ->
+f 644 /var/www/KUZAI-CHAT/public/api/upload.php ->
+f 640 /var/www/KUZAI-CHAT/public/api/git-rag-repos.php ->
+f 644 /var/www/KUZAI-CHAT/public/personality.php ->
+DIRECTORY=/var/www/html/KUZCHAT-LLM-DUO/public
+drwxr-xr-x 4 www-data www-data 4096 mars  22  2026 /var/www/html/KUZCHAT-LLM-DUO/public
+/var/www/html/KUZCHAT-LLM-DUO/public
+f 644 /var/www/html/KUZCHAT-LLM-DUO/public/index.php ->
+f 644 /var/www/html/KUZCHAT-LLM-DUO/public/api/orchestrator-read.php.bk ->
+f 644 /var/www/html/KUZCHAT-LLM-DUO/public/api/run-status.php.bk ->
+f 644 /var/www/html/KUZCHAT-LLM-DUO/public/api/run-start.php.bk ->
+f 644 /var/www/html/KUZCHAT-LLM-DUO/public/api/run-stop.php ->
+f 644 /var/www/html/KUZCHAT-LLM-DUO/public/api/status.php ->
+f 644 /var/www/html/KUZCHAT-LLM-DUO/public/api/orchestrator-save.php ->
+f 644 /var/www/html/KUZCHAT-LLM-DUO/public/api/run-stop.php.bk ->
+f 644 /var/www/html/KUZCHAT-LLM-DUO/public/api/run-start.php ->
+f 644 /var/www/html/KUZCHAT-LLM-DUO/public/api/orchestrators-list.php ->
+f 644 /var/www/html/KUZCHAT-LLM-DUO/public/api/orchestrator-read.php ->
+f 644 /var/www/html/KUZCHAT-LLM-DUO/public/api/orchestrator-save.php.bk ->
+f 644 /var/www/html/KUZCHAT-LLM-DUO/public/api/run-status.php ->
+f 644 /var/www/html/KUZCHAT-LLM-DUO/public/api/status.php.bk ->
+f 644 /var/www/html/KUZCHAT-LLM-DUO/public/api/orchestrators-list.php.bk ->
+f 644 /var/www/html/KUZCHAT-LLM-DUO/public/index.php.bk ->
+DIRECTORY=/var/www/html/KUZAI-MONITOR
+drwxr-xr-x 9 root root 4096 déc.  23 20:15 /var/www/html/KUZAI-MONITOR
+/var/www/html/KUZAI-MONITOR
+f 644 /var/www/html/KUZAI-MONITOR/MAJ-THEKUZNETWORK.md ->
+f 644 /var/www/html/KUZAI-MONITOR/index.php ->
+f 644 /var/www/html/KUZAI-MONITOR/KUZAI-MONITOR.png ->
+f 644 /var/www/html/KUZAI-MONITOR/tools/gogit_transport.py ->
+f 600 /var/www/html/KUZAI-MONITOR/tools/verify_sources.py ->
+f 600 /var/www/html/KUZAI-MONITOR/tools/gogit.py ->
+f 644 /var/www/html/KUZAI-MONITOR/tools/llm_limit.py ->
+f 600 /var/www/html/KUZAI-MONITOR/tests/test_gogit.py ->
+f 600 /var/www/html/KUZAI-MONITOR/tests/test_verify_sources.py ->
+f 644 /var/www/html/KUZAI-MONITOR/.git/ORIG_HEAD ->
+f 600 /var/www/html/KUZAI-MONITOR/.git/COMMIT_EDITMSG ->
+f 644 /var/www/html/KUZAI-MONITOR/.git/FETCH_HEAD ->
+f 644 /var/www/html/KUZAI-MONITOR/.git/HEAD ->
+f 644 /var/www/html/KUZAI-MONITOR/.git/config ->
+f 644 /var/www/html/KUZAI-MONITOR/.git/description ->
+f 644 /var/www/html/KUZAI-MONITOR/.git/packed-refs ->
+f 644 /var/www/html/KUZAI-MONITOR/.git/index ->
+f 644 /var/www/html/KUZAI-MONITOR/docs/GOGIT.md ->
+f 644 /var/www/html/KUZAI-MONITOR/app/agent_metrics.php ->
+f 644 /var/www/html/KUZAI-MONITOR/app/training_metrics.php ->
+f 644 /var/www/html/KUZAI-MONITOR/app/system_metrics.php ->
+f 644 /var/www/html/KUZAI-MONITOR/app/llm_metrics.php ->
+f 644 /var/www/html/KUZAI-MONITOR/README.md ->
+No syntax errors detected in /var/www/KUZAI-CHAT/public/index.php
+No syntax errors detected in /var/www/KUZAI-CHAT/public/api/status.php
+No syntax errors detected in /var/www/html/KUZAI-MONITOR/index.php
+=== HTTP APPLICATION ROUTES ===
+HOST=10.141.52.19 ROUTE=/ HTTP=200 TYPE=text/html BYTES=7347
+RESOURCE=https://fonts.googleapis.com
+RESOURCE=https://fonts.gstatic.com
+HOST=10.141.52.19 ROUTE=/api/status.php HTTP=200 TYPE=application/json BYTES=278
+JSON_KEYS=app,error,llm,ok
+LLM_ACTIVE_MODEL=qwen4-35b-a3b
+LLM_CONFIGURED_MODEL=qwen4-35b-a3b
+LLM_API_BASE=http://127.0.0.1:8087
+OK=True
+HOST=10.141.52.19 ROUTE=/assets/js/app.js HTTP=200 TYPE=text/javascript BYTES=57426
+HOST=10.141.52.19 ROUTE=/assets/js/git-rag-page.js HTTP=200 TYPE=text/javascript BYTES=29523
+HOST=10.141.52.19 ROUTE=/KUZAI-MONITOR HTTP=404
+HOST=10.141.52.19 ROUTE=/KUZAI-MONITOR/ HTTP=200 TYPE=text/html BYTES=2000000
+HOST=10.141.52.19 ROUTE=/KUZAI-MONITOR/index.php HTTP=200 TYPE=text/html BYTES=2000000
+HOST=10.141.52.19 ROUTE=/KUZAI-MONITOR/api/metrics.php HTTP=403
+HOST=10.141.52.19 ROUTE=/KUZAI-MONITOR/api/status.php HTTP=403
+HOST=localhost ROUTE=/ HTTP=200 TYPE=text/html BYTES=7347
+RESOURCE=https://fonts.googleapis.com
+RESOURCE=https://fonts.gstatic.com
+HOST=localhost ROUTE=/api/status.php HTTP=200 TYPE=application/json BYTES=278
+JSON_KEYS=app,error,llm,ok
+LLM_ACTIVE_MODEL=qwen4-35b-a3b
+LLM_CONFIGURED_MODEL=qwen4-35b-a3b
+LLM_API_BASE=http://127.0.0.1:8087
+OK=True
+HOST=localhost ROUTE=/assets/js/app.js HTTP=200 TYPE=text/javascript BYTES=57426
+HOST=localhost ROUTE=/assets/js/git-rag-page.js HTTP=200 TYPE=text/javascript BYTES=29523
+HOST=localhost ROUTE=/KUZAI-MONITOR HTTP=404
+HOST=localhost ROUTE=/KUZAI-MONITOR/ HTTP=200 TYPE=text/html BYTES=2000000
+HOST=localhost ROUTE=/KUZAI-MONITOR/index.php HTTP=200 TYPE=text/html BYTES=2000000
+HOST=localhost ROUTE=/KUZAI-MONITOR/api/metrics.php HTTP=403
+HOST=localhost ROUTE=/KUZAI-MONITOR/api/status.php HTTP=403
+=== FRONTEND SOURCE CONTRACT ===
+FILE=/var/www/KUZAI-CHAT/public/index.php
+RESOLVED_PATH=/var/www/KUZAI-CHAT/public/index.php
+IS_SYMLINK=0
+LINE=11 $model = htmlspecialchars($config['llm']['model'], ENT_QUOTES, 'UTF-8');
+LINE=70 <button type="button" class="btn btn-secondary custom-llm-main-btn" id="customLlmBtn" title="Select KUZAI behavior profile">CUSTOM LLM</button>
+LINE=120 <h3>Extensa / Qwen4</h3>
+LINE=157 <strong><?= htmlspecialchars((string) $config['llm']['temperature'], ENT_QUOTES, 'UTF-8') ?></strong>
+LINE=161 <strong><?= htmlspecialchars((string) $config['llm']['top_p'], ENT_QUOTES, 'UTF-8') ?></strong>
+LINE=165 <strong><?= htmlspecialchars((string) $config['llm']['max_tokens'], ENT_QUOTES, 'UTF-8') ?></strong>
+LINE=178 <script src="assets/js/app.js?v=git-rag-page-20260823-110451"></script>
+FILE=/var/www/KUZAI-CHAT/public/assets/js/app.js
+RESOLVED_PATH=/var/www/KUZAI-CHAT/public/assets/js/app.js
+IS_SYMLINK=0
+LINE=285 const response = await fetch('api/tts.php', {
+LINE=293 window.KUZAI_CUSTOM_LLM
+LINE=294 && typeof window.KUZAI_CUSTOM_LLM.getActiveProfileId === 'function'
+LINE=295 ) ? window.KUZAI_CUSTOM_LLM.getActiveProfileId() : '',
+LINE=640 const response = await fetch('api/status.php', {
+LINE=652 if (data.llm && typeof data.llm.active_model === 'string' && data.llm.active_model !== '') {
+LINE=653 modelName.textContent = data.llm.active_model;
+LINE=669 const response = await fetch('api/upload.php', {
+LINE=689 const response = await fetch('api/web-search.php', {
+LINE=714 /* KUZAI_CUSTOM_LLM_SEND_PROFILE_BEGIN */
+LINE=718 const response = await fetch('api/chat.php', {
+LINE=726 personality_profile_id: sessionStorage.getItem('kuzai.customLlm.activeProfileId.session.v1') || '',
+LINE=765 /* KUZAI_CUSTOM_LLM_SEND_PROFILE_END */
+LINE=1234 const response = await fetch('api/git-rag-repos.php', {
+LINE=1289 const response = await fetch('api/git-rag-index.php', {
+LINE=1331 const response = await fetch(endpoint, {
+LINE=1386 endpoint = 'api/git-rag-git-status.php';
+LINE=1388 endpoint = 'api/git-rag-git-diff.php';
+LINE=1390 endpoint = 'api/git-rag-git-pull.php';
+LINE=1395 endpoint = 'api/git-rag-git-push.php';
+LINE=1400 endpoint = 'api/git-rag-git-commit.php';
+LINE=1441 return gitRagPostJson('api/git-rag-file-write.php', {
+LINE=1506 const response = await fetch('api/git-rag-file-read.php', {
+LINE=1676 const url = `api/git-rag-files.php?repo=${encodeURIComponent(activeRepo.id)}`;
+LINE=1677 const response = await fetch(url, {
+LINE=1844 /* KUZAI_CUSTOM_LLM_PAGE_MODULE_BEGIN */
+LINE=1848 const ACTIVE_ID_KEY = 'kuzai.customLlm.activeProfileId.session.v1';
+LINE=1849 const ACTIVE_LABEL_KEY = 'kuzai.customLlm.activeProfileLabel.session.v1';
+LINE=1850 const LOCKED_KEY = 'kuzai.customLlm.locked.session.v1';
+LINE=1875 const customBtn = document.getElementById('customLlmBtn');
+LINE=1884 customBtn.classList.toggle('custom-llm-btn--selected', Boolean(id));
+LINE=1885 customBtn.classList.toggle('custom-llm-btn--locked', isLocked());
+LINE=1888 customBtn.textContent = 'CUSTOM LLM';
+LINE=1893 customBtn.textContent = isLocked() ? 'CUSTOM LLM LOCKED' : 'CUSTOM LLM';
+LINE=1901 function setupCustomLlmPageEvents() {
+LINE=1902 const customBtn = document.getElementById('customLlmBtn');
+LINE=1939 window.KUZAI_CUSTOM_LLM = {
+LINE=1946 setupCustomLlmPageEvents();
+LINE=1949 /* KUZAI_CUSTOM_LLM_PAGE_MODULE_END */
+FILE=/var/www/KUZAI-CHAT/public/api/status.php
+RESOLVED_PATH=/var/www/KUZAI-CHAT/public/api/status.php
+IS_SYMLINK=0
+LINE=16 $healthUrl = rtrim((string) $config['llm']['api_base'], '/') . '/health';
+LINE=17 $modelsUrl = (string) $config['llm']['models_endpoint'];
+LINE=93 'llm' => [
+LINE=94 'api_base' => $config['llm']['api_base'],
+LINE=95 'configured_model' => $config['llm']['model'],
+LINE=96 'active_model' => $modelName,
+FILE=/var/www/html/KUZAI-MONITOR/index.php
+RESOLVED_PATH=/var/www/html/KUZAI-MONITOR/index.php
+IS_SYMLINK=0
+LINE=3 require __DIR__ . '/app/llm_metrics.php';
+LINE=13 echo json_encode(['timestamp' => microtime(true), 'llm' => collectLlmMetrics(), 'system' => collectSystemMetrics(), 'gpu' => collectGpuMetrics(), 'agents' => collectAgentMetrics(), 'training' => collectTrainingMetrics()], JSON_THROW_ON_ERROR);
+LINE=3915 color: #808080;
+LINE=4552 #status-bar #status, #active-model {
+LINE=4561 #active-model { text-transform:uppercase; }
+LINE=4654 <div id="status-bar"><span id="active-model">MODEL / CONNECTING</span><span id="status" role="status">CONNECTING</span></div>
+LINE=4658 <div class="monitor-group"><h2><button type="button" class="monitor-toggle" aria-expanded="false" aria-controls="monitor-panel-3">LLM / HISTORICAL COUNTERS & REQUESTS<span aria-hidden="true">+</span></button></h2><div id="monitor-panel-3" hidden><section id="llm"></section></div></div>
+LINE=4668 <script>
+LINE=4995 const response=await fetch('?metrics=1',{cache:'no-store',signal:AbortSignal.timeout(6000)});
+LINE=4997 const d=await response.json(),m=d.llm.metrics,s=d.system,g=d.gpu.devices[0],p=previous;
+LINE=5002 const active=m.requests_processing, old=p?.llm.metrics;
+LINE=5003 const valid=d.llm.available&&p?.llm.available&&dt>0&&dt<=5;
+LINE=5004 const decode=active===0&&d.llm.available?0:valid&&active>0&&old.requests_processing>0?rate(m.n_decode_total,old.n_decode_total):null;
+LINE=5009 [mono?'LIVE TOKENS/S (ESTIMATE)':active===0&&d.llm.available?'LIVE TOKENS/S (IDLE)':'LIVE DECODE RATE',unit(decode,mono||active===0?'tok/s':'decode/s',2)],
+LINE=5012 ['Measurement status',!d.llm.available?'Unavailable':active===0?'Idle':mono?'Single slot / estimate':'Decode only / unverified phase']
+LINE=5015 render('llm',[
+LINE=5045 document.getElementById('active-model').textContent=d.llm.model??'MODEL / UNAVAILABLE';
+LINE=5046 document.getElementById('status').textContent=(d.llm.available&&d.gpu.available?'ONLINE':'DEGRADED')+' / '+new Date().toLocaleTimeString('fr-FR',{hour12:false});
+=== PHP ACCESS AND SYNTAX ===
+FILE=/var/www/KUZAI-CHAT/public/index.php WWW_DATA_READ=1
+FILE=/var/www/KUZAI-CHAT/public/api/status.php WWW_DATA_READ=1
+FILE=/var/www/html/KUZAI-MONITOR/index.php WWW_DATA_READ=1
+=== APACHE ERROR CLASSIFICATION ===
+ERROR_LOG=kuzchat-llm-duo-error.log
+ERROR_LOG=error.log
+PHP_FATAL_COUNT=0
+PHP_WARNING_COUNT=0
+PHP_PARSE_COUNT=0
+PERMISSION_DENIED_COUNT=0
+FILE_NOT_FOUND_COUNT=0
+ACCESS_DENIED_COUNT=4
+CONNECTION_REFUSED_COUNT=0
+TIMEOUT_COUNT=0
+UNDEFINED_FUNCTION_COUNT=0
+UNDEFINED_VARIABLE_COUNT=0
+UNDEFINED_ARRAY_KEY_COUNT=0
+=== EXTENSA FINAL HEALTH ===
+EXTENSA_HEALTH=ok
+EXTENSA_MODEL_IDENTITY=PASS
+WEB_DIAGNOSTIC_COLLECTION=PASS
+=== SERVICES ===
 SERVICE=kuz-tensa.service
 MainPID=116882
 ActiveState=active
@@ -92,11 +303,11 @@ SERVICE=llama-server-a.service
 MainPID=0
 ActiveState=inactive
 UnitFileState=disabled
-EXTENSA_RESTART_REQUESTED=0
-APACHE_RESTART_REQUESTED=0
-LLAMA_CPP_START_REQUESTED=0
+APPLICATION_MODIFIED=0
+APACHE_MODIFIED=0
+SERVICE_RESTART_REQUESTED=0
 TRAINING_STARTED=0
 BLIND_ACCESS=0
 V87_STARTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=MONITOR_FRONTEND_AND_FINAL_REGRESSION
+NEXT_ACTION=RESTORE_WEB_APPLICATION_FUNCTIONALITY
