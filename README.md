@@ -33,7 +33,20 @@ The first response was truncated by its token budget, including reasoning tokens
 | DFlash2 acceptance | 48.2% | 47.0% |
 | Warm expert slots | 0 | 3274 |
 
-Decode increased by 15.51%, under different cache conditions. Both runs exhausted their token budgets. The extended French response remains incomplete and contains technical inaccuracies. Runtime PASS; functional qualification PARTIAL. The 140-150 tok/s target remains unverified. Next: STEP 06D-04, controlled concise response qualification, not yet started.
+Decode increased by 15.51%, under different cache conditions. Both runs exhausted their token budgets. The extended French response remains incomplete and contains technical inaccuracies. Runtime PASS; functional qualification PARTIAL. The 140-150 tok/s target remains unverified. The subsequent controlled response completed successfully; see below.
+
+## Controlled response (06D-04/05, 2026-12-25)
+
+| Metric | Observed |
+|---|---:|
+| Generated tokens (including reasoning) | 1944 |
+| Prefill | 204.2 tok/s |
+| Decode | 132.95 tok/s |
+| Decode cache hit | 91.5% |
+| DFlash2 acceptance | 46.8% |
+| Total wall time | 25 s |
+
+KV INT8 and DFlash2 ON confirmed. All six requested French sections and final marker present. Functional qualification PASS for this CLI sample; technical accuracy PARTIAL, word limit not verified, API reasoning separation untested. Production service restored and HTTP health PASS. Next: controlled DFlash2 ON/OFF benchmark; no causal speedup established.
 
 ## Documentation
 
