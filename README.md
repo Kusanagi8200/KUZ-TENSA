@@ -90,6 +90,48 @@ KLD level 1: same prompt file, DFlash2 absent, INT8 comparative reference (not f
 
 Native eval_kld.py exit 1, reported limit 0.025. Export and calculation PASS; numerical gate FAIL on this sample, scientific qualification PARTIAL. Keep INT8 + DFlash2 ON, context 16384 as experimental reference. KLD level 2 deferred by operator; no general rejection of INT4 for long contexts. Production restoration and HTTP health PASS. No training, V87 or integration authorized.
 
+## Context qualification (07C, 2026-12-25)
+
+Extensa is an autonomous CUDA inference engine, independent of
+llama.cpp and its HTTP API. KUZ-TENSA remains an isolated research
+environment within THE KUZ NETWORK.
+
+Both engines share the physical GPU on FHC2. Experimental sessions
+temporarily release production GPU resources and restore llama.cpp
+through a supervised systemd lifecycle.
+
+The engine implements demand-paged KV storage across VRAM and host
+RAM, with optional NVMe spill. Source-level context capacity is
+1,048,576 tokens; this is not a hardware-qualified context length.
+
+The first controlled 16K context sweep completed successfully with
+4,096 and 15,360 input tokens, KV INT8 and DFlash2 enabled.
+
+Production restoration, HTTP health, artifact integrity and
+experimental unit cleanup all passed.
+
+### 16K execution results
+
+| Metric | Corpus A | Corpus B |
+|---|---:|---:|
+| Configured context | 16384 | 16384 |
+| Input tokens | 4096 | 15360 |
+| Initial context occupancy | 25% | 93.75% |
+| Maximum new tokens | 512 | 512 |
+| Peak GPU used memory (MiB) | 7646 | 7646 |
+| Mean GPU used memory (MiB) | 4795.38 | 4876.94 |
+| Minimum available RAM (MiB) | 10261.48 | 10034.78 |
+| Peak GPU temperature (C) | 48 | 52 |
+| Telemetry samples | 32 | 36 |
+| Markers present in stdout | 3/3 | 3/3 |
+| Execution | PASS | PASS |
+
+Execution qualification PASS for both samples. Semantic qualification
+remains pending: stdout marker presence does not establish final-answer
+retrieval accuracy. Prefill and decode metrics require separate log
+extraction. GPU memory measurements are global device measurements.
+No measured NVMe KV spill or general long-context performance claim.
+
 ## Documentation
 
 - [Installation](docs/INSTALLATION.md)

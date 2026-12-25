@@ -1,6 +1,6 @@
 # Resume checkpoint - 2026-12-25
 
-Series 06, 07A and 07B review complete with scientific reservations; 07B documentation synchronization pending. No further inference authorized by this documentation update.
+Series 06, 07A and 07B closed with scientific reservations. 07C CPU preparation and 16K execution complete. Performance and semantic review pending. No further inference authorized by this documentation update.
 
 FHC2 root; repository /root/GitHub-KUZ-TENSA/KUZ-TENSA; runtime /opt/KUZ-TENSA; upstream commit 77dec51a85e1c1587d9c4db0708aba0745175ed7. RTX 5060 Laptop 8151 MiB, 32 GB RAM, CUDA toolkit 13.2.86, driver 580.178.04. Models Qwen4-35B-A3B-NVFP4 and DFlash2, locally verified 41-file manifest /opt/KUZ-TENSA/logs/model-sha256-JYPal5. Exact HF revisions still to record.
 
@@ -54,9 +54,107 @@ Evidence: benchmark JSON SHA-256 28596afb3db6db4f6266e54ee54bac06c2751c3efb11a22
 
 07B local benchmark directory: /opt/KUZ-TENSA/logs/20261225T145603Z-07B-03-MtKRDM. KLD directory: /opt/KUZ-TENSA/logs/20261225T151025Z-07B-05B-K4rjoj. Documentation backup: /root/KUZ-TENSA-backups/20261225T151830Z-07B-06-t7pUa4; base 9f1480c373f912ff3a9287b05499f29e5de07503.
 
-Resume: verify clean local main, fast-forward documentation, verify remote sync and publish final receipt. Then prepare 07C read-only context preflight; await explicit authorization before GPU inference or production service stop. Marker detector implementation remains pending.
+Resume: verify repository synchronization and 07C-03 artifact integrity. Extract actual prefill, decode and generated token metrics from local outputs. Review marker retrieval in the final-answer segment. Do not repeat the validated CPU preparation. Await explicit authorization before the 32K benchmark or any new production interruption.
 
 Then 07C-E controlled benchmarks, 08A-B isolated API port 8087 and SSE/tool calls, 09 stability, 10 report, 11 locked integration decision. No training, V87, global package/driver/CUDA changes or production integration. Reference scripts not independently tested. No raw logs in Git.
+
+## Context qualification (07C, 2026-12-25)
+
+### Controlled context protocol
+
+| Corpus | Context | Input tokens | Status |
+|---|---:|---:|---|
+| A | 16384 | 4096 | Execution PASS |
+| B | 16384 | 15360 | Execution PASS |
+| C | 32768 | 31744 | Prepared |
+| D | 65536 | 64512 | Prepared |
+| E | 131072 | 130048 | Not authorized |
+
+Native Extensa tokenization, exact pretokenized input, seed 42,
+temperature 0, effort low, KV INT8, DFlash2 ON, maximum 512 new
+tokens, frozen expert profile and persistent prefix cache disabled.
+
+Five reproducible synthetic corpora contain 245760 input tokens in
+total. Three retrieval markers are placed near 10%, 50% and 90%
+of each corpus. Positions are approximate; each corpus contains
+only 160 distinct token IDs, limiting workload diversity.
+
+No intentional NVMe spill is authorized. Contexts above 16K require
+separate operator authorization.
+
+### 16K execution results
+
+| Metric | Corpus A | Corpus B |
+|---|---:|---:|
+| Configured context | 16384 | 16384 |
+| Input tokens | 4096 | 15360 |
+| Initial context occupancy | 25% | 93.75% |
+| Maximum new tokens | 512 | 512 |
+| Peak GPU used memory (MiB) | 7646 | 7646 |
+| Mean GPU used memory (MiB) | 4795.38 | 4876.94 |
+| Minimum available RAM (MiB) | 10261.48 | 10034.78 |
+| Peak GPU temperature (C) | 48 | 52 |
+| Telemetry samples | 32 | 36 |
+| Markers present in stdout | 3/3 | 3/3 |
+| Execution | PASS | PASS |
+
+Execution qualification PASS for both samples. Semantic qualification
+remains pending: stdout marker presence does not establish final-answer
+retrieval accuracy. Prefill and decode metrics require separate log
+extraction. GPU memory measurements are global device measurements.
+No measured NVMe KV spill or general long-context performance claim.
+
+### Safety and operational qualification
+
+| Control | Result |
+|---|---|
+| Native tokenizer reproducibility | PASS |
+| Exact token corpus verification | 5/5 PASS |
+| Safety policy simulation | 13/13 PASS |
+| Process supervisor tests | 11/11 PASS |
+| Temporary systemd restoration tests | 4/4 PASS |
+| Output capture tests | 3/3 PASS |
+| Final launcher safety tests | 10/10 PASS |
+| Real production restoration, 07C-03 | PASS |
+| Experimental unit cleanup | PASS |
+
+Preflight GPU temperature limit: 60 C.
+Preflight GPU used memory limit: 600 MiB after production stop.
+Runtime GPU abort threshold: 80 C.
+Minimum available RAM: 4096 MiB.
+Minimum free storage: 50 GiB.
+Nominal telemetry interval: 500 ms.
+Telemetry failure policy: ABORT.
+
+Systemd control-group containment, external restoration, atomic
+restoration marker and session locking are implemented. Recovery
+after a complete machine failure is not qualified.
+
+Production restoration passed for this real session; this does not
+establish recovery under every possible failure condition.
+
+### Evidence and reproducibility
+
+GOGIT receipt: KUZ-TENSA-07C-03-BENCHMARK-16K,
+2026-12-25T16:16:09Z.
+
+Session:
+`/opt/KUZ-TENSA/logs/07C-03-20261225T161527Z-mVptcq`
+
+Qualified launcher:
+`/opt/KUZ-TENSA/logs/20261225T161036Z-07C-02K-M0kkb0`
+
+Corpus directory:
+`/opt/KUZ-TENSA/logs/20261225T154759Z-07C-02C-02-Y2i0Ry`
+
+Session SHA256SUMS digest:
+`95e521b05c9b1c8ef2bd03d4908f638cfec1e98091275c1dcce10bf85d25177e`
+
+Corpus manifest SHA-256:
+`8e9727bdb1756499ee3ddef929540170d9feae4736f412efc9df8f116416e2d3`
+
+Raw outputs, telemetry and systemd journals remain local.
+No training, V87 launch or production integration is authorized.
 
 ---
 

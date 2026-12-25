@@ -96,6 +96,82 @@ Native eval_kld.py exit 1, reported limit 0.025. Export and calculation PASS; nu
 
 Evidence: benchmark JSON SHA-256 28596afb3db6db4f6266e54ee54bac06c2751c3efb11a2284c95d55ca8399516; GPU CSV SHA-256 9278ee6b73c7a457f8599a288dade9362de8751549d798006e93d009f1bd01c7; KLD result SHA-256 611fab33e029f4331bb0f95e8b7662687359912b18cec8dc08f999084acbab5e; per-row KLD SHA-256 9c2ce3fcafd01c9844b048801b85ec1ec89f2201ab6b6222b1cd3d9f49ccc4d7. GOGIT receipts 07B-04 (15:01:17Z), 07B-05B (15:10:52Z), 07B-05C (15:13:11Z). Raw artifacts remain local.
 
+## Context qualification (07C, 2026-12-25)
+
+### Safety and operational qualification
+
+| Control | Result |
+|---|---|
+| Native tokenizer reproducibility | PASS |
+| Exact token corpus verification | 5/5 PASS |
+| Safety policy simulation | 13/13 PASS |
+| Process supervisor tests | 11/11 PASS |
+| Temporary systemd restoration tests | 4/4 PASS |
+| Output capture tests | 3/3 PASS |
+| Final launcher safety tests | 10/10 PASS |
+| Real production restoration, 07C-03 | PASS |
+| Experimental unit cleanup | PASS |
+
+Preflight GPU temperature limit: 60 C.
+Preflight GPU used memory limit: 600 MiB after production stop.
+Runtime GPU abort threshold: 80 C.
+Minimum available RAM: 4096 MiB.
+Minimum free storage: 50 GiB.
+Nominal telemetry interval: 500 ms.
+Telemetry failure policy: ABORT.
+
+Systemd control-group containment, external restoration, atomic
+restoration marker and session locking are implemented. Recovery
+after a complete machine failure is not qualified.
+
+Production restoration passed for this real session; this does not
+establish recovery under every possible failure condition.
+
+### 16K execution results
+
+| Metric | Corpus A | Corpus B |
+|---|---:|---:|
+| Configured context | 16384 | 16384 |
+| Input tokens | 4096 | 15360 |
+| Initial context occupancy | 25% | 93.75% |
+| Maximum new tokens | 512 | 512 |
+| Peak GPU used memory (MiB) | 7646 | 7646 |
+| Mean GPU used memory (MiB) | 4795.38 | 4876.94 |
+| Minimum available RAM (MiB) | 10261.48 | 10034.78 |
+| Peak GPU temperature (C) | 48 | 52 |
+| Telemetry samples | 32 | 36 |
+| Markers present in stdout | 3/3 | 3/3 |
+| Execution | PASS | PASS |
+
+Execution qualification PASS for both samples. Semantic qualification
+remains pending: stdout marker presence does not establish final-answer
+retrieval accuracy. Prefill and decode metrics require separate log
+extraction. GPU memory measurements are global device measurements.
+No measured NVMe KV spill or general long-context performance claim.
+
+### Evidence and reproducibility
+
+GOGIT receipt: KUZ-TENSA-07C-03-BENCHMARK-16K,
+2026-12-25T16:16:09Z.
+
+Session:
+`/opt/KUZ-TENSA/logs/07C-03-20261225T161527Z-mVptcq`
+
+Qualified launcher:
+`/opt/KUZ-TENSA/logs/20261225T161036Z-07C-02K-M0kkb0`
+
+Corpus directory:
+`/opt/KUZ-TENSA/logs/20261225T154759Z-07C-02C-02-Y2i0Ry`
+
+Session SHA256SUMS digest:
+`95e521b05c9b1c8ef2bd03d4908f638cfec1e98091275c1dcce10bf85d25177e`
+
+Corpus manifest SHA-256:
+`8e9727bdb1756499ee3ddef929540170d9feae4736f412efc9df8f116416e2d3`
+
+Raw outputs, telemetry and systemd journals remain local.
+No training, V87 launch or production integration is authorized.
+
 **THE KUZ NETWORK**
 
 BUILD LOCAL. KEEP CONTROL. OWN THE STACK.
