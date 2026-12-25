@@ -25,6 +25,27 @@
 | 06D-05 | Log integrity PASS; six French sections and final marker present; functional PASS for sample, technical accuracy PARTIAL |
 | 06D-06A | Five documentation files backed up and SHA-256 verified by operator |
 
+| 07A-01/02 | CLI/cache and native benchmark source qualification PASS |
+| 07A-03A | Native benchmark CPU self-tests PASS |
+| 07A-04 | Eight ABBA runs exit 0; production restoration PASS |
+| 07A-05 | JSON and backup integrity PASS; 16384 generated tokens |
+| 07A-06A | Five documentation files backed up and SHA-256 verified |
+
+## Controlled DFlash2 ABBA benchmark (07A, 2026-12-25)
+
+Eight successful runs (A/B/B/A/A/B/B/A), A=OFF, B=ON. Same binary, model, 107 prompt tokens, 2048 generated tokens per run, context 16384, KV INT8, seed 42, temperature 0, effort low. Native bench_ab.py, no profiling, frozen expert profile copied per run, persistent prefix cache disabled.
+
+| Metric | OFF | ON |
+|---|---:|---:|
+| Median decode (tok/s) | 58.68 | 119.765 |
+| Aggregate decode (tok/s) | 58.81 | 118.32 |
+| Decode range (tok/s) | 58.43-59.47 | 108.66-126.57 |
+| Total decode time (s) | 139.297 | 69.238 |
+| Median prefill (ms) | 590 | 610 |
+| Generated tokens | 8192 | 8192 |
+
+Native paired percentage statistic: +102.74%; aggregate decode time reduction 50.29%. DFlash2: 4179 rounds, 4006 accepted / 9941 drafted tokens (40.30%), 1.959 output tokens/round, 16.568 ms/round. Acceptance ranged 34.2-45.1%. Production restoration and HTTP health PASS. Performance qualification PASS for this workload; scientific qualification PARTIAL. Output equivalence, strict determinism, energy, A/A noise and multi-prompt generalization untested. OS cache not purged; temperature and power sampled before/after, not continuously. No universal speedup claim.
+
 Controlled log SHA-256: aaa29166f6f9c16832b389fbdd58649c26f2bac62b3e3a2ed9509f58dc1b18ac.
 The original marker detector falsely failed because telemetry immediately follows FIN_QUALIFICATION on the same line. Future detection must inspect the final-answer segment after the reasoning delimiter and before the telemetry prefix, not require a standalone raw-log line. Detector implementation remains untested. Technical reservations include obsolete fault handler naming, NUMA ACPI tables, folio size, folded page tables, OOM victim selection and memory.reclaim semantics. Word limit not verified; API reasoning separation untested. No engine defect established.
 
