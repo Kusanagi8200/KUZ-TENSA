@@ -1,18 +1,88 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T19:03:52Z
-SOURCE_COMMIT=3fa5f31aabcec95d9036049c7175db1c75749d63
+TIMESTAMP_UTC=2026-12-25T19:05:43Z
+SOURCE_COMMIT=8273f2727a030fd348a7c9bb301e551e3c49c34b
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-INT-10D-FRONTEND-RECOVERY
-EXTENSA_PID=PASS
-EXTENSA_ACTIVE=PASS
-BACKUP_PATH=/root/KUZ-TENSA-backups/20261225T190352Z-INT-10D-qvhnkqt9
-BACKUP_INTEGRITY=PASS
-CHAT_ASSET_VERSION_ANCHOR=PASS
-Traceback (most recent call last):
-  File "<stdin>", line 138, in <module>
-ValueError: substring not found
-STEP_STATUS=FAIL
-EXIT_CODE=1
+STEP_ID=KUZ-TENSA-INT-10E-REAL-WEB-INSTANCE
+=== APPLICATION INSTANCES ===
+INSTANCE=/var/www/html/KUZAI
+FILE=/var/www/html/KUZAI/app/config.php
+SHA256=8d2eeb4749ff367fe15a6a88a5908f3dd8d8de15a863e84e7da11f5157e92416
+REFERENCE=qwen3-8b-q5km
+REFERENCE=http://127.0.0.1:8080
+FILE=/var/www/html/KUZAI/public/index.php
+SHA256=749c8a138dee1c195b8664b0b3b249a98cd467c58a98dbe81f38c791ef11c0a7
+FILE=/var/www/html/KUZAI/public/api/status.php
+SHA256=57d14f454fa023d5307c104f222602465c04ce6c64cdbb53bc0750e7287a3563
+FILE=/var/www/html/KUZAI/public/api/chat.php
+SHA256=98746016ec6a952f71e5053acf996d5c99e3f78fca3df6741526a16398c051ba
+REFERENCE=http://127.0.0.1:8890
+FILE=/var/www/html/KUZAI/public/assets/js/app.js
+SHA256=3503e76b0e0fd434471ace1d08f01778fc78c39dbb2362d95b0be29909814cd4
+INSTANCE=/var/www/KUZAI-CHAT
+FILE=/var/www/KUZAI-CHAT/app/config.php
+SHA256=aa59e4538bcb0b48034d886ec640b9c581d55a6c68b97a65fa998bab0b6cd049
+REFERENCE=qwen4-35b-a3b
+REFERENCE=http://127.0.0.1:8087
+FILE=/var/www/KUZAI-CHAT/public/index.php
+SHA256=f74fc7515f89cc5bde4e2f9538b7e4ac520237d67d1723cb3746b74ae35c4b1c
+REFERENCE=Qwen4
+FILE=/var/www/KUZAI-CHAT/public/api/status.php
+SHA256=57d14f454fa023d5307c104f222602465c04ce6c64cdbb53bc0750e7287a3563
+FILE=/var/www/KUZAI-CHAT/public/api/chat.php
+SHA256=98746016ec6a952f71e5053acf996d5c99e3f78fca3df6741526a16398c051ba
+REFERENCE=http://127.0.0.1:8890
+FILE=/var/www/KUZAI-CHAT/public/assets/js/app.js
+SHA256=3503e76b0e0fd434471ace1d08f01778fc78c39dbb2362d95b0be29909814cd4
+INSTANCE=/var/www/html/KUZCHAT-LLM-DUO
+FILE=/var/www/html/KUZCHAT-LLM-DUO/app/config.php
+SHA256=d82a0fda37f4c6dbb0b6aebf1f2ca44724fda249c23ef0051b5fa34d3df35ae6
+FILE=/var/www/html/KUZCHAT-LLM-DUO/public/index.php
+SHA256=c0c6e138fb236bbdf31e3cc94f8e91ced9e143051e6105145f08162a320e4492
+FILE=/var/www/html/KUZCHAT-LLM-DUO/public/api/status.php
+SHA256=060b93dc44026202ef847e8e129ccff939f88dc8934c48df69802b462510c5e5
+public/api/chat.php=MISSING
+FILE=/var/www/html/KUZCHAT-LLM-DUO/public/assets/js/app.js
+SHA256=9fdaca20d1a4b8337ed23972ac3f628b76477e1a3ec566c140bd72e2dc9c00e0
+=== HTTP INSTANCE COMPARISON ===
+ROUTE=/
+HTTP=200
+HTML_MODEL=Qwen4
+HTML_MODEL=qwen4-35b-a3b
+ROUTE=/api/status.php
+HTTP=200
+CONFIGURED_MODEL=qwen4-35b-a3b
+ACTIVE_MODEL=qwen4-35b-a3b
+API_BASE=http://127.0.0.1:8087
+ROUTE=/KUZAI/
+HTTP=200
+HTML_MODEL=qwen3-8b-q5km
+ROUTE=/KUZAI/api/status.php
+HTTP=200
+CONFIGURED_MODEL=qwen3-8b-q5km
+ACTIVE_MODEL=None
+API_BASE=http://127.0.0.1:8080
+ROUTE=/KUZAI-MONITOR/?metrics=1
+HTTP=200
+MODEL=qwen4-35b-a3b
+AVAILABLE=True
+PROVIDER=extensa
+=== MONITOR EXACT RENDERER ANCHORS ===
+4995: "  const response=await fetch('?metrics=1',{cache:'no-store',signal:AbortSignal.timeout(6000)});"
+4998: '  renderAgents(d.agents);'
+5002: '  const active=m.requests_processing, old=p?.llm.metrics;'
+5008: "  render('live',["
+5015: "  render('llm',["
+5025: "  render('gpu',g?["
+5045: "  document.getElementById('active-model').textContent=d.llm.model??'MODEL / UNAVAILABLE';"
+5047: " }catch(e){previous=null;sum=0;duration=0;peak=0;render('live',[['LIVE DECODE RATE','N/A'],['Measurement status','Stale']]);liveHistory(Date.now()/1000,null);document.getElementById('status').textContent='STALE / '+e.message;}"
+INSTANCE_DIAGNOSTIC=PASS
+APPLICATION_MODIFIED=0
+EXTENSA_RESTART_REQUESTED=0
+TRAINING_STARTED=0
+BLIND_ACCESS=0
+V87_STARTED=0
+STEP_STATUS=PASS
+NEXT_ACTION=CORRECT_REAL_WEB_INSTANCE
