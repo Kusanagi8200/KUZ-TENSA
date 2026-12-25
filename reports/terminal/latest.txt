@@ -1,42 +1,99 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T18:03:20Z
-SOURCE_COMMIT=c3d8665bfd38f3a106df879c2ebbe761b394be33
+TIMESTAMP_UTC=2026-12-25T18:05:53Z
+SOURCE_COMMIT=c4931d392a9ed7e388165e904dddc72a73c93143
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-INT-03B-R1
-DATE_UTC=2026-12-25T18:03:18Z
-SOURCE_INTEGRITY=PASS
-LAUNCHER_INTEGRITY=PASS
-JSON_VALIDATION=PASS
-SSE_REFERENCES=2
-SSE_DONE_REFERENCES=1
-TOOL_CALLS_REFERENCES=38
-TOOL_CHOICE_REFERENCES=34
-FINISH_REASON_REFERENCES=13
-PARALLEL_TOOLS_REFERENCES=4
-STREAM_OPTIONS_REFERENCES=1
-BUDGET_LIMIT_REFERENCES=1
-TEST_STREAM_REFERENCES=165
-TEST_TOOLS_REFERENCES=26
-TEST_REASONING_REFERENCES=22
-CHOICE_AUTO_REFERENCES=6
-CHOICE_REQUIRED_REFERENCES=0
-CHOICE_NONE_REFERENCES=0
-api_execution.py_FUNCTIONS=12
-supervisor.py_FUNCTIONS=8
-STATIC_INVENTORY=PASS
-NVIDIA GeForce RTX 5060 Laptop GPU, 8151 MiB, 2 MiB, 39
-EXCLUSIVE_GATE=PASS
-API_TEST_PLAN_INVENTORY=PASS
-SSE_QUALIFIED=0
-TOOL_CALLING_QUALIFIED=0
+STEP_ID=KUZ-TENSA-INT-03C-04
+FUNCTION=verify_session
+def verify_session(session):
+    session = session.resolve(strict=True)
+    assert session.parent == BASE / '[REDACTED]'
+    assert session.name.startswith('[REDACTED]')
+    assert session.is_dir()
+    assert session.stat().st_uid == 0
+    assert session.stat().st_mode & 63 == 0
+    auth = session / '[REDACTED]'
+    assert auth.is_file()
+    assert not auth.is_symlink()
+    assert auth.stat().st_uid == 0
+    assert auth.stat().st_mode & 63 == 0
+    assert auth.read_text().strip() == AUTHORIZATION
+    return session
+FUNCTION=controlled_stop_requested
+def controlled_stop_requested(session):
+    marker = session / '[REDACTED]'
+    if not marker.is_file() or marker.is_symlink():
+        return False
+    info = marker.stat()
+    return info.st_uid == 0 and info.st_mode & 63 == 0 and (marker.read_text().strip() == '[REDACTED]')
+FUNCTION=execute
+def execute(session):
+    assert os.geteuid() == 0
+    verify_context()
+    session = verify_session(session)
+    config, policy, command = load_configuration()
+    with LOCK.open('[REDACTED]') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        exclusive_gate()
+        port_gate()
+        supervisor = Supervisor(policy, session)
+        assert supervisor.start_gate(supervisor.read_metrics()) == '[REDACTED]'
+        profile = session / '[REDACTED]'
+        assert not profile.exists()
+        shutil.copy2(config['[REDACTED]'], profile)
+        assert digest(profile) == PROFILE_SHA
+        cache = session / '[REDACTED]'
+        cache.mkdir(mode=448, exist_ok=False)
+        os.environ['[REDACTED]'] = '[REDACTED]'
+        os.environ['[REDACTED]'] = '[REDACTED]'
+        os.environ['[REDACTED]'] = str(cache)
+        os.environ['[REDACTED]'] = '[REDACTED]'
+        os.environ.pop('[REDACTED]', None)
+        os.environ.pop('[REDACTED]', None)
+        command = [str(profile) if value == '[REDACTED]' else value for value in command]
+
+        def guarded_metrics():
+            exclusive_gate()
+            return supervisor.read_metrics()
+        result = supervisor.run(command, session / '[REDACTED]', restore=lambda: None, metrics_reader=guarded_metrics, timeout_seconds=600, enforce_start_gate=True, stdout_path=session / '[REDACTED]', stderr_path=session / '[REDACTED]')
+        with (session / '[REDACTED]').open('[REDACTED]') as stream:
+            json.dump(result, stream, indent=2)
+        assert result['[REDACTED]'] is True
+        exclusive_gate()
+        port_gate()
+        assert digest(config['[REDACTED]']) == PROFILE_SHA
+        accepted = shutdown_accepted(result, controlled_stop_requested(session))
+        with (session / '[REDACTED]').open('[REDACTED]') as stream:
+            json.dump({'[REDACTED]': accepted, '[REDACTED]': result['[REDACTED]'], '[REDACTED]': result['[REDACTED]'], '[REDACTED]': result['[REDACTED]']}, stream, indent=2)
+        if not accepted:
+            raise SystemExit(1)
+FUNCTION=main
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('[REDACTED]', choices=['[REDACTED]', '[REDACTED]', '[REDACTED]', '[REDACTED]'])
+    parser.add_argument('[REDACTED]', type=Path)
+    args = parser.parse_args()
+    assert os.geteuid() == 0
+    if args.action == '[REDACTED]':
+        exclusive_gate()
+        port_gate()
+        print('[REDACTED]')
+        return
+    config, policy, command = load_configuration()
+    if args.action == '[REDACTED]':
+        print(json.dumps(command, indent=2))
+    elif args.action == '[REDACTED]':
+        exclusive_gate()
+        port_gate()
+        print('[REDACTED]')
+    elif args.action == '[REDACTED]':
+        assert args.session is not None
+        execute(args.session)
+SESSION_STRUCTURE=PASS
 ENGINE_MODIFIED=0
+EXTENSA_START_REQUESTED=0
 TRAINING_STARTED=0
 V87_STARTED=0
-EXTENSA_START_REQUESTED=0
-LLAMA_CPP_START_REQUESTED=0
-EXIT_CODE=0
 STEP_STATUS=PASS
-NEXT_ACTION=KUZ-TENSA-INT-03C-LIVE-API-QUALIFICATION
