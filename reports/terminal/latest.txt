@@ -1,167 +1,101 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T19:38:55Z
-SOURCE_COMMIT=c917bd29afc5ccc9af0a83647c1fcd8dfb1e724f
+TIMESTAMP_UTC=2026-12-25T19:40:59Z
+SOURCE_COMMIT=13e2a873121755b66b8f5858eed68e58c095de10
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-INT-12A-FINAL-INVENTORY
-=== RUNTIME ===
-EXTENSA_ACTIVE=PASS
-EXTENSA_ENABLED=PASS
-LLAMA_CPP_INACTIVE=PASS
-LLAMA_CPP_DISABLED=PASS
-kuz-tensa.service=active/enabled
-kuzai-agents.service=active/enabled
-kuzai-git-rag.service=active/enabled
-apache2.service=active/enabled
-kuzai-monitor-export.timer=active/enabled
-mini-kuzai-dev-flow.timer=active/enabled
-mini-kuzai-youtube-final.timer=active/enabled
-MODEL_IDENTITY=PASS
-CUDA_HEALTHY=PASS
-DFLASH2_ENABLED=PASS
-CONTEXT=16384
-CHAT_HTTP_STATUS=PASS
-MONITOR_HTTP_STATUS=PASS
-=== HARDWARE ===
-NVIDIA GeForce RTX 5060 Laptop GPU, 8151 MiB, 7648 MiB, 39
-total       utilisé      libre     partagé tamp/cache   disponible
-Mem:           31776       22024        1499         308        9011        9752
-Échange:        8191           0        8191
-=== GIT INVENTORY ===
-
-REPOSITORY=KUZ-TENSA
-DIRECTORY=PASS
-GIT_ROOT=PASS
-MAIN_BRANCH=PASS
-LOCAL_HEAD=c917bd29afc5ccc9af0a83647c1fcd8dfb1e724f
-REMOTE_HEAD=c917bd29afc5ccc9af0a83647c1fcd8dfb1e724f
-TRACKED_REMOTE_HEAD=c917bd29afc5ccc9af0a83647c1fcd8dfb1e724f
+STEP_ID=KUZ-TENSA-INT-12B-RECONCILIATION
+=== CHAT DIFFERENCES ===
+FILE=app/config.php
+{"operation": "replace", "source_lines": [24, 24], "runtime_lines": [24, 24], "categories": ["OTHER"]}
+FILE=public/assets/js/app.js
+{"operation": "insert", "source_lines": [780, 779], "runtime_lines": [780, 780], "categories": ["CACHE"]}
+{"operation": "replace", "source_lines": [791, 791], "runtime_lines": [792, 792], "categories": ["MODEL", "STATUS"]}
+=== DEPLOYMENT REFERENCES ===
+FILE_PRESENT=PASS
+FILE=tools/monitor_layout.py
+{"line": 56, "references": ["LEGACY_PORT"], "nearby_operations": ["curl"]}
+FILE_PRESENT=PASS
+FILE=tools/install_monitor.sh
+{"line": 20, "references": ["LEGACY_SERVICE"], "nearby_operations": ["systemctl", "is-active"]}
+{"line": 28, "references": ["MONITOR_COLLECTOR"], "nearby_operations": ["render"]}
+{"line": 29, "references": ["MONITOR_COLLECTOR"], "nearby_operations": ["render"]}
+{"line": 31, "references": ["MONITOR_COLLECTOR"], "nearby_operations": ["render"]}
+{"line": 33, "references": ["MONITOR_LAYOUT"], "nearby_operations": ["render"]}
+{"line": 34, "references": ["MONITOR_COLLECTOR", "MONITOR_LAYOUT"], "nearby_operations": ["render"]}
+{"line": 43, "references": ["MONITOR_COLLECTOR"], "nearby_operations": ["systemctl", "stop", "disable"]}
+{"line": 61, "references": ["MONITOR_COLLECTOR"], "nearby_operations": ["systemctl", "enable", "is-active"]}
+{"line": 67, "references": ["LEGACY_SERVICE"], "nearby_operations": ["systemctl", "enable", "is-active", "require"]}
+FILE_PRESENT=PASS
+FILE=tools/install_agent_runtime.py
+{"line": 77, "references": ["LEGACY_SERVICE"], "nearby_operations": ["systemctl", "is-active", "require"]}
+FILE_PRESENT=PASS
+FILE=tools/runtime_maintenance.py
+{"line": 160, "references": ["LEGACY_SERVICE"], "nearby_operations": ["systemctl", "require"]}
+{"line": 171, "references": ["LEGACY_SERVICE"], "nearby_operations": ["systemctl", "require"]}
+=== MONITOR GRAPH ===
+MONITOR_LABEL=decode/s;COUNT=1
+MONITOR_LABEL=processed tok/s;COUNT=0
+MONITOR_LABEL=Observed processed tokens/s;COUNT=1
+MONITOR_LABEL=native_metrics;COUNT=2
+MONITOR_LABEL=liveHistory;COUNT=3
+=== EXTERNAL MIRROR ===
+TIMESHIFT_MOUNT=PASS
+MIRROR_ROOT=PASS
+GYTPOUL_PRESENT=PASS
+UPDATE_KUZAI_PRESENT=PASS
+MIRROR_REPOSITORY=KUZAI-AGENTS
+HEAD=f702d6025eb6124354e70514b381988c7ff5fa9d
 ## main...origin/main
-AHEAD=0
-BEHIND=0
-DIFF_CHECK=PASS
-DOCUMENTATION=["README.md", "GOGIT.md", "INFERENCE-ARCHITECTURE.md", "docs/BENCHMARKS.md", "docs/QUALIFICATION.md", "docs/ROADMAP.md", "docs/RESUME.md"]
-
-REPOSITORY=KUZAI-CHAT
-DIRECTORY=PASS
-GIT_ROOT=PASS
-MAIN_BRANCH=PASS
-LOCAL_HEAD=218f513d78f4b3d04d91ccdb37cdadbb3c486600
-REMOTE_HEAD=218f513d78f4b3d04d91ccdb37cdadbb3c486600
-TRACKED_REMOTE_HEAD=218f513d78f4b3d04d91ccdb37cdadbb3c486600
-## main...origin/main
- M app/config.php
- M public/api/chat.php
- M public/assets/css/style.css
- M public/assets/js/app.js
- M public/index.php
-?? public/api/generation-metrics.php
-AHEAD=0
-BEHIND=0
-DIFF_CHECK=PASS
-app/config.php              |  10 +-
- public/api/chat.php         |  39 +++-
- public/assets/css/style.css | 477 ++++++++++++++++++++++++++++++++++++++++++++
- public/assets/js/app.js     | 139 +++++++++++++
- public/index.php            |  14 +-
- 5 files changed, 668 insertions(+), 11 deletions(-)
-DOCUMENTATION=["README.md", "INFERENCE-ARCHITECTURE.md"]
-
-REPOSITORY=KUZAI-AGENTS
-DIRECTORY=PASS
-GIT_ROOT=PASS
-MAIN_BRANCH=PASS
-LOCAL_HEAD=451ce22f42d13ec5a3b4b783f24128ca618e0251
 REMOTE_HEAD=451ce22f42d13ec5a3b4b783f24128ca618e0251
-TRACKED_REMOTE_HEAD=451ce22f42d13ec5a3b4b783f24128ca618e0251
+MIRROR_REPOSITORY=KUZAI-CHAT
+HEAD=1165f7f6ce8748034a61f78b4ed621b0266e01ca
 ## main...origin/main
- M config/kuzai-agents.service
- M core/agent_engine.py
- M core/agent_stream.py
-AHEAD=0
-BEHIND=0
-DIFF_CHECK=PASS
-config/kuzai-agents.service | 2 +-
- core/agent_engine.py        | 4 ++--
- core/agent_stream.py        | 2 +-
- 3 files changed, 4 insertions(+), 4 deletions(-)
-DOCUMENTATION=["README.md", "INFERENCE-ARCHITECTURE.md"]
-
-REPOSITORY=KUZAI-TRAIN
-DIRECTORY=PASS
-GIT_ROOT=PASS
-MAIN_BRANCH=PASS
-LOCAL_HEAD=e4f222dad5248a61f887f13e29e03c88c8633035
-REMOTE_HEAD=e4f222dad5248a61f887f13e29e03c88c8633035
-TRACKED_REMOTE_HEAD=e4f222dad5248a61f887f13e29e03c88c8633035
+REMOTE_HEAD=218f513d78f4b3d04d91ccdb37cdadbb3c486600
+MIRROR_REPOSITORY=KUZAI-MONITOR
+HEAD=9e405ccdaf1b8c71ee429e4047053fa5db8f93cc
 ## main...origin/main
-AHEAD=0
-BEHIND=0
-DIFF_CHECK=PASS
-DOCUMENTATION=["README.md", "INFERENCE-ARCHITECTURE.md"]
-
-REPOSITORY=MINI-KUZAI
-DIRECTORY=PASS
-GIT_ROOT=PASS
-MAIN_BRANCH=PASS
-LOCAL_HEAD=29cd57635f6f9601ed67125503131a8346dfb47c
-REMOTE_HEAD=29cd57635f6f9601ed67125503131a8346dfb47c
-TRACKED_REMOTE_HEAD=29cd57635f6f9601ed67125503131a8346dfb47c
-## main...origin/main
-AHEAD=0
-BEHIND=0
-DIFF_CHECK=PASS
-DOCUMENTATION=["README.md", "INFERENCE-ARCHITECTURE.md"]
-
-REPOSITORY=KUZAI-MONITOR
-DIRECTORY=PASS
-GIT_ROOT=PASS
-MAIN_BRANCH=PASS
-LOCAL_HEAD=9e405ccdaf1b8c71ee429e4047053fa5db8f93cc
 REMOTE_HEAD=9e405ccdaf1b8c71ee429e4047053fa5db8f93cc
-TRACKED_REMOTE_HEAD=9e405ccdaf1b8c71ee429e4047053fa5db8f93cc
+MIRROR_REPOSITORY=KUZAI-TRAIN
+HEAD=71d572b8d5256187e9f46fce17b05f6f017ba77f
 ## main...origin/main
- M app/llm_metrics.php
- M index.php
-AHEAD=0
-BEHIND=0
-DIFF_CHECK=PASS
-app/llm_metrics.php | 191 ++++++++++++++++++++++++++++++++++++++++++----------
- index.php           |  73 ++++++++++++++------
- 2 files changed, 208 insertions(+), 56 deletions(-)
-DOCUMENTATION=["README.md"]
-=== CHAT SOURCE/RUNTIME ===
-app/config.php=DIFFERENT
-public/index.php=MATCH
-public/api/chat.php=MATCH
-public/api/status.php=MATCH
-public/api/generation-metrics.php=MATCH
-public/assets/js/app.js=DIFFERENT
-public/assets/css/style.css=MATCH
-CHAT_SOURCE_RUNTIME_DIFFERENCES=2
-=== AGENTS SOURCE/RUNTIME ===
-core/agent_engine.py=MATCH
-core/agent_stream.py=MATCH
-=== DEPLOYMENT LEGACY REFERENCES ===
-tools/monitor_layout.py={"LEGACY_PORT": 1, "LEGACY_SERVICE": 0, "LEGACY_MODEL": 0, "EXTENSA_PORT": 0, "EXTENSA_SERVICE": 0}
-tools/install_monitor.sh={"LEGACY_PORT": 0, "LEGACY_SERVICE": 2, "LEGACY_MODEL": 0, "EXTENSA_PORT": 0, "EXTENSA_SERVICE": 0}
-tools/install_agent_runtime.py={"LEGACY_PORT": 0, "LEGACY_SERVICE": 1, "LEGACY_MODEL": 0, "EXTENSA_PORT": 0, "EXTENSA_SERVICE": 0}
-tools/runtime_maintenance.py={"LEGACY_PORT": 0, "LEGACY_SERVICE": 2, "LEGACY_MODEL": 0, "EXTENSA_PORT": 0, "EXTENSA_SERVICE": 0}
-config/kuzai-agents.service={"LEGACY_PORT": 0, "LEGACY_SERVICE": 0, "LEGACY_MODEL": 0, "EXTENSA_PORT": 0, "EXTENSA_SERVICE": 1}
-=== SUMMARY ===
-REPOSITORIES=6
-DIRTY_REPOSITORIES=3
-DIVERGED_REPOSITORIES=0
-SYNC_PENDING_REPOSITORIES=3
-INVENTORY_STATUS=PASS
+REMOTE_HEAD=e4f222dad5248a61f887f13e29e03c88c8633035
+MIRROR_REPOSITORY=Mini-Kuzai
+HEAD=2b79077191e19c5d6d079c0367f73b87c10d44b1
+## main...origin/main
+REMOTE_HEAD=29cd57635f6f9601ed67125503131a8346dfb47c
+PROJECT_MIRRORS_FOUND=5
+=== DOCUMENTATION INVENTORY ===
+REPOSITORY=KUZAI-CHAT
+{"file": "README.md", "lines": 653, "extensa_references": 1, "qwen4_references": 1, "legacy_references": 22}
+{"file": "INFERENCE-ARCHITECTURE.md", "lines": 131, "extensa_references": 3, "qwen4_references": 3, "legacy_references": 5}
+REPOSITORY=KUZAI-AGENTS
+{"file": "README.md", "lines": 298, "extensa_references": 1, "qwen4_references": 1, "legacy_references": 7}
+{"file": "INFERENCE-ARCHITECTURE.md", "lines": 131, "extensa_references": 3, "qwen4_references": 3, "legacy_references": 5}
+REPOSITORY=KUZAI-MONITOR
+{"file": "README.md", "lines": 71, "extensa_references": 0, "qwen4_references": 0, "legacy_references": 3}
+REPOSITORY=KUZ-TENSA
+{"file": "README.md", "lines": 253, "extensa_references": 9, "qwen4_references": 7, "legacy_references": 5}
+{"file": "INFERENCE-ARCHITECTURE.md", "lines": 131, "extensa_references": 3, "qwen4_references": 3, "legacy_references": 5}
+{"file": "docs/QUALIFICATION.md", "lines": 300, "extensa_references": 3, "qwen4_references": 0, "legacy_references": 2}
+{"file": "docs/BENCHMARKS.md", "lines": 268, "extensa_references": 2, "qwen4_references": 1, "legacy_references": 2}
+{"file": "docs/ROADMAP.md", "lines": 61, "extensa_references": 0, "qwen4_references": 0, "legacy_references": 0}
+{"file": "docs/RESUME.md", "lines": 285, "extensa_references": 5, "qwen4_references": 1, "legacy_references": 1}
+REPOSITORY=KUZAI-TRAIN
+{"file": "README.md", "lines": 195, "extensa_references": 1, "qwen4_references": 1, "legacy_references": 0}
+{"file": "INFERENCE-ARCHITECTURE.md", "lines": 131, "extensa_references": 3, "qwen4_references": 3, "legacy_references": 5}
+REPOSITORY=Mini-Kuzai
+{"file": "README.md", "lines": 342, "extensa_references": 1, "qwen4_references": 1, "legacy_references": 0}
+{"file": "INFERENCE-ARCHITECTURE.md", "lines": 131, "extensa_references": 3, "qwen4_references": 3, "legacy_references": 5}
+RECONCILIATION_INVENTORY=PASS
 APPLICATION_MODIFIED=0
 APPLICATION_COMMIT_REQUESTED=0
 APPLICATION_PUSH_REQUESTED=0
+MIRROR_PULL_REQUESTED=0
 EXTENSA_RESTART_REQUESTED=0
 TRAINING_STARTED=0
 BLIND_ACCESS=0
 V87_STARTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=FINAL_DOCUMENTATION_AND_GIT_RECONCILIATION
+NEXT_ACTION=CONSOLIDATED_CLEANUP_AND_DOCUMENTATION
