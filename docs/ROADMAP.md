@@ -8,8 +8,11 @@
 |---|---|---|
 | 07A | Controlled DFlash2 comparison | CLOSED WITH RESERVATIONS |
 | 07B | INT8 versus INT4 qualification | CLOSED WITH RESERVATIONS |
-| 07C | Context scaling through 64K | OPERATIONALLY COMPLETE |
-| 07C extension | Experimental 128K qualification | PROPOSED |
+| 07C | Context scaling through 128K | OPERATIONALLY COMPLETE |
+| 07C-08A | 128K launcher qualification | PASS |
+| 07C-08B | Real 128K inference | PASS |
+| 07C-08C | Context scaling analysis | PASS |
+| 07C-08D | Final documentation | CONSOLIDATED |
 | 07D-E | Cold/warm cache and KV telemetry | PROPOSED |
 | 08A-B | Isolated REST API, SSE and tool calling | PLANNED |
 | 08 extension | Extended semantic qualification | PROPOSED |
@@ -17,15 +20,14 @@
 | 10 | Final experimental report | PLANNED |
 | 11 | Integration decision | LOCKED |
 
-The prepared 128K corpus contains 130048 input tokens,
-with configured context 131072 and generation limit 512.
+Next technical priority: qualify memory instrumentation
+and distinguish VRAM, host RAM and NVMe KV placement.
 
-Explicit authorization is required before execution.
 INT8 remains the reference KV mode.
 
-No automatic NVMe spill experiment, permanent service,
-training, Mini-Kuzai V87 launch or production integration
-is authorized.
+No context beyond 128K, intentional NVMe spill experiment,
+permanent service, training, Mini-Kuzai V87 launch or
+production integration is authorized.
 
 <!-- KUZ-TENSA-07C-FINAL-END -->
 
@@ -45,7 +47,7 @@ Next:
 - 07C-05: 64K benchmark PASS in GPU-exclusive mode.
 - 07C-06: consolidated context scaling analysis complete.
 - 07C-07: consolidated documentation checkpoint.
-- 128K: corpus prepared, execution not authorized.
+- 128K: execution and analysis PASS; scientific qualification PARTIAL.
 - 07D-E: cold/warm cache and telemetry
 - 08A-B: isolated REST API, SSE and tool calling
 - 09: stability and restoration

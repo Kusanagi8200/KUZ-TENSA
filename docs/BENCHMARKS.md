@@ -2,7 +2,7 @@
 
 <!-- KUZ-TENSA-07C-FINAL-START -->
 
-## STEP 07C - Consolidated context scaling results
+## STEP 07C - Consolidated context scaling through 128K
 
 Date: 2026-12-25.
 
@@ -21,45 +21,54 @@ Controlled parameters:
 - Telemetry target interval: 500 ms.
 
 The 16K runs temporarily stopped and restored llama.cpp.
-The 32K and 64K runs used GPU-exclusive mode.
+The 32K, 64K and 128K runs used GPU-exclusive mode.
 
 ### Measured results
 
-| Metric | A | B | C | D |
-|---|---:|---:|---:|---:|
-| Configured context | 16384 | 16384 | 32768 | 65536 |
-| Actual input tokens | 4096 | 15360 | 31744 | 64512 |
-| Generated tokens | 512 | 512 | 512 | 512 |
-| Prefill tokens/s | 1998.1 | 3644.8 | 3706.3 | 2277.6 |
-| Decode tokens/s | 125.28 | 127.79 | 118.63 | 105.10 |
-| Prefill seconds | 2.05 | 4.21 | 8.56 | 28.32 |
-| Decode seconds | 4.087 | 4.006 | 4.316 | 4.872 |
-| Peak VRAM MiB | 7646 | 7646 | 7646 | 7648 |
-| Mean VRAM MiB | 4795.38 | 4876.94 | 5433.95 | 6392.95 |
-| Minimum available RAM MiB | 10261.48 | 10034.78 | 10136.59 | 10134.54 |
-| Peak GPU temperature C | 48 | 52 | 51 | 54 |
-| DFlash2 acceptance percent | 53.9 | 57.2 | 55.7 | 58.2 |
-| Final answer markers | 3/3 | 3/3 | 3/3 | 3/3 |
-| Operational result | PASS | PASS | PASS | PASS |
+| Metric | A | B | C | D | E |
+|---|---:|---:|---:|---:|---:|
+| Configured context | 16384 | 16384 | 32768 | 65536 | 131072 |
+| Actual input tokens | 4096 | 15360 | 31744 | 64512 | 130048 |
+| Generated tokens | 512 | 512 | 512 | 512 | 512 |
+| Prefill tokens/s | 1998.1 | 3644.8 | 3706.3 | 2277.6 | 947.0 |
+| Decode tokens/s | 125.28 | 127.79 | 118.63 | 105.10 | 91.19 |
+| Prefill seconds | 2.05 | 4.21 | 8.56 | 28.32 | 137.33 |
+| Decode seconds | 4.087 | 4.006 | 4.316 | 4.872 | 5.615 |
+| Peak VRAM MiB | 7646 | 7646 | 7646 | 7648 | 7648 |
+| Mean VRAM MiB | 4795.38 | 4876.94 | 5433.95 | 6392.95 | 7286.91 |
+| Minimum available RAM MiB | 10261.48 | 10034.78 | 10136.59 | 10134.54 | 10130.67 |
+| Peak GPU temperature C | 48 | 52 | 51 | 54 | 58 |
+| DFlash2 acceptance percent | 53.9 | 57.2 | 55.7 | 58.2 | 57.4 |
+| Final answer markers | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| Operational result | PASS | PASS | PASS | PASS | PASS |
 
 ### Scaling analysis
 
-Total actual input: 115712 tokens.
-Total generated output: 2048 tokens.
+Total actual input: 245760 tokens.
+Total generated output: 2560 tokens.
 
-Between 32K and 64K:
+Between 64K and 128K:
 
-- Input volume increased by 103.23 percent.
-- Prefill throughput decreased by 38.55 percent.
-- Decode throughput decreased by 11.41 percent.
-- Peak VRAM increased by 2 MiB.
-- DFlash2 acceptance increased by 2.5 percentage points.
+- Input volume increased by 101.5873 percent.
+- Prefill duration increased by 384.9223 percent.
+- Prefill throughput decreased by 58.4211 percent.
+- Decode throughput decreased by 13.2350 percent.
+- Peak VRAM remained unchanged.
+- Mean VRAM increased by 13.9835 percent.
+- Minimum available RAM decreased by 0.0382 percent.
 
-The 64K run recovered all three contextual markers.
+Both runs reported 3274 of 10240 expert cache slots.
+Dense loading remained at 1.21 seconds.
+DFlash2 occupied 153.2 MiB in both runs.
+
+The 128K run completed with 279 telemetry samples.
+All sampled safety thresholds passed.
 GPU memory returned to 2 MiB after execution.
 
-No explicit KV host spill diagnostic was captured.
-The underlying cause of the prefill slowdown remains unqualified.
+Prefill is the dominant measured inference duration at 128K.
+Its underlying scaling mechanism remains unqualified.
+
+No explicit host KV spill diagnostic was captured.
 
 
 ### Scientific limitations
@@ -73,7 +82,7 @@ The underlying cause of the prefill slowdown remains unqualified.
 - NVMe KV spill was disabled.
 - Global memory telemetry does not establish KV placement.
 - Continuous power, PCIe traffic and NVMe I/O were not measured.
-- 128K remains untested and unauthorized.
+- Contexts beyond 128K remain untested and unauthorized.
 
 Operational qualification: PASS.
 Scientific qualification: PARTIAL.

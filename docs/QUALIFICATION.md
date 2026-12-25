@@ -2,7 +2,7 @@
 
 <!-- KUZ-TENSA-07C-FINAL-START -->
 
-## STEP 07C - Final operational qualification
+## STEP 07C - Final operational qualification through 128K
 
 | Qualification item | Status |
 |---|---|
@@ -10,19 +10,22 @@
 | Exact token corpus construction | PASS |
 | CPU supervisor qualification | PASS |
 | Exclusive launcher qualification, 19/19 | PASS |
+| Targeted 128K launcher qualification | PASS |
 | Real 16K inference | PASS |
 | Real 32K inference | PASS |
 | Real 64K inference | PASS |
+| Real 128K inference | PASS |
 | Runtime INT8 confirmation | PASS |
 | Runtime DFlash2 confirmation | PASS |
-| Contextual marker recovery, 12/12 | PASS |
+| Contextual marker recovery, 15/15 | PASS |
+| 128K telemetry integrity | PASS |
 | Temporary systemd unit cleanup | PASS |
 | GPU resource release | PASS |
 | Semantic accuracy | PARTIAL |
 | Statistical reproducibility | NOT QUALIFIED |
 | Explicit host KV spill | NOT DEMONSTRATED |
 | NVMe KV spill | NOT TESTED |
-| 128K inference | NOT TESTED |
+| Contexts beyond 128K | NOT TESTED |
 
 ### Safety policy
 
@@ -46,7 +49,7 @@
 - NVMe KV spill was disabled.
 - Global memory telemetry does not establish KV placement.
 - Continuous power, PCIe traffic and NVMe I/O were not measured.
-- 128K remains untested and unauthorized.
+- Contexts beyond 128K remain untested and unauthorized.
 
 Operational qualification: PASS.
 Scientific qualification: PARTIAL.

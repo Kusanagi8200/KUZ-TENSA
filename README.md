@@ -11,28 +11,31 @@ Experimental local MoE inference laboratory within THE KUZ NETWORK. Evaluates Ex
 
 ## Latest validated context capacity (2026-12-25)
 
-KUZ-TENSA completed controlled inference tests at 16K, 32K
-and 64K configured context sizes on an NVIDIA GeForce RTX
-5060 Laptop GPU with 8151 MiB physical VRAM.
+KUZ-TENSA completed controlled inference tests at 16K, 32K,
+64K and 128K configured context sizes on an NVIDIA GeForce
+RTX 5060 Laptop GPU with 8151 MiB physical VRAM.
 
 Runtime: Extensa v0.8.2.
 Model: Qwen4-35B-A3B-NVFP4.
 Main KV cache: INT8.
 Speculative decoding: DFlash2.
 
-| Metric | 64K result |
+| Metric | 128K result |
 |---|---:|
-| Actual input tokens | 64512 |
+| Configured context | 131072 |
+| Actual input tokens | 130048 |
 | Generated tokens | 512 |
-| Prefill tokens/s | 2277.6 |
-| Decode tokens/s | 105.10 |
+| Prefill tokens/s | 947.0 |
+| Decode tokens/s | 91.19 |
+| Prefill seconds | 137.33 |
 | Peak VRAM MiB | 7648 |
-| Peak GPU temperature C | 54 |
-| Minimum available RAM MiB | 10134.54 |
+| Peak GPU temperature C | 58 |
+| Minimum available RAM MiB | 10130.67 |
 | Final answer markers | 3/3 |
 
-Four context benchmarks completed successfully.
-All twelve requested contextual markers were recovered.
+Five context benchmarks completed successfully.
+Total actual input: 245760 tokens.
+All fifteen requested contextual markers were recovered.
 
 The GPU-exclusive experimental policy remains active.
 The llama.cpp service is stopped and disabled.
