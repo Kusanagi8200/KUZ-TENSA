@@ -1,107 +1,97 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T18:38:03Z
-SOURCE_COMMIT=fe766cfebf7192ce8d59c0be08caf5d252102952
+TIMESTAMP_UTC=2026-12-25T18:39:12Z
+SOURCE_COMMIT=805311611358aedbd0c8b0bf9093c9113b5a6705
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-INT-04-05D
-=== REFERENCE ===
-ARTIFACT=result.json
-PROCESS_GROUP_GONE=True
-RESTORE_CALLED=True
-RETURNCODE=0
-SAMPLES=25
-REASON=ABORT_SIGNAL
-ARTIFACT=shutdown-status.json
-ACCEPTED=True
-PROCESS_GROUP_GONE=True
-RETURNCODE=0
-REASON=ABORT_SIGNAL
-CONTROLLED_STOP_MARKER_PRESENT=1
-LOG=stdout.txt
-ERROR_COUNT=0
-EXCEPTION_COUNT=0
-TRACEBACK_COUNT=0
-TIMEOUT_COUNT=0
-SIGNAL_COUNT=0
-TERMINATED_COUNT=0
-SHUTDOWN_COUNT=0
-ABORT_COUNT=0
-SIGTERM_COUNT=0
-SIGKILL_COUNT=0
-LOG=stderr.txt
-ERROR_COUNT=0
-EXCEPTION_COUNT=0
-TRACEBACK_COUNT=0
-TIMEOUT_COUNT=0
-SIGNAL_COUNT=0
-TERMINATED_COUNT=0
-SHUTDOWN_COUNT=0
-ABORT_COUNT=0
-SIGTERM_COUNT=0
-SIGKILL_COUNT=0
-TELEMETRY_RECORDS=25
-=== EXTENDED ===
-ARTIFACT=result.json
-PROCESS_GROUP_GONE=True
-RESTORE_CALLED=True
-RETURNCODE=0
-SAMPLES=1178
-REASON=ABORT_TELEMETRY
-ARTIFACT=shutdown-status.json
-ACCEPTED=False
-PROCESS_GROUP_GONE=True
-RETURNCODE=0
-REASON=ABORT_TELEMETRY
-CONTROLLED_STOP_MARKER_PRESENT=1
-LOG=stdout.txt
-ERROR_COUNT=0
-EXCEPTION_COUNT=0
-TRACEBACK_COUNT=0
-TIMEOUT_COUNT=0
-SIGNAL_COUNT=0
-TERMINATED_COUNT=0
-SHUTDOWN_COUNT=0
-ABORT_COUNT=0
-SIGTERM_COUNT=0
-SIGKILL_COUNT=0
-LOG=stderr.txt
-ERROR_COUNT=0
-EXCEPTION_COUNT=0
-TRACEBACK_COUNT=0
-TIMEOUT_COUNT=0
-SIGNAL_COUNT=0
-TERMINATED_COUNT=0
-SHUTDOWN_COUNT=0
-ABORT_COUNT=0
-SIGTERM_COUNT=0
-SIGKILL_COUNT=0
-TELEMETRY_RECORDS=1178
-=== SHUTDOWN ACCEPTANCE CONTRACT ===
-def shutdown_accepted(result, controlled_stop):
-    if result.get('process_group_gone') is not True:
-        return False
-    reason = result.get('reason')
-    code = result.get('returncode')
-    if reason == 'COMPLETED' and code == 0:
-        return True
-    return controlled_stop is True and reason == 'ABORT_SIGNAL' and (code in (-15, 0))
-SHUTDOWN_DIAGNOSTIC=PASS
-=== FINAL RUNTIME STATE ===
+STEP_ID=KUZ-TENSA-INT-04-05E
+=== TELEMETRY_REFERENCE ===
+RECORDS=25
+TAIL_RECORD_1={"elapsed_seconds": 9.62689902800048, "metrics": {"disk_free_gib": 785.1239356994629, "gpu_temp_c": 43, "gpu_total_mib": 8151, "gpu_used_mib": 7644, "ram_available_mib": 11183.51953125}, "timestamp_ns": 1798222487984519047, "verdict": "CONTINUE"}
+TAIL_RECORD_2={"elapsed_seconds": 10.179191375998926, "metrics": {"disk_free_gib": 785.1239356994629, "gpu_temp_c": 45, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 11095.17578125}, "timestamp_ns": 1798222488536811677, "verdict": "CONTINUE"}
+TAIL_RECORD_3={"elapsed_seconds": 10.729288312999415, "metrics": {"disk_free_gib": 785.1239051818848, "gpu_temp_c": 46, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 11033.6953125}, "timestamp_ns": 1798222489086908426, "verdict": "CONTINUE"}
+TAIL_RECORD_4={"elapsed_seconds": 11.273524057000031, "metrics": {"disk_free_gib": 785.1239318847656, "gpu_temp_c": 44, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10923.73046875}, "timestamp_ns": 1798222489631144100, "verdict": "CONTINUE"}
+TAIL_RECORD_5={"elapsed_seconds": 11.825696914998844, "metrics": {"disk_free_gib": 785.1239318847656, "gpu_temp_c": 46, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10849.609375}, "timestamp_ns": 1798222490183316879, "verdict": "CONTINUE"}
+TAIL_RECORD_6={"elapsed_seconds": 12.372833377998177, "metrics": {"disk_free_gib": 785.1239318847656, "gpu_temp_c": 46, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10745.21484375}, "timestamp_ns": 1798222490730453282, "verdict": "CONTINUE"}
+TAIL_RECORD_7={"elapsed_seconds": 12.929956449999736, "metrics": {"disk_free_gib": 785.1239318847656, "gpu_temp_c": 47, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10658.7421875}, "timestamp_ns": 1798222491287576472, "verdict": "CONTINUE"}
+TAIL_RECORD_8={"elapsed_seconds": 13.493843643998844, "metrics": {"disk_free_gib": 785.1239318847656, "gpu_temp_c": 47, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10583.04296875}, "timestamp_ns": 1798222491851462809, "verdict": "CONTINUE"}
+METRIC=metrics.disk_free_gib FIRST=785.1239471435547 LAST=785.1239318847656 MIN=785.1239051818848 MAX=785.1239471435547 MEDIAN=785.1239395141602
+METRIC=metrics.gpu_temp_c FIRST=40 LAST=47 MIN=40 MAX=47 MEDIAN=42
+METRIC=metrics.ram_available_mib FIRST=30190.1875 LAST=10583.04296875 MIN=9711.34375 MAX=30190.1875 MEDIAN=13311.23828125
+=== TELEMETRY_EXTENDED ===
+RECORDS=1178
+TAIL_RECORD_1={"elapsed_seconds": 666.6701574789986, "metrics": {"disk_free_gib": 785.1230926513672, "gpu_temp_c": 39, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10020.68359375}, "timestamp_ns": 1798223822945872611, "verdict": "CONTINUE"}
+TAIL_RECORD_2={"elapsed_seconds": 667.2374816419979, "metrics": {"disk_free_gib": 785.1230926513672, "gpu_temp_c": 39, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10022.078125}, "timestamp_ns": 1798223823513196879, "verdict": "CONTINUE"}
+TAIL_RECORD_3={"elapsed_seconds": 667.8107633089967, "metrics": {"disk_free_gib": 785.1230773925781, "gpu_temp_c": 39, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10017.84765625}, "timestamp_ns": 1798223824086478191, "verdict": "CONTINUE"}
+TAIL_RECORD_4={"elapsed_seconds": 668.3771021839966, "metrics": {"disk_free_gib": 785.1230926513672, "gpu_temp_c": 39, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10011.71484375}, "timestamp_ns": 1798223824652817312, "verdict": "CONTINUE"}
+TAIL_RECORD_5={"elapsed_seconds": 668.9469461469998, "metrics": {"disk_free_gib": 785.1230926513672, "gpu_temp_c": 39, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10009.6796875}, "timestamp_ns": 1798223825222661260, "verdict": "CONTINUE"}
+TAIL_RECORD_6={"elapsed_seconds": 669.5147551789996, "metrics": {"disk_free_gib": 785.1230926513672, "gpu_temp_c": 39, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10003.71484375}, "timestamp_ns": 1798223825790470608, "verdict": "CONTINUE"}
+TAIL_RECORD_7={"elapsed_seconds": 670.0796682719993, "metrics": {"disk_free_gib": 785.1230888366699, "gpu_temp_c": 39, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10011.71484375}, "timestamp_ns": 1798223826355383628, "verdict": "CONTINUE"}
+TAIL_RECORD_8={"elapsed_seconds": 670.6476480369965, "metrics": {"disk_free_gib": 785.1230850219727, "gpu_temp_c": 39, "gpu_total_mib": 8151, "gpu_used_mib": 7646, "ram_available_mib": 10019.74609375}, "timestamp_ns": 1798223826923363255, "verdict": "CONTINUE"}
+METRIC=metrics.disk_free_gib FIRST=785.12353515625 LAST=785.1230850219727 MIN=785.1230621337891 MAX=785.12353515625 MEDIAN=785.1233005523682
+METRIC=metrics.gpu_temp_c FIRST=40 LAST=39 MIN=38 MAX=46 MEDIAN=39.0
+METRIC=metrics.ram_available_mib FIRST=30191.890625 LAST=10019.74609375 MIN=9798.16015625 MAX=30191.890625 MEDIAN=10625.818359375
+=== SUPERVISOR_CONTROL_FLOW ===
+FUNCTION=request_stop
+FUNCTION=read_metrics
+FUNCTION=evaluate
+EXIT_REASON=ABORT_GPU_IDENTITY LINE=71
+EXIT_REASON=ABORT_INVALID_METRIC LINE=74
+EXIT_REASON=ABORT_GPU_TEMP LINE=77
+EXIT_REASON=ABORT_RAM LINE=80
+EXIT_REASON=ABORT_DISK LINE=83
+EXIT_REASON=ABORT_INVALID_METRIC LINE=65
+EXIT_REASON=ABORT_INVALID_METRIC LINE=68
+FUNCTION=terminate_group
+TRY_LINE=113
+EXCEPTION_HANDLER_LINE=115
+EXCEPTION_TYPE=ProcessLookupError
+TRY_LINE=129
+EXCEPTION_HANDLER_LINE=131
+EXCEPTION_TYPE=ProcessLookupError
+FUNCTION=run
+EXIT_REASON=ABORT_TELEMETRY LINE=188
+EXIT_REASON=ABORT_SIGNAL LINE=194
+EXIT_REASON=ABORT_SIGNAL LINE=225
+EXIT_REASON=ABORT_TIMEOUT LINE=229
+EXIT_REASON=ABORT_TELEMETRY LINE=250
+EXIT_REASON=COMPLETED LINE=261
+EXIT_REASON=ABORT_PROCESS_EXIT LINE=263
+TRY_LINE=176
+TRY_LINE=270
+TRY_LINE=178
+EXCEPTION_HANDLER_LINE=187
+EXCEPTION_TYPE=Exception
+EXCEPTION_EXIT_REASON=ABORT_TELEMETRY
+TRY_LINE=276
+TRY_LINE=232
+EXCEPTION_HANDLER_LINE=249
+EXCEPTION_TYPE=Exception
+EXCEPTION_EXIT_REASON=ABORT_TELEMETRY
+=== STOP_AND_TELEMETRY_ORDER ===
+CONDITION_LINE=193 EXPRESSION=self.stop_requested
+CONDITION_LINE=224 EXPRESSION=self.stop_requested
+CONDITION_LINE=228 EXPRESSION=time.monotonic() - started >= timeout_seconds
+TELEMETRY_CAUSAL_INVENTORY=PASS
+=== CURRENT RESOURCES ===
+               total       utilisé      libre     partagé tamp/cache   disponible
+Mem:           31776        1726       21835          17        8681       30050
+Échange:        8191           0        8191
+2, 40
+=== SYSTEMD RESULT ===
 MainPID=0
 Result=exit-code
-ExecMainCode=1
 ExecMainStatus=1
-LoadState=loaded
 ActiveState=failed
-2, 40
+=== FINAL GUARDS ===
 PORTS_FREE=PASS
-LLAMA_CPP_GUARD=PASS
 ENGINE_MODIFIED=0
+SUPERVISOR_MODIFIED=0
 APPLICATION_CONFIG_MODIFIED=0
 EXTENSA_START_REQUESTED=0
 TRAINING_STARTED=0
+BLIND_ACCESS=0
 V87_STARTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=RESOLVE_SHUTDOWN_ACCEPTANCE
+NEXT_ACTION=TELEMETRY_FAILURE_RESOLUTION
