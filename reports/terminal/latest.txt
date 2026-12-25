@@ -1,79 +1,299 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T14:52:17Z
-SOURCE_COMMIT=d8718bf76c1160cb857ae7517da5db6cfdbc8355
+TIMESTAMP_UTC=2026-12-25T14:53:33Z
+SOURCE_COMMIT=24dac3905f7fefdc2f66926e5bfe1d65aff79bc5
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-07B-02E-NUMPY-INSTALL
-=== PREFLIGHT ===
-VENV_ISOLATION=PASS
-No broken requirements found.
-{"status":"ok"}
-=== BACKUP ===
-BACKUP_PATH=/root/KUZ-TENSA-backups/20261225T145210Z-07B-02E-fZoAyK
-venv-before.tar.gz: Réussi
-packages-before.txt: Réussi
-BACKUP_INTEGRITY=PASS
-=== NUMPY WHEEL DOWNLOAD ===
-Collecting numpy==2.5.5
-  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
-Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 17.8 MB/s eta 0:00:00
-Saved /root/KUZ-TENSA-backups/20261225T145210Z-07B-02E-fZoAyK/wheels/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
-Successfully downloaded numpy
-numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl: Réussi
-WHEEL_INTEGRITY=PASS
-=== NUMPY INSTALLATION ===
-Looking in links: /root/KUZ-TENSA-backups/20261225T145210Z-07B-02E-fZoAyK/wheels
-Processing /root/KUZ-TENSA-backups/20261225T145210Z-07B-02E-fZoAyK/wheels/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
-Installing collected packages: numpy
-Successfully installed numpy-2.5.5
-=== NUMPY VALIDATION ===
-NUMPY_VERSION=2.5.5
-NUMPY_IMPORT=PASS
-NUMPY_COMPUTATION=PASS
-No broken requirements found.
-PIP_CHECK=PASS
-=== NUMERICAL EVALUATION CLI ===
-usage: eval_kld.py [-h] [--vocab VOCAB] [--format {auto,f32,text}]
-                   [--per-row-out PER_ROW_OUT] [--self-test]
-                   [gold] [candidate]
+STEP_ID=KUZ-TENSA-07B-02F-FINAL-PROTOCOL
+=== NUMERICAL EVALUATION SELFTEST ===
+PASS identical float32 rows, KL=0, top-1/top-5=100%, exit 0
+PASS analytic KL=0.000679114, exit 0
+PASS analytic KL=0.327586608, exit 1
+PASS p95=0.311241 max=0.327587 over two analytic rows, --per-row-out
+EVAL_KLD_SELFTEST=PASS
+=== LOGITS EXPORT IMPLEMENTATION ===
+src/main.cpp:118:        "  extensa dump-logits <model_dir> (--prompt TEXT | --prompt-file PATH | --prompt-ids-file PATH) --out FILE.f32\n"
+src/main.cpp:119:        "                      [--lora <lora_dir>] [--lora-scale F] [--ctx N] [--kv-mode auto|int8|int4] [--ple-cache-mb N] [--rows-from N]\n"
+src/main.cpp:135:        "  dump-logits --rows-from N still runs every token but writes only rows >= N (default 0).\n"
+src/main.cpp:213:        "--prefix-cache-dir", "--prefix-cache-disk-mib", "--kv-mode", "--json-schema", "--rows-from",
+src/main.cpp:673:    // direct_ple is still true here only for --direct-ple, dump-logits, or hosts outside the high-RAM auto policy,
+src/main.cpp:680:    // Opt-in fixed-order expert-cache promotions for repeatability A/B (dump-logits always enables it).
+src/main.cpp:962:        std::fprintf(stderr, "error: --rows-from %llu leaves no rows (prompt has %zu tokens)\n",
+src/main.cpp:1506:        } else if (a == "--rows-from" && i + 1 < argc) {
+src/main.cpp:1508:                std::fprintf(stderr, "invalid --rows-from (expected unsigned integer row index)\n");
+src/main.cpp:1643:    if (rows_from != 0 && cmd != "dump-logits") {
+src/main.cpp:1644:        std::fprintf(stderr, "error: --rows-from is only valid for dump-logits\n");
+src/main.cpp:1750:        cmd != "dump-logits" && cmd != "serve") {
+src/main.cpp:1765:        // High-RAM auto policy: buffered PLE reads. Never for inspect (no PLE I/O) or dump-logits (KLD gold stays on
+src/main.cpp:1767:        if (!ple_mode_explicit && cmd != "inspect" && cmd != "dump-logits" &&
+src/main.cpp:1794:        if (cmd == "dump-logits") {
+src/main.cpp:1796:                std::fprintf(stderr, "dump-logits requires (--prompt|--prompt-file|--prompt-ids-file) and --out FILE.f32\n");
+tools/eval_kld.py:2:"""Compare aligned dump-logits files (requires NumPy).
+=== MEMORY PLANNING ===
+    DenseNvfp4Policy pol{};
+    if (dense_bf16) return pol;
+    // Keep sm_61 Pascal (and unknown cc_major == 0 synthetic plans without explicit Blackwell) safe on Q6/MXFP8/FP8.
+    if (dev.cc_major > 0 && dev.cc_major < 7) return pol;
+    auto read_toggle = [](const char* env_name, bool def_val) -> bool {
+        if (const char* v = std::getenv(env_name); v != nullptr && v[0] != '\0') {
+            return std::atoi(v) != 0;
+        }
+        return def_val;
+    };
+    // Keep dense weights at >= 6-8 bits (Q6_32 / MXFP8 / FP8) by default so INT8 KV passes
+    // the v1.0.0 KLD <= 0.025 gate across dense and sparse positions (and INT4 KV passes the
+    // 3,321-row full-corpus mean). Opt-in NVFP4 dense packings remain available via env toggles.
+    pol.shared_nvfp4 = read_toggle("EXTENSA_SHARED_NVFP4", false);
+    pol.hc_nvfp4 = read_toggle("EXTENSA_HC_NVFP4", false);
+    pol.hc_up_nvfp4 = read_toggle("EXTENSA_HC_UP_NVFP4", false);
+    return pol;
+}
 
-Compare aligned dump-logits files (requires NumPy).
+MemoryPlan compute_memory_plan(const Qwen4Config& /*cfg*/,
+                               const DeviceInfo& dev,
+                               uint32_t ctx_tokens,
+                               bool fp8_dense,
+                               bool q4_kv,
+                               uint64_t headroom_mib) {
+    using S = Qwen4A3BShape;
+    MemoryPlan p;
+    p.ctx_tokens = ctx_tokens;
+    p.fp8_dense = fp8_dense;
+    p.q4_kv = q4_kv;
+    p.headroom_vram_bytes = headroom_mib << 20;
 
-python3 tools/eval_kld.py gold.f32 candidate.f32
-Use the same prompt IDs, vocabulary and row order. Extensa writes headerless
-native float32 rows. For whitespace text use .txt or --format text, one row
-per line. Top-k is the percentage of gold winners in the candidate's top k.
-p95 (linear interpolation) and max are per-row KL tails; --per-row-out PATH
-also writes one row KL per line.
+    const DenseNvfp4Policy nvfp4 = resolve_dense_nvfp4_policy(dev, /*dense_bf16=*/!fp8_dense);
+    p.nvfp4_policy = nvfp4;
 
-positional arguments:
-  gold
-  candidate
+    // Exact dense weight bytes:
+    //   - GDN (30L), PLE & lm_head: ALWAYS Q6_32 (25/32 B/w = 0.78125 B/w; NEVER 4-bit!)
+    //   - shared_expert (40L): Block-32 MXFP8 (33/32 B/w = 1.03125 B/w) by default, or opt-in NVFP4
+    //     (9/16 B/w + row_scales, -55.78 MiB = +33 slots) when EXTENSA_SHARED_NVFP4=1.
+    //   - QSA uses Q6_32, HC uses Q6_32 down and FP8 (or opt-in NVFP4 / reclaimed Q6_256) up.
+    const uint64_t q6_num = fp8_dense ? 25ull : 64ull;
+    const uint64_t q6_den = 32ull;
+    const uint64_t mxfp8_num = fp8_dense ? 33ull : 64ull;
+    const uint64_t mxfp8_den = 32ull;
+    const uint64_t nvfp4_num = 9ull;
+    const uint64_t nvfp4_den = 16ull;
+    const uint64_t q_mult = fp8_dense ? 1 : 2;
+    const bool reclaim = fp8_dense && vram_reclaim_enabled();
+    const bool reclaim_weights = reclaim && vram_reclaim_weights_enabled();
+    const uint64_t gdn_mat = (static_cast<uint64_t>(S::kNumGdnLayers) *
+                             (S::kGdnQkvDim + S::kGdnValDim + S::kGdnValDim) * S::kHiddenSize * q6_num) / q6_den;
+    const uint64_t qsa_qo_weights = static_cast<uint64_t>(S::kNumQsaLayers) *
+                                    (S::kQsaQProjOut + S::kQsaQDim) * S::kHiddenSize;
+    const uint64_t qsa_rest_weights = static_cast<uint64_t>(S::kNumQsaLayers) *
+                                      (2 * S::kQsaKvDim + S::kIdxProjOut) * S::kHiddenSize;
+    const uint64_t qsa_qo_mat = qsa_qo_weights * q6_num / q6_den;
+    const uint64_t qsa_rest_mat = qsa_rest_weights * q6_num / q6_den;
+    const uint64_t qsa_mat = qsa_qo_mat + qsa_rest_mat;
+    const uint64_t hc_sites = static_cast<uint64_t>(S::kNumLayers * 2 + 1);
+    const uint64_t hc_one = static_cast<uint64_t>(S::kHcLowRank) * S::kHcStreamDim;
+    const uint64_t hc_down_mat = nvfp4.hc_nvfp4
+                                     ? ((hc_sites * hc_one * nvfp4_num) / nvfp4_den)
+                                     : ((hc_sites * hc_one * q6_num) / q6_den);
+    const uint64_t hc_up_mat = (nvfp4.hc_nvfp4 || nvfp4.hc_up_nvfp4)
+                                   ? ((hc_sites * hc_one * nvfp4_num) / nvfp4_den)
+                                   : (reclaim_weights ? ((hc_sites * hc_one * q6_num) / q6_den)
+                                                      : (hc_sites * hc_one * q_mult));
+    const uint64_t hc_mat = hc_down_mat + hc_up_mat;
+    const uint64_t shared_weights = static_cast<uint64_t>(S::kNumLayers) *
+                                    (3ull * S::kSharedInter * S::kHiddenSize);
+    const uint64_t shared_mat = nvfp4.shared_nvfp4
+                                    ? ((shared_weights * nvfp4_num) / nvfp4_den +
+                                       static_cast<uint64_t>(S::kNumLayers) * (2ull * S::kSharedInter + S::kHiddenSize) * sizeof(float))
+                                    : ((shared_weights * mxfp8_num) / mxfp8_den);
+    const uint64_t lm_head_mat = (static_cast<uint64_t>(S::kVocabSize) * S::kHiddenSize * q6_num) / q6_den;
+    // Tightened small BF16/F32 tensors + Q6 row scales (verified exact usage: 80.7 MiB default, 56.35 MiB with reclaim_weights):
+    // Reclaim V2 trims slack safely (82 -> 81 MiB default, 58 -> 56.75 MiB with reclaim_weights; >= 300 KiB safety margin).
+    const uint64_t nvfp4_align_slack = nvfp4.any() ? (256ull << 10) : 0ull;
+    const uint64_t small_bf16_base = fp8_dense
+        ? (reclaim_weights
+               ? ((56ull << 20) + (768ull << 10))
+               : (reclaim ? (81ull << 20) : (82ull << 20)))
+        : (128ull << 20);
+    const uint64_t small_bf16_and_scales = small_bf16_base + nvfp4_align_slack;
+    p.dense_vram_bytes = gdn_mat + qsa_mat + hc_mat + shared_mat + lm_head_mat + small_bf16_and_scales;
 
-options:
-  -h, --help            show this help message and exit
-  --vocab VOCAB
-  --format {auto,f32,text}
-  --per-row-out PER_ROW_OUT
-                        Also write each row's KL, one per line
-  --self-test
-EVAL_KLD_CLI=PASS
-=== NATIVE BENCHMARK SELFTEST ===
-[PASS] bench_ab.py self-test (parser, wall/joins telemetry, --no-profile, --frozen-profile cleanup, per-side drafter/extra args, ratio-of-sums, decode_round_ms kill-line, nvidia-smi telemetry, suite manifest)
-BENCH_AB_SELFTEST=PASS
-=== FINAL PRODUCTION HEALTH ===
+    // FP16 transposed recurrent state plus the convolution ring.
+    p.gdn_state_fp16 = true;
+    const uint64_t gdn_elem_bytes = p.gdn_state_fp16 ? 2ull : 4ull;
+    p.gdn_state_vram_bytes = static_cast<uint64_t>(S::kNumGdnLayers) * S::kGdnValHeads * S::kGdnHeadDim * S::kGdnHeadDim * gdn_elem_bytes +
+                             (4ull << 20);
+
+    // Phase 8 Elastic Demand-Paged QSA KV + Compressed FP8 Indexer: 0 MiB static reservation!
+    // Pages (1,024 tokens: INT8 = 10.63 MiB = 7 slots; INT4 = 5.94 MiB = 4 slots) are borrowed lazily from tail
+    // expert slots and spill seamlessly to GPU-mapped pinned host RAM past the hot VRAM KV cap.
+    p.qsa_kv_vram_bytes = 2ull << 20;
+
+    // Runtime activations + scratch (with headroom for batched prefill).
+    // B6 VRAM reclaim drops d_verify_gdn_qkv_ (-15.0 MiB), trims d_decode_pcie_stage_ (-3.38 MiB),
+    // and shrinks DFlash2 KV ring BF16 -> INT8 (-5.16 MiB) = -23.54 MiB total.
+    // Reclaim V2 aliases d_decode_pcie_stage_ inside lifetime-disjoint d_logits_
+    // (-3.38 MiB, expanding staging 2 -> 4 slots for free) and trims runtime_vram_ scratch slack (-1.50 MiB).
+    p.workspace_vram_bytes = reclaim ? (19ull << 20) : (48ull << 20);
+
+    const uint64_t fixed_vram = p.dense_vram_bytes + p.gdn_state_vram_bytes + p.qsa_kv_vram_bytes +
+                                p.workspace_vram_bytes + p.headroom_vram_bytes;
+    const uint64_t avail_vram = dev.vram_free_bytes > 0 ? dev.vram_free_bytes : dev.vram_total_bytes;
+    const int sc6_env = sc6_scales_env_override();
+    const uint64_t slots_per_kv_page = q4_kv ? 4ull : 7ull;
+    // On 24+ GB GPUs where all 10,240 legacy 8-bit experts plus the prefill reserve and >= 1 KV page
+    // already fit in VRAM (the same boundary engine_init uses to release the host arena), auto-disable
+    // SC6 so the 5 CPU-only outlier experts never block the zero-sync all_vram decode path or keep the
+    // 16.41 GiB host expert arena pinned. Explicit EXTENSA_SC6_SCALES overrides.
+    const bool all_u8_fit_with_surplus =
+        (avail_vram > fixed_vram) &&
+        ((avail_vram - fixed_vram) / S::kExpertSlotBytes >=
+         all_vram_host_release_min_slots(static_cast<uint32_t>(slots_per_kv_page)));
+    const bool use_sc6 = (dev.cc_major == 0 || dev.cc_major >= 7) &&
+                         (sc6_env >= 0 ? (sc6_env != 0) : !all_u8_fit_with_surplus);
+    p.sc6_scales = use_sc6;
+    p.expert_slot_bytes = use_sc6 ? S::kSc6ExpertSlotBytes : S::kExpertSlotBytes;
+    if (avail_vram > fixed_vram) {
+        const uint64_t pool = avail_vram - fixed_vram;
+        const uint64_t max_kv_pages = (static_cast<uint64_t>(ctx_tokens) + 1023ull) / 1024ull;
+        // Reserve 1,024 scratch slots above experts + KV on 24+ GB GPUs so GPU mega-batch prefill
+        // and vision encoding keep borrowing headroom even after the 16.88 GiB host arena is freed.
+        const uint64_t max_pool_slots =
+            S::kTotalExperts + max_kv_pages * slots_per_kv_page + all_vram_prefill_reserve_slots();
+        const uint32_t slots = static_cast<uint32_t>(std::min<uint64_t>(pool / p.expert_slot_bytes, max_pool_slots));
+        p.expert_cache_slots = slots;
+        p.expert_cache_vram_bytes = static_cast<uint64_t>(slots) * p.expert_slot_bytes;
+    }
+
+    p.pinned_experts_ram_bytes = static_cast<uint64_t>(S::kTotalExperts) * p.expert_slot_bytes;
+    p.host_embed_ram_bytes = static_cast<uint64_t>(S::kVocabSize) * S::kHiddenSize * 2;
+    p.ple_ssd_bytes = 20480500000ull;  // ~19.07 GiB (exact value updated from archive in inspect/load)
+    return p;
+}
+
+void print_memory_plan(const MemoryPlan& p, const DeviceInfo& dev) {
+    auto gib = [](uint64_t b) { return static_cast<double>(b) / (1024.0 * 1024.0 * 1024.0); };
+    auto mib = [](uint64_t b) { return static_cast<double>(b) / (1024.0 * 1024.0); };
+    const uint64_t total_vram_used = p.dense_vram_bytes + p.gdn_state_vram_bytes + p.qsa_kv_vram_bytes +
+                                     p.workspace_vram_bytes + p.expert_cache_vram_bytes;
+    std::printf("\n=== Extensa Memory Plan (Qwen4-35B-A3B on %s) ===\n", dev.name.c_str());
+    std::printf("  GPU: sm_%d%d, %d SMs, %.2f GiB total / %.2f GiB free, L2 %.1f MiB (persist %.1f MiB)\n",
+                dev.cc_major, dev.cc_minor, dev.sm_count,
+                gib(dev.vram_total_bytes), gib(dev.vram_free_bytes),
+                mib(dev.l2_cache_bytes), mib(dev.max_persisting_l2_bytes));
+    std::string dense_tag = "BF16";
+    if (p.fp8_dense) {
+        if (p.nvfp4_policy.any()) {
+            dense_tag = "Q6/NVFP4(";
+            bool first = true;
+            auto append = [&](const char* s) {
+                if (!first) dense_tag += "+";
+                dense_tag += s;
+                first = false;
+            };
+            if (p.nvfp4_policy.shared_nvfp4) append("sh");
+            if (p.nvfp4_policy.hc_nvfp4) append("hc");
+            else if (p.nvfp4_policy.hc_up_nvfp4) append("hcup");
+            dense_tag += ")";
+        } else {
+            dense_tag = "Q6/MXFP8";
+        }
+    }
+    std::printf("  [VRAM] Dense weights (%s): %6.2f GiB\n", dense_tag.c_str(), gib(p.dense_vram_bytes));
+    std::printf("  [VRAM] GDN state (%s, L2-fit):  %6.1f MiB (constant at any ctx)\n",
+                p.gdn_state_fp16 ? "FP16" : "FP32", mib(p.gdn_state_vram_bytes));
+    std::printf("  [VRAM] QSA KV @ %uK (%s):    %6.1f MiB static (%u slots/1K page + 0.32 MiB/1K FP8 idx)\n",
+                p.ctx_tokens / 1024, p.q4_kv ? "INT4 elastic" : "INT8 elastic", mib(p.qsa_kv_vram_bytes),
+                p.q4_kv ? 4u : 7u);
+    std::printf("  [VRAM] Workspace / scratch:       %6.1f MiB\n", mib(p.workspace_vram_bytes));
+    std::printf("  [VRAM] Unified Expert Cache:      %6.2f GiB (%u / %u slots = %.1f%%%s)\n",
+                gib(p.expert_cache_vram_bytes), p.expert_cache_slots, Qwen4A3BShape::kTotalExperts,
+                100.0 * p.expert_cache_slots / Qwen4A3BShape::kTotalExperts,
+                p.sc6_scales ? ", SC6" : "");
+    std::printf("  [VRAM] Planned Total / Headroom:  %6.2f GiB / %.0f MiB\n", gib(total_vram_used), mib(p.headroom_vram_bytes));
+    std::printf("  [RAM ] Pinned NVFP4 Experts:      %6.2f GiB (GPU-mapped for dual-bus CPU+PCIe)\n", gib(p.pinned_experts_ram_bytes));
+    std::printf("  [RAM ] Host embed_tokens (BF16):  %6.2f GiB\n", gib(p.host_embed_ram_bytes));
+    std::printf("  [NVMe] PLE N-gram table (FP8):    %6.2f GiB (io_uring O_DIRECT, 0 GiB pinned RAM)\n", gib(p.ple_ssd_bytes));
+}
+
+}  // namespace extensa::models::qwen4_moe
+=== ELASTIC KV CACHE ===
+        idx_tail_off_[i] = reinterpret_cast<uint8_t*>(d_idx_tail_[i]) - d_idx_tail_base_;
+    }
+    state_zero_bytes_ = align_up(runtime_vram_.used(), 256);
+    small_state_bytes_ = state_zero_bytes_ - gdn_state_total_bytes_;
+    idx_tail_total_bytes_ = state_zero_bytes_ - idx_tail_begin;
+
+    // 1b. Phase 9A: Zero-extra-VRAM split-plane Q6_32 repack for bit-exact screened lm_head (before expert_cache_vram alloc!).
+    //     Uses transient ~125 MiB scratch while free VRAM is ample, then frees immediately (0 bytes permanent overhead!).
+    if (w_ != nullptr && w_->lm_head.blocks != nullptr && w_->lm_head.bf16_ref == nullptr &&
+        ops::screened_lmhead_enabled() && !blas_.is_sm61()) {
+        if (!ops::q6_repack_bitplane_inplace(w_->lm_head, stream_, err)) return false;
+    }
+
+    // 2. Stage 4 R1: Allocate Unified VRAM Expert Cache AFTER runtime_vram_ and blas_ are allocated!
+    if (w_->expert_cache_vram.base() == nullptr && w_->pinned_experts.host_base() != nullptr) {
+        uint64_t hm_mib = vram_headroom_mib;
+        if (const char* env_hm = std::getenv("EXTENSA_VRAM_HEADROOM_MIB")) {
+            const int v = std::atoi(env_hm);
+            if (v >= 16 && v <= 1024) hm_mib = static_cast<uint64_t>(v);
+        }
+        if (!w_->allocate_expert_cache(max_ctx_, hm_mib << 20, err, q4_kv_)) return false;
+    }
+
+    // 2b. Elastic Demand-Paged QSA KV + Compressed FP8 VRAM-resident pooled-indexer page tables
+    d_kv_page_ptrs_ = static_cast<uint8_t**>(runtime_vram_.alloc(static_cast<uint64_t>(max_kv_pages_) * sizeof(uint8_t*), 256));
+    d_idx_page_ptrs_ = static_cast<uint8_t**>(runtime_vram_.alloc(static_cast<uint64_t>(max_kv_pages_) * sizeof(uint8_t*), 256));
+    kv_pages_.assign(max_kv_pages_, KvPageMeta{});
+    free_idx_vram_pool_.clear();
+    allocated_kv_pages_ = 0;
+    vram_kv_pages_ = 0;
+    active_expert_slots_ = w_->expert_cache_slots;
+    {
+        // Universal multi-GPU hot VRAM KV cap:
+        // - Surplus slots above kTotalExperts (e.g. 24-32 GB RTX 5090) give 100% free VRAM KV with 0 expert evictions.
+        // - On 8-16 GB cards, allow ~10% of expert pool (~38K INT8 / ~66K INT4 on 8 GB) for hot VRAM KV
+        //   (preserving 2K attention sinks + most recent tokens), spilling cold middle pages to mapped pinned RAM.
+        const uint32_t slots_pp = kv_slots_per_page();
+        const uint32_t surplus_pages = (w_->expert_cache_slots > S::kTotalExperts)
+            ? ((w_->expert_cache_slots - S::kTotalExperts) / slots_pp)
+            : 0u;
+        const uint32_t borrow_cap_pages = std::max<uint32_t>(
+            4u, (std::min<uint32_t>(w_->expert_cache_slots, S::kTotalExperts) / 10u) / slots_pp);
+        vram_kv_page_cap_ = std::min<uint32_t>(max_kv_pages_, surplus_pages + borrow_cap_pages);
+        if (const char* env_vp = std::getenv("EXTENSA_VRAM_KV_PAGES")) {
+            const int v = std::atoi(env_vp);
+            if (v >= 0) vram_kv_page_cap_ = std::min<uint32_t>(max_kv_pages_, static_cast<uint32_t>(v));
+        }
+        nvme_spill_enabled_ = true;
+        if (const char* env_ns = std::getenv("EXTENSA_KV_NVME_SPILL")) {
+            if (env_ns[0] == '0' && env_ns[1] == '\0') nvme_spill_enabled_ = false;
+        }
+        host_kv_page_cap_ = UINT32_MAX;  // auto: spill only when MemAvailable < 4 GiB headroom
+        if (const char* env_hc = std::getenv("EXTENSA_KV_HOST_CAP_PAGES"); env_hc && env_hc[0] != '\0') {
+            const int v = std::atoi(env_hc);
+            if (v >= 0) host_kv_page_cap_ = static_cast<uint32_t>(v);
+        }
+        host_kv_pages_ = 0;
+        nvme_spilled_pages_ = 0;
+        nvme_next_slot_ = 0;
+        nvme_page_mask_.fill(0ull);
+    }
+
+    // 3. Activation & logits scratch
+    auto alloc_f32 = [&](uint64_t n) -> float* {
+        return static_cast<float*>(runtime_vram_.alloc(n * sizeof(float), 256));
+    };
+=== GPU ===
+name, memory.total [MiB], memory.used [MiB], memory.free [MiB], temperature.gpu, utilization.gpu [%]
+NVIDIA GeForce RTX 5060 Laptop GPU, 8151 MiB, 6040 MiB, 1667 MiB, 40, 0 %
+=== PRODUCTION HEALTH ===
+active
 {"status":"ok"}
 PRODUCTION_HEALTH=PASS
-NUMPY_INSTALLATION=PASS
-SYSTEM_PYTHON_MODIFIED=0
-OTHER_VENV_MODIFIED=0
 EXIT_CODE=0
 NEW_INFERENCE_STARTED=0
 SERVICE_STOPPED=0
 TRAINING_STARTED=0
 V87_STARTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=REVIEW_KV_PROTOCOL
+NEXT_ACTION=AWAIT_07B_03_GPU_AUTHORIZATION
