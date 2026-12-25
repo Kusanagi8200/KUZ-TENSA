@@ -1,70 +1,12 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T16:09:40Z
-SOURCE_COMMIT=07c7fe07e85f1e4d20d634b703a55990f21b7aff
+TIMESTAMP_UTC=2026-12-25T16:10:37Z
+SOURCE_COMMIT=fa1aad95a455306958c6f1876918e33540a3ff75
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-07C-02J-FINAL-LAUNCHER-BUILD
-=== REFERENCE INTEGRITY ===
-/opt/KUZ-TENSA/logs/20261225T155641Z-07C-02G-R1-LAymxQ/SHA256SUMS: Réussi
-/opt/KUZ-TENSA/logs/20261225T160646Z-07C-02I-9bEEAz/SHA256SUMS: Réussi
-/opt/KUZ-TENSA/logs/20261225T154759Z-07C-02C-02-Y2i0Ry/SHA256SUMS: Réussi
-supervisor.py: Réussi
-restore_wrapper.py: Réussi
-safety-policy.json: Réussi
-production-before.txt: Réussi
-production-after.txt: Réussi
-NORMAL.telemetry.jsonl: Réussi
-PROCESS_ERROR.telemetry.jsonl: Réussi
-restore-exception.jsonl: Réussi
-restore-NORMAL.jsonl: Réussi
-restore-PROCESS_ERROR.jsonl: Réussi
-restore-THERMAL_ABORT.jsonl: Réussi
-THERMAL_ABORT.telemetry.jsonl: Réussi
-NORMAL.stdout: Réussi
-PROCESS_ERROR.stdout: Réussi
-THERMAL_ABORT.stdout: Réussi
-NORMAL.stderr: Réussi
-PROCESS_ERROR.stderr: Réussi
-THERMAL_ABORT.stderr: Réussi
-kuz-tensa-qualification-1798214806-6787-production.service: Réussi
-kuz-tensa-qualification-1798214806-6787-benchmark.service: Réussi
-units.SHA256SUMS: Réussi
-production-before.txt: Réussi
-production-after.txt: Réussi
-sigkill-result.txt: Réussi
-corpus-A.txt: Réussi
-corpus-B.txt: Réussi
-corpus-C.txt: Réussi
-corpus-D.txt: Réussi
-corpus-E.txt: Réussi
-corpus-A.ids: Réussi
-corpus-B.ids: Réussi
-corpus-C.ids: Réussi
-corpus-D.ids: Réussi
-corpus-E.ids: Réussi
-corpus-manifest.json: Réussi
-{"status":"ok"}
-PREFLIGHT=PASS
-RUN_PATH=/opt/KUZ-TENSA/logs/20261225T160939Z-07C-02J-KILbFX
-BACKUP_PATH=/root/KUZ-TENSA-backups/20261225T160939Z-07C-02J-2ugg4h
-restore_wrapper.py: Réussi
-supervisor.py: Réussi
-safety-policy.json: Réussi
-BACKUP_INTEGRITY=PASS
-=== LAUNCHER BUILD ===
-GPU_LAUNCHER_CREATED=PASS
-LAUNCHER_SYNTAX=PASS
-=== SYSTEMD TEMPLATE ===
-SYSTEMD_TEMPLATE_CREATED=PASS
-=== READ-ONLY LAUNCHER PLAN ===
-CORPUS_A_PROMPT_TOKENS=4096
-CORPUS_B_PROMPT_TOKENS=15360
-BENCHMARK_PLAN_VALIDATION=PASS
-=== PRODUCTION INVARIANCE ===
-PRODUCTION_INVOCATION_UNCHANGED=PASS
-=== ARTIFACT INTEGRITY ===
+STEP_ID=KUZ-TENSA-07C-02K-FINAL-LAUNCHER-QUALIFICATION
+/opt/KUZ-TENSA/logs/20261225T160939Z-07C-02J-KILbFX/SHA256SUMS: Réussi
 gpu_launcher.py: Réussi
 supervisor.py: Réussi
 restore_wrapper.py: Réussi
@@ -73,11 +15,60 @@ benchmark.service.template: Réussi
 launcher-plan.jsonl: Réussi
 production-before.txt: Réussi
 production-after.txt: Réussi
-790c079dadbe7b5a3bb0a8e74d919dc20d65892c45106be238e5c00a57920b1a  gpu_launcher.py
-ac511c4ec78deada3acf63e9f38ec11b8000a2e2f624125c998ec0e75aecbf1c  benchmark.service.template
-771218a81381bfd5a7d409c33f64bb70b0f8da578d3056864962e3a21ee3eba0  SHA256SUMS
+{"status":"ok"}
+PREFLIGHT=PASS
+RUN_PATH=/opt/KUZ-TENSA/logs/20261225T161036Z-07C-02K-M0kkb0
+BACKUP_PATH=/root/KUZ-TENSA-backups/20261225T161036Z-07C-02K-GBqp85
+gpu_launcher.py: Réussi
+supervisor.py: Réussi
+restore_wrapper.py: Réussi
+safety-policy.json: Réussi
+benchmark.service.template: Réussi
+launcher-plan.jsonl: Réussi
+production-before.txt: Réussi
+production-after.txt: Réussi
+BACKUP_INTEGRITY=PASS
+=== LAUNCHER HARDENING ===
+ATOMIC_RESTORE_MARKER_IMPLEMENTED=PASS
+RESTORE_LOCK_IMPLEMENTED=PASS
+PENDING_RESTORE_GUARD_IMPLEMENTED=PASS
+CGROUP_EXACT_MATCH_IMPLEMENTED=PASS
+SYSTEMD_TEMPLATE_PATH_UPDATED=PASS
+PYTHON_SYNTAX=PASS
+=== LAUNCHER SAFETY TESTS ===
+ATOMIC_MARKER_TEST=PASS
+RESTORE_WITHOUT_MARKER_NO_ACTION=PASS
+INVALID_RESTORE_MARKER_BLOCKED=PASS
+EXTERNAL_EXECUTION_BLOCKED=PASS
+CGROUP_PREFIX_COLLISION_BLOCKED=PASS
+EXACT_CGROUP_ACCEPTED=PASS
+UNAUTHORIZED_BENCHMARK_BLOCKED=PASS
+SUPERVISOR_INTERFACE=PASS
+INPUT_INTEGRITY=PASS
+CONTEXT_AUTHORIZATION_SCOPE=PASS
+LAUNCHER_SAFETY_TESTS=10/10
+=== SYSTEMD TEMPLATE VALIDATION ===
+SYSTEMD_TEMPLATE_RENDER=PASS
+SYSTEMD_UNIT_SYNTAX=PASS
+=== FINAL READ-ONLY PLAN ===
+FINAL_LAUNCHER_PLAN=PASS
+=== PRODUCTION INVARIANCE ===
+PRODUCTION_INVOCATION_UNCHANGED=PASS
+=== ARTIFACT INTEGRITY ===
+gpu_launcher.py: Réussi
+supervisor.py: Réussi
+restore_wrapper.py: Réussi
+safety-policy.json: Réussi
+benchmark.service.template: Réussi
+kuz-tensa-07c-benchmark.service: Réussi
+launcher-plan.jsonl: Réussi
+production-before.txt: Réussi
+production-after.txt: Réussi
+56e962ea748d9f80566f66e4b5ba6d3d34c45d49e8309df5c28768df55310a6d  gpu_launcher.py
+1132e8444b732204c55195f6da57be85759c5e0cffa40fb38da1ea5a6f6798ae  benchmark.service.template
+edb64b82cdb47aee257d4abe2beaf7e5522329526c35b36603d663fcdfc6e1a7  SHA256SUMS
 ARTIFACT_INTEGRITY=PASS
-GPU_LAUNCHER_BUILD=PASS
+FINAL_LAUNCHER_DRY_RUN=PASS
 SYSTEMD_UNIT_INSTALLED=0
 BENCHMARK_AUTHORIZATION_CREATED=0
 REAL_PRODUCTION_RESTORE_TEST=NOT_EXECUTED
@@ -89,4 +80,4 @@ TRAINING_STARTED=0
 V87_STARTED=0
 INTEGRATION_AUTHORIZED=0
 STEP_STATUS=PASS
-NEXT_ACTION=QUALIFY_FINAL_LAUNCHER_DRY_RUN
+NEXT_ACTION=REVIEW_AND_AUTHORIZE_07C_03
