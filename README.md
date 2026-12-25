@@ -46,7 +46,22 @@ Decode increased by 15.51%, under different cache conditions. Both runs exhauste
 | DFlash2 acceptance | 46.8% |
 | Total wall time | 25 s |
 
-KV INT8 and DFlash2 ON confirmed. All six requested French sections and final marker present. Functional qualification PASS for this CLI sample; technical accuracy PARTIAL, word limit not verified, API reasoning separation untested. Production service restored and HTTP health PASS. Next: controlled DFlash2 ON/OFF benchmark; no causal speedup established.
+KV INT8 and DFlash2 ON confirmed. All six requested French sections and final marker present. Functional qualification PASS for this CLI sample; technical accuracy PARTIAL, word limit not verified, API reasoning separation untested. Production service restored and HTTP health PASS. Subsequent controlled benchmark below.
+
+## Controlled DFlash2 ABBA benchmark (07A, 2026-12-25)
+
+Eight successful runs (A/B/B/A/A/B/B/A), A=OFF, B=ON. Same binary, model, 107 prompt tokens, 2048 generated tokens per run, context 16384, KV INT8, seed 42, temperature 0, effort low. Native bench_ab.py, no profiling, frozen expert profile copied per run, persistent prefix cache disabled.
+
+| Metric | OFF | ON |
+|---|---:|---:|
+| Median decode (tok/s) | 58.68 | 119.765 |
+| Aggregate decode (tok/s) | 58.81 | 118.32 |
+| Decode range (tok/s) | 58.43-59.47 | 108.66-126.57 |
+| Total decode time (s) | 139.297 | 69.238 |
+| Median prefill (ms) | 590 | 610 |
+| Generated tokens | 8192 | 8192 |
+
+Native paired percentage statistic: +102.74%; aggregate decode time reduction 50.29%. DFlash2: 4179 rounds, 4006 accepted / 9941 drafted tokens (40.30%), 1.959 output tokens/round, 16.568 ms/round. Acceptance ranged 34.2-45.1%. Production restoration and HTTP health PASS. Performance qualification PASS for this workload; scientific qualification PARTIAL. Output equivalence, strict determinism, energy, A/A noise and multi-prompt generalization untested. OS cache not purged; temperature and power sampled before/after, not continuously. No universal speedup claim.
 
 ## Documentation
 
