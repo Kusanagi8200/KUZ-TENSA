@@ -1,130 +1,45 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T16:21:47Z
-SOURCE_COMMIT=d106e05a6a91fab1e0eafe8253880a85fe7923e4
+TIMESTAMP_UTC=2026-12-25T16:26:24Z
+SOURCE_COMMIT=040229f910f70a6f82e651225893b143ccad7074
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-07C-03A-PERFORMANCE-ANALYSIS
-=== ARTIFACT INTEGRITY ===
-/opt/KUZ-TENSA/logs/07C-03-20261225T161527Z-mVptcq/SHA256SUMS: Réussi
-/opt/KUZ-TENSA/logs/20261225T154759Z-07C-02C-02-Y2i0Ry/SHA256SUMS: Réussi
-./A/expert-profile.bin: Réussi
-./A/result.json: Réussi
-./A/stderr.txt: Réussi
-./A/stdout.txt: Réussi
-./A/telemetry.jsonl: Réussi
-./benchmark-completed: Réussi
-./benchmark-summary.json: Réussi
-./B/expert-profile.bin: Réussi
-./B/result.json: Réussi
-./B/stderr.txt: Réussi
-./B/stdout.txt: Réussi
-./B/telemetry.jsonl: Réussi
-./disk-before.txt: Réussi
-./gpu-after.txt: Réussi
-./gpu-before.txt: Réussi
-./kuz-tensa-07c-benchmark.service: Réussi
-./launcher-plan.jsonl: Réussi
-./production-after.txt: Réussi
-./production-before.txt: Réussi
-./ram-before.txt: Réussi
-./restoration.jsonl: Réussi
-./systemd-journal.txt: Réussi
-./systemd-result.txt: Réussi
-corpus-A.txt: Réussi
-corpus-B.txt: Réussi
-corpus-C.txt: Réussi
-corpus-D.txt: Réussi
-corpus-E.txt: Réussi
-corpus-A.ids: Réussi
-corpus-B.ids: Réussi
-corpus-C.ids: Réussi
-corpus-D.ids: Réussi
-corpus-E.ids: Réussi
-corpus-manifest.json: Réussi
-ARTIFACT_INTEGRITY=PASS
+STEP_ID=KUZ-TENSA-07C-03B-EXCLUSIVE-PREFLIGHT
+=== LLAMA.CPP SERVICE ===
+Restart=always
+MainPID=52974
+PartOf=
+RequiredBy=
+WantedBy=multi-user.target
+BoundBy=
+ConsistsOf=
+TriggeredBy=
+LoadState=loaded
+ActiveState=active
+SubState=running
+FragmentPath=/etc/systemd/system/llama-server-a.service
+UnitFileState=enabled
+=== REVERSE DEPENDENCIES ===
+llama-server-a.service
+  multi-user.target
+  graphical.target
+=== GPU PROCESSES ===
+pid, process_name, used_gpu_memory [MiB]
+52974, /opt/src/llama.cpp/build/bin/llama-server, 6030 MiB
+=== GPU STATE ===
+memory.total [MiB], memory.used [MiB], memory.free [MiB], temperature.gpu
+8151 MiB, 6040 MiB, 1667 MiB, 38
+=== EXTENSA SESSION SAFETY ===
+PENDING_RESTORATION=0
+EXPERIMENTAL_UNIT_PRESENT=0
 {"status":"ok"}
-ANALYSIS_PATH=/opt/KUZ-TENSA/logs/20261225T162147Z-07C-03A-ALvIBy
-=== PERFORMANCE AND SEMANTIC EXTRACTION ===
-
-=== CORPUS A ===
-CONTEXT=16384
-PROMPT_TOKENS=4096
-PROCESS_RETURN_CODE=0
-STDERR: [extensa] dflash2 ready: 153.2 MiB VRAM (block=8, layers=5, loaded in 0.20s)
-STDERR: [extensa] ready: dense=1.21s, experts=7.23s, vram_cache=3274/10240 slots (warm=3274 in 0.82s) [KV=INT8] [DFlash2 ON]
-STDERR: [extensa] prefill: 4096 tok in 2.05s (1998.1 tok/s, cache hit 26.8%)
-STDERR: [extensa] decode: 512 tok in 4.087s (125.28 tok/s | cache hit 83.6% | ple_io 229.4ms | miss_cpu 1332.0ms) | dflash2=2.53 tok/round (accept 53.9%, 202 rounds, branch_b=11)
-PREFILL_TOK_S=1998.1
-DECODE_TOK_S=125.28
-MARKER_EARLY_STDOUT=1
-MARKER_EARLY_FINAL=1
-MARKER_MIDDLE_STDOUT=1
-MARKER_MIDDLE_FINAL=1
-MARKER_LATE_STDOUT=1
-MARKER_LATE_FINAL=1
-REASONING_CLOSING_TAGS=1
-FINAL_ANSWER_SEGMENT_CANDIDATE=FOUND
-FINAL_MARKERS_RETRIEVED=3/3
-FINAL_ANSWER_WORDS=284
-TELEMETRY_SAMPLES=32
-GPU_PEAK_USED_MIB=7646.0
-GPU_PEAK_TEMP_C=48.0
-RAM_MIN_AVAILABLE_MIB=10261.48046875
-TELEMETRY_OBSERVED_SPAN_S=16.313
-
-=== CORPUS B ===
-CONTEXT=16384
-PROMPT_TOKENS=15360
-PROCESS_RETURN_CODE=0
-STDERR: [extensa] dflash2 ready: 153.2 MiB VRAM (block=8, layers=5, loaded in 0.18s)
-STDERR: [extensa] ready: dense=1.24s, experts=6.77s, vram_cache=3274/10240 slots (warm=3274 in 0.82s) [KV=INT8] [DFlash2 ON]
-STDERR: [extensa] prefill: 15360 tok in 4.21s (3644.8 tok/s, cache hit 16.5%)
-STDERR: [extensa] decode: 512 tok in 4.006s (127.79 tok/s | cache hit 81.6% | ple_io 88.7ms | miss_cpu 1426.3ms) | dflash2=2.63 tok/round (accept 57.2%, 194 rounds, branch_b=9)
-PREFILL_TOK_S=3644.8
-DECODE_TOK_S=127.79
-MARKER_EARLY_STDOUT=1
-MARKER_EARLY_FINAL=1
-MARKER_MIDDLE_STDOUT=1
-MARKER_MIDDLE_FINAL=1
-MARKER_LATE_STDOUT=1
-MARKER_LATE_FINAL=1
-REASONING_CLOSING_TAGS=1
-FINAL_ANSWER_SEGMENT_CANDIDATE=FOUND
-FINAL_MARKERS_RETRIEVED=3/3
-FINAL_ANSWER_WORDS=273
-TELEMETRY_SAMPLES=36
-GPU_PEAK_USED_MIB=7646.0
-GPU_PEAK_TEMP_C=52.0
-RAM_MIN_AVAILABLE_MIB=10034.77734375
-TELEMETRY_OBSERVED_SPAN_S=18.369
-
-=== COMPARATIVE ANALYSIS ===
-INPUT_TOKEN_RATIO=3.7500
-GPU_PEAK_DELTA_MIB=0.00
-GPU_MEAN_DELTA_MIB=81.57
-RAM_AVAILABLE_DELTA_MIB=-226.70
-GPU_PEAK_TEMP_DELTA_C=4.00
-PREFILL_DELTA_PERCENT=82.4133
-DECODE_DELTA_PERCENT=2.0035
-ANALYSIS_EXTRACTION=PASS
-SEMANTIC_ACCURACY_REVIEW=PENDING
-=== ANALYSIS INTEGRITY ===
-./A-final-answer.txt: Réussi
-./A-metric-lines.json: Réussi
-./analysis-summary.json: Réussi
-./B-final-answer.txt: Réussi
-./B-metric-lines.json: Réussi
-927f99a81e423aa81f4442b94e5c5ebce238f3d18b81fa0764529c8d08eefeaa  SHA256SUMS
-ANALYSIS_ARTIFACT_INTEGRITY=PASS
-{"status":"ok"}
-FINAL_PRODUCTION_HEALTH=PASS
+PRODUCTION_HEALTH=PASS
+EXCLUSIVE_PREFLIGHT=PASS
 EXIT_CODE=0
-NEW_INFERENCE_STARTED=0
 PRODUCTION_STOP_REQUESTED=0
+NEW_INFERENCE_STARTED=0
 TRAINING_STARTED=0
 V87_STARTED=0
-CONTEXT_32K_AUTHORIZED=0
 STEP_STATUS=PASS
-NEXT_ACTION=REVIEW_16K_PERFORMANCE_AND_SEMANTICS
+NEXT_ACTION=EXCLUSIVE_GPU_TRANSITION
