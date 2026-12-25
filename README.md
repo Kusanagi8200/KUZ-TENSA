@@ -1,5 +1,9 @@
 #### **`KUZ-TENSA`**
 
+<!-- KUZAI-INFERENCE-ARCHITECTURE -->
+**Shared inference architecture:** [Extensa / Qwen4 integration decision](INFERENCE-ARCHITECTURE.md).
+
+
 [![GITHUB](https://img.shields.io/badge/GITHUB-555555?style=flat-square&logo=github&logoColor=white)](https://github.com/Kusanagi8200/KUZ-TENSA)&#8202;![KUZ-TENSA](https://img.shields.io/badge/KUZ--TENSA-FFFFFF?style=flat-square)&#8202;![LOCAL AI](https://img.shields.io/badge/LOCAL%20AI-555555?style=flat-square)&#8202;![MOE INFERENCE](https://img.shields.io/badge/MOE%20INFERENCE-555555?style=flat-square)&#8202;![QWEN4-35B-A3B NVFP4](https://img.shields.io/badge/QWEN4--35B--A3B%20NVFP4-555555?style=flat-square)&#8202;![EXTENSA ENGINE](https://img.shields.io/badge/ENGINE-EXTENSA-555555?style=flat-square)&#8202;![CUDA](https://img.shields.io/badge/CUDA-555555?style=flat-square)&#8202;![RESEARCH](https://img.shields.io/badge/RESEARCH-555555?style=flat-square)&#8202;![STATUS](https://img.shields.io/badge/STATUS-EXPERIMENTAL-555555?style=flat-square)
 
 ##### **`BUILD LOCAL. KEEP CONTROL. OWN THE STACK.`**
