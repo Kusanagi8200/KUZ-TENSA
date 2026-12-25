@@ -1,185 +1,34 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T18:54:18Z
-SOURCE_COMMIT=8b2bb22b7ca97cae981c02d0ac3fa00850b28b5e
+TIMESTAMP_UTC=2026-12-25T18:55:14Z
+SOURCE_COMMIT=a995525730e7f15eb6be7920d1259d1ecd9b1bb2
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-INT-06-10C
+STEP_ID=KUZ-TENSA-INT-08-09-10A
 EXTENSA_ACTIVE=PASS
 LLAMA_CPP_INACTIVE=PASS
 LLAMA_CPP_DISABLED=PASS
-=== EXTENSA METRICS SCHEMA ===
-METRICS_HTTP_STATUS=200
-METRICS_CONTENT_TYPE=application/json
-METRICS_RESPONSE_BYTES=1026
-METRICS_FORMAT=JSON
-METRIC_FIELD=active_expert_slots TYPE=int
-METRIC_VALUE=3267
-METRIC_FIELD=capabilities TYPE=dict
-METRIC_FIELD=capabilities.kv_page_tokens TYPE=int
-METRIC_VALUE=1024
-METRIC_FIELD=capabilities.kv_vram_cap_pages TYPE=int
-METRIC_VALUE=16
-METRIC_FIELD=capabilities.version TYPE=int
-METRIC_VALUE=1
-METRIC_FIELD=cuda_healthy TYPE=bool
-METRIC_VALUE=True
-METRIC_FIELD=current_pos TYPE=int
-METRIC_VALUE=50
-METRIC_FIELD=expert_cache TYPE=dict
-METRIC_FIELD=expert_cache.decode_hit_rate_pct TYPE=float
-METRIC_VALUE=89.92
-METRIC_FIELD=expert_cache.decode_hits TYPE=int
-METRIC_VALUE=242860
-METRIC_FIELD=expert_cache.decode_misses TYPE=int
-METRIC_VALUE=27220
-METRIC_FIELD=expert_cache.hit_rate_pct TYPE=float
-METRIC_VALUE=87.82
-METRIC_FIELD=expert_cache.hits TYPE=int
-METRIC_VALUE=314192
-METRIC_FIELD=expert_cache.misses TYPE=int
-METRIC_VALUE=43568
-METRIC_FIELD=host_pin_ratio TYPE=float
-METRIC_VALUE=1.0
-METRIC_FIELD=kv_spill_pages TYPE=int
-METRIC_VALUE=0
-METRIC_FIELD=kv_vram_cap_pages TYPE=int
-METRIC_VALUE=16
-METRIC_FIELD=max_ctx TYPE=int
-METRIC_VALUE=16384
-METRIC_FIELD=model TYPE=str
-METRIC_FIELD=prefix_cache_hit_ratio TYPE=float
-METRIC_VALUE=0.315789
-METRIC_FIELD=radix_prefix_cache TYPE=dict
-METRIC_FIELD=radix_prefix_cache.checkpoints TYPE=int
-METRIC_VALUE=22
-METRIC_FIELD=radix_prefix_cache.dedup_saved_mib TYPE=float
-METRIC_VALUE=0.0
-METRIC_FIELD=radix_prefix_cache.disk_budget_mib TYPE=float
-METRIC_VALUE=0.0
-METRIC_FIELD=radix_prefix_cache.disk_checkpoints TYPE=int
-METRIC_VALUE=0
-METRIC_FIELD=radix_prefix_cache.disk_corrupt_deleted TYPE=int
-METRIC_VALUE=0
-METRIC_FIELD=radix_prefix_cache.disk_enabled TYPE=bool
-METRIC_VALUE=False
-METRIC_FIELD=radix_prefix_cache.disk_evictions TYPE=int
-METRIC_VALUE=0
-METRIC_FIELD=radix_prefix_cache.disk_hits TYPE=int
-METRIC_VALUE=0
-METRIC_FIELD=radix_prefix_cache.disk_mib TYPE=float
-METRIC_VALUE=0.0
-METRIC_FIELD=radix_prefix_cache.disk_saves TYPE=int
-METRIC_VALUE=0
-METRIC_FIELD=radix_prefix_cache.disk_skipped_low_space TYPE=int
-METRIC_VALUE=0
-METRIC_FIELD=radix_prefix_cache.evictions TYPE=int
-METRIC_VALUE=0
-METRIC_FIELD=radix_prefix_cache.hits TYPE=int
-METRIC_VALUE=8
-METRIC_FIELD=radix_prefix_cache.logical_kv_pages TYPE=int
-METRIC_VALUE=22
-METRIC_FIELD=radix_prefix_cache.logical_ram_mib TYPE=float
-METRIC_VALUE=1077.46
-METRIC_FIELD=radix_prefix_cache.misses TYPE=int
-METRIC_VALUE=1
-METRIC_FIELD=radix_prefix_cache.nodes TYPE=int
-METRIC_VALUE=26
-METRIC_FIELD=radix_prefix_cache.tokens_saved TYPE=int
-METRIC_VALUE=96
-METRIC_FIELD=radix_prefix_cache.unique_kv_pages TYPE=int
-METRIC_VALUE=22
-METRIC_FIELD=radix_prefix_cache.unique_ram_mib TYPE=float
-METRIC_VALUE=1077.46
-METRIC_FIELD=requests_total TYPE=int
-METRIC_VALUE=9
-METRIC_FIELD=speculative TYPE=dict
-METRIC_FIELD=speculative.accepted TYPE=int
-METRIC_VALUE=358
-METRIC_FIELD=speculative.avg_tokens_per_round TYPE=float
-METRIC_VALUE=3.266
-METRIC_FIELD=speculative.branch_b_wins TYPE=int
-METRIC_VALUE=7
-METRIC_FIELD=speculative.drafted TYPE=int
-METRIC_VALUE=644
-METRIC_FIELD=speculative.enabled TYPE=bool
-METRIC_VALUE=True
-METRIC_FIELD=speculative.grammar_forced_tokens TYPE=int
-METRIC_VALUE=0
-METRIC_FIELD=speculative.rounds TYPE=int
-METRIC_VALUE=158
-METRIC_FIELD=status TYPE=str
-METRIC_FIELD=tokens_processed TYPE=int
-METRIC_VALUE=1118
-=== MONITOR COLLECTOR SCHEMA ===
-COLLECTOR_LINE=6 $curl = curl_init('http://127.0.0.1:8080/v1/models');
-COLLECTOR_LINE=8 CURLOPT_RETURNTRANSFER => true,
-COLLECTOR_LINE=17 if (!is_string($body) || $status !== 200) return null;
-COLLECTOR_LINE=20 return is_string($id) && strlen($id) <= 256 ? $id : null;
-COLLECTOR_LINE=23 function collectLlmMetrics(): array
-COLLECTOR_LINE=32 $metrics = array_fill_keys($allowed, null);
-COLLECTOR_LINE=33 $curl = curl_init('http://127.0.0.1:8080/metrics');
-COLLECTOR_LINE=35 CURLOPT_RETURNTRANSFER => true,
-COLLECTOR_LINE=45 return ['available' => false, 'metrics' => $metrics];
-COLLECTOR_LINE=48 if (preg_match('/^llamacpp:([a-z_]+)\s+(\S+)(?:\s+\d+)?\s*$/D', $line, $match)
-COLLECTOR_LINE=49 && array_key_exists($match[1], $metrics)
-COLLECTOR_LINE=53 $metrics[$match[1]] = $value;
-COLLECTOR_LINE=57 return ['available' => !in_array(null, $metrics, true), 'metrics' => $metrics, 'model' => collectActiveModel()];
-=== APPLICATION ADAPTER PLAN ===
-AGENT_STREAM_SOURCE_RUNTIME_MATCH=PASS
-ANCHOR_config.php=PASS
-ANCHOR_index.php=PASS
-ANCHOR_agent_stream.py=PASS
-ANCHOR_agent_stream.py=PASS
-No syntax errors detected in /root/KUZ-TENSA-backups/20261225T185417Z-INT-06-10C-1ur1x455/candidate-0.php
-No syntax errors detected in /root/KUZ-TENSA-backups/20261225T185417Z-INT-06-10C-1ur1x455/candidate-1.php
-Syntax OK
-BACKUP_PATH=/root/KUZ-TENSA-backups/20261225T185417Z-INT-06-10C-1ur1x455
-BACKUP_INTEGRITY=PASS
-CANDIDATE_VALIDATION=PASS
-AGENT_STREAM_FINAL_MATCH=PASS
-CHAT_STATUS=PASS
-CHAT_ACTIVE_MODEL=PASS
-APPLICATION_LABELS_UPDATED=PASS
-GIT_RAG_EMBEDDINGS_UNCHANGED=1
-=== AGENT EXECUTION CONTRACT ===
-FILE=core/agent_engine.py
-FUNCTION=dispatch SIGNATURE=name, raw, allowed_tools=TOOL_NAMES
-CLASS=NoRedirect
-METHOD=redirect_request SIGNATURE=self, *args, **kwargs
-FUNCTION=request SIGNATURE=messages, tool_names=TOOL_NAMES
-CLASS=AgentEngine
-METHOD=__init__ SIGNATURE=self, telemetry, transport=request, batch_id=None, allowed_tools=TOOL_NAMES
-METHOD=run SIGNATURE=self, agent_id, instruction, prompt
-FILE=core/agent_stream.py
-FUNCTION=stream_request SIGNATURE=messages, tool_names=TOOL_NAMES, tool_choice=None
-FILE=tools/agent_runtime_daemon.py
-CLASS=StageFailure
-METHOD=__init__ SIGNATURE=self, kind
-FUNCTION=main SIGNATURE=
-=== APACHE VHOST MAPPING ===
-*:80                   10.141.52.19 (/etc/apache2/sites-enabled/kuzchat-llm-duo.conf:1)
-=== FINAL VALIDATION ===
-EXTENSA_PID_UNCHANGED=PASS
-EXTENSA_FINAL_ACTIVE=PASS
-AGENTS_FINAL_ACTIVE=PASS
-MONITOR_SCHEMA_INVENTORY=PASS
-=== GIT STATUS ===
-## main...origin/main
- M app/config.php
- M public/index.php
-## main...origin/main
- M config/kuzai-agents.service
- M core/agent_engine.py
- M core/agent_stream.py
-EXTENSA_RESTART_REQUESTED=0
-AGENTS_RESTART_REQUESTED=0
-MONITOR_MODIFIED=0
-GIT_RAG_MODIFIED=0
-LLAMA_CPP_START_REQUESTED=0
-TRAINING_STARTED=0
-BLIND_ACCESS=0
-V87_STARTED=0
-STEP_STATUS=PASS
-NEXT_ACTION=MONITOR_ADAPTER_AND_AGENT_E2E
+=== KUZAI-CHAT HTTP E2E ===
+Traceback (most recent call last):
+  File "<stdin>", line 55, in <module>
+  File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 404: Not Found
+STEP_STATUS=FAIL
+EXIT_CODE=1
