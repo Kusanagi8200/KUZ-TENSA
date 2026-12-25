@@ -1,155 +1,143 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T17:21:02Z
-SOURCE_COMMIT=0b972c04ef41cd6fb1c79fe11921baba816e71ea
+TIMESTAMP_UTC=2026-12-25T17:27:39Z
+SOURCE_COMMIT=5ef2ca065ed681caf368c5704f02b386974db45c
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-07D-02C-COUNTER-SEMANTICS
+STEP_ID=KUZ-TENSA-07D-02D-R1-SAFE-RECOVERY
+ORIGINAL_REPORT_PRESENT=PASS
 GIT_PREFLIGHT=PASS
 REFERENCE_INTEGRITY=PASS
 EXCLUSIVE_STATE=PASS
-ANALYSIS_PATH=/opt/KUZ-TENSA/logs/20261225T172102Z-07D-02C-tCs9Qi
-
-=== ENGINE_STATS ===
-64: uint64_t nvme_kv_page_spills{0};
-65: uint64_t nvme_kv_page_reads{0};
-245: inline bool should_spill_kv_page_to_nvme(uint32_t current_host_pages,
-253: return current_host_pages >= explicit_host_cap;
-578: uint32_t max_kv_pages() const { return max_kv_pages_; }
-579: uint32_t allocated_kv_pages() const { return allocated_kv_pages_; }
-581: static constexpr uint32_t kv_page_tokens() { return kernels::QsaKvView::kPageTokens; }
-582: uint32_t vram_kv_pages() const { return vram_kv_pages_; }
-583: uint32_t host_kv_pages() const { return host_kv_pages_; }
-584: uint32_t free_host_kv_pool_pages() const { return static_cast<uint32_t>(free_host_kv_pool_.size()); }
-593: bool stage_nvme_kv_pages(uint32_t qsa_layer,
-599: bool ensure_kv_pages(uint32_t needed_tokens, std::string& err, bool allow_spill_unwritten = false);
-600: bool release_kv_pages(std::string& err, bool reclaim_host_pool = true);
-604: uint64_t kv_page_bytes() const { return kv_view(0u).page_bytes(); }
-614: RadixCacheStats radix_cache_stats() const {
-921: uint32_t max_kv_pages_{0};
-922: uint32_t allocated_kv_pages_{0};
-923: uint32_t vram_kv_pages_{0};
-927: uint32_t host_kv_pages_{0};
-953: std::vector<KvPageMeta> kv_pages_;
-954: std::vector<std::pair<void*, uint8_t*>> free_host_kv_pool_;
-EXTRACTED_LINES=219
-
-=== SERVER_INTERFACE ===
-42: std::optional<uint32_t> kv_page_tokens;
-237: out.radix = e->radix_cache_stats();
-240: if constexpr (requires { e->kv_page_tokens(); }) out.kv_page_tokens = e->kv_page_tokens();
-EXTRACTED_LINES=122
-
-=== CACHE_STATS ===
-325: const auto rc = radix_cache_stats();
-341: const auto live = std::min(allocated_kv_pages_, (static_cast<uint32_t>(std::max(0, pos_)) + page - 1) / page);
-344: const auto& p = kv_pages_[i];
-359: if (n_pages > allocated_kv_pages_) return true;
-738: // Phase 13A: Stream large disk checkpoints (> 1.5 GiB) directly into live kv_pages_ (0 RAM doubling!).
-753: if (!release_kv_pages(perr, /*reclaim_host_pool=*/false)) return false;
-755: if (!ensure_kv_pages(static_cast<uint32_t>(hdr_info.pos), perr, /*allow_spill_unwritten=*/true)) {
-865: if (cp.state_bytes.size() != state_zero_bytes_ || cp.kv_page_data.size() != cp.kv_pages) {
-871: if (!release_kv_pages(err, /*reclaim_host_pool=*/false)) return false;
-873: if (!ensure_kv_pages(static_cast<uint32_t>(cp.pos), err, /*allow_spill_unwritten=*/true)) return false;
-EXTRACTED_LINES=178
-
-=== CLI_STATS ===
-1194: const auto rc = eng->radix_cache_stats();
-EXTRACTED_LINES=61
-
-=== HTTP_METRICS ===
-655: if (req.method == "GET" && (req.path == "/health" || req.path == "/")) return true;
-3515: if (req.method == "GET" && (req.path == "/health" || req.path == "/")) {
-3548: if (req.method == "GET" && req.path == "/metrics") {
-EXTRACTED_LINES=137
-
-=== NVME_ACCOUNTING ===
-1760: kv_pages_[p] = KvPageMeta{true, vram_kv_pages_, nullptr, dev_p, nullptr, nullptr, -1};
-1761: ++vram_kv_pages_;
-1770: for (uint32_t i = start_idx; i < allocated_kv_pages_; ++i) {
-1771: if (kv_pages_[i].in_vram) {
-1777: // Phase 13A: Cold-KV NVMe spill tier (ONLY activates when host_kv_pages_ hits explicit cap or
-1780: (host_kv_page_cap_ == UINT32_MAX && nvme_spill_enabled_ && free_host_kv_pool_.empty())
-1784: host_kv_pages_, host_kv_page_cap_, mem_avail, page_bytes,
-1799: allow_spill_unwritten ? allocated_kv_pages_ : std::min<uint32_t>(allocated_kv_pages_, write_start_page);
-1805: if (!kv_pages_[i].in_vram && kv_pages_[i].host_ptr != nullptr && kv_pages_[i].nvme_slot < 0) {
-1849: if (host_kv_pages_ > 0u) --host_kv_pages_;
-1853: ++stats_.nvme_kv_page_spills;
-1891: if (!cuda_copy_d2h_async(h_nvme_spill_bounce_.data(), kv_pages_[cold].dev_ptr, page_bytes, stream_, err) ||
-1903: uint8_t* reused_vram = kv_pages_[cold].dev_ptr;
-1904: const uint32_t reused_slab = kv_pages_[cold].vram_slab;
-1905: kv_pages_[cold] = KvPageMeta{false, 0u, nullptr, nullptr, idx_vp, idx_hp, static_cast<int32_t>(slot)};
-1911: ++stats_.nvme_kv_page_spills;
-1912: kv_pages_[p] = KvPageMeta{true, reused_slab, nullptr, reused_vram, nullptr, nullptr, -1};
-1921: if (!free_host_kv_pool_.empty()) {
-1922: host_p = free_host_kv_pool_.back().first;
-1923: host_dev_p = free_host_kv_pool_.back().second;
-1924: free_host_kv_pool_.pop_back();
-1934: free_host_kv_pool_.emplace_back(host_p, host_dev_p);
-1940: const uint8_t* src_idx = kv_pages_[cold].dev_ptr +
-1945: free_host_kv_pool_.emplace_back(host_p, host_dev_p);
-1950: if (!cuda_copy_d2h_async(host_p, kv_pages_[cold].dev_ptr, page_bytes, stream_, err) ||
-1953: free_host_kv_pool_.emplace_back(host_p, host_dev_p);
-1956: uint8_t* reused_vram = kv_pages_[cold].dev_ptr;
-1957: const uint32_t reused_slab = kv_pages_[cold].vram_slab;
-1958: kv_pages_[cold] = KvPageMeta{false, 0u, host_p, host_dev_p, idx_vp, nullptr, -1};
-1959: ++host_kv_pages_;
-1962: kv_pages_[p] = KvPageMeta{true, reused_slab, nullptr, reused_vram, nullptr, nullptr, -1};
-1967: kv_pages_[p] = KvPageMeta{false, 0u, host_p, host_dev_p, idx_vp, nullptr, -1};
-1968: ++host_kv_pages_;
-1974: ++allocated_kv_pages_;
-1980: static_cast<uint64_t>(allocated_kv_pages_) * sizeof(uint8_t*), stream_, err)) {
-1984: static_cast<uint64_t>(allocated_kv_pages_) * sizeof(uint8_t*), stream_, err)) {
-1990: bool Qwen4Engine::release_kv_pages(std::string& err, bool reclaim_host_pool) {
-1991: const bool has_work = (allocated_kv_pages_ > 0u) || (nvme_spilled_pages_ > 0u) ||
-1993: (reclaim_host_pool && (!free_host_kv_pool_.empty() || !nvme_stage_chunks_.empty()));
-2002: for (uint32_t i = 0; i < allocated_kv_pages_; ++i) {
-2003: if (kv_pages_[i].host_ptr) {
-2005: cuda_free_pinned_small(kv_pages_[i].host_ptr);
-2007: free_host_kv_pool_.emplace_back(kv_pages_[i].host_ptr, kv_pages_[i].dev_ptr);
-2010: if (kv_pages_[i].idx_host_ptr) {
-2011: cuda_free_pinned_small(kv_pages_[i].idx_host_ptr);
-2013: kv_pages_[i] = KvPageMeta{};
-2021: host_kv_pages_ = 0;
-2022: allocated_kv_pages_ = 0;
-2023: vram_kv_pages_ = 0;
-EXTRACTED_LINES=229
-
-=== HTTP ROUTE CANDIDATES ===
-ROUTE=/health LINE=655
-ROUTE=/v1/messages LINE=3466
-ROUTE=/v1/messages/count_tokens LINE=3466
-ROUTE=/health LINE=3515
-ROUTE=/v1/models LINE=3536
-ROUTE=/v1/messages/count_tokens LINE=3542
-ROUTE=/metrics LINE=3548
-ROUTE=/v1/chat/completions LINE=3555
-ROUTE=/v1/messages LINE=3556
-ROUTE=/v1/responses LINE=3557
-ROUTE=/v1/messages LINE=3716
-ROUTE=/v1/chat/completions LINE=3726
-ROUTE=/v1/messages LINE=3726
-ROUTE=/v1/responses LINE=3726
-ROUTE=/v1/messages LINE=3769
-ROUTE=/v1/responses LINE=3771
-HTTP_ROUTE_CANDIDATES=16
-COUNTER_DEFINITION_EXTRACTION=PASS
-SERVER_INTERFACE_EXTRACTION=PASS
-RUNTIME_COUNTER_VALIDATION=PENDING
-fc6a6a842f286720c5daf7cda768cfa5f0726b2398c4c1fe1ef1b22d8b0ad0c0  SHA256SUMS
+ANALYSIS_PATH=/opt/KUZ-TENSA/logs/20261225T172707Z-07D-02D-Nh6z2K
+MATCH_COUNT=5
+MATCH_COUNT=18
+MATCH_COUNT=17
+MATCH_COUNT=25
+MATCH_COUNT=14
+MATCH_COUNT=6
+METRIC_FIELD_CANDIDATES=2
+NATIVE_INTERFACE_EXTRACTION=PASS
+METRICS_RUNTIME_VALIDATION=PENDING
 ANALYSIS_ARTIFACT_INTEGRITY=PASS
 ENGINE_SOURCE_UNCHANGED=PASS
 ENGINE_BINARY_UNCHANGED=PASS
 LLAMA_CPP_ACTIVE=0
 LLAMA_CPP_ENABLED=0
-COUNTER_SEMANTICS_EXTRACTION=PASS
+NATIVE_TELEMETRY_INTERFACE_INVENTORY=PASS
 EXIT_CODE=0
+STEP_STATUS=PASS
+RECOVERED_ARTIFACT_INTEGRITY=PASS
+CATEGORY=METRICS_HANDLER
+ENTRIES=5
+SOURCE_REF=src/server/http_server.cpp:1041
+SOURCE_REF=src/server/http_server.cpp:1082
+SOURCE_REF=src/server/http_server.cpp:2999
+SOURCE_REF=src/server/http_server.cpp:3548
+SOURCE_REF=include/extensa/server/http_server.hpp:174
+CATEGORY=KV_EXPORT
+ENTRIES=18
+SOURCE_REF=src/server/http_server.cpp:1051
+SOURCE_REF=include/extensa/server/engine_iface.hpp:42
+SOURCE_REF=include/extensa/server/engine_iface.hpp:240
+SOURCE_REF=include/extensa/models/qwen4_moe/engine.hpp:64
+SOURCE_REF=include/extensa/models/qwen4_moe/engine.hpp:65
+SOURCE_REF=include/extensa/models/qwen4_moe/engine.hpp:579
+SOURCE_REF=include/extensa/models/qwen4_moe/engine.hpp:581
+SOURCE_REF=include/extensa/models/qwen4_moe/engine.hpp:582
+SOURCE_REF=include/extensa/models/qwen4_moe/engine.hpp:583
+SOURCE_REF=include/extensa/models/qwen4_moe/engine.hpp:584
+SOURCE_REF=include/extensa/models/qwen4_moe/engine.hpp:585
+SOURCE_REF=include/extensa/models/qwen4_moe/engine.hpp:589
+SOURCE_REF=include/extensa/models/qwen4_moe/engine.hpp:591
+SOURCE_REF=include/extensa/models/qwen4_moe/engine.hpp:604
+SOURCE_REF=include/extensa/models/qwen4_moe/engine.hpp:922
+SOURCE_REF=include/extensa/models/qwen4_moe/engine.hpp:923
+SOURCE_REF=include/extensa/models/qwen4_moe/engine.hpp:927
+SOURCE_REF=include/extensa/models/qwen4_moe/engine.hpp:928
+CATEGORY=STATS_SNAPSHOT
+ENTRIES=17
+SOURCE_REF=src/server/http_server.cpp:1041
+SOURCE_REF=src/server/http_server.cpp:1044
+SOURCE_REF=src/server/http_server.cpp:1068
+SOURCE_REF=src/server/http_server.cpp:1077
+SOURCE_REF=src/server/http_server.cpp:1078
+SOURCE_REF=src/server/http_server.cpp:3000
+SOURCE_REF=include/extensa/server/engine_iface.hpp:26
+SOURCE_REF=include/extensa/server/engine_iface.hpp:61
+SOURCE_REF=include/extensa/server/engine_iface.hpp:116
+SOURCE_REF=include/extensa/server/engine_iface.hpp:223
+SOURCE_REF=include/extensa/server/engine_iface.hpp:226
+SOURCE_REF=include/extensa/server/engine_iface.hpp:237
+SOURCE_REF=include/extensa/models/qwen4_moe/engine.hpp:54
+SOURCE_REF=include/extensa/models/qwen4_moe/engine.hpp:614
+SOURCE_REF=include/extensa/models/qwen4_moe/engine.hpp:620
+SOURCE_REF=include/extensa/models/qwen4_moe/engine.hpp:869
+SOURCE_REF=src/main.cpp:1194
+CATEGORY=CONCURRENCY
+ENTRIES=25
+SOURCE_REF=src/server/http_server.cpp:14
+SOURCE_REF=src/server/http_server.cpp:25
+SOURCE_REF=src/server/http_server.cpp:57
+SOURCE_REF=src/server/http_server.cpp:62
+SOURCE_REF=src/server/http_server.cpp:69
+SOURCE_REF=src/server/http_server.cpp:76
+SOURCE_REF=src/server/http_server.cpp:77
+SOURCE_REF=src/server/http_server.cpp:1066
+SOURCE_REF=src/server/http_server.cpp:1094
+SOURCE_REF=src/server/http_server.cpp:1113
+SOURCE_REF=src/server/http_server.cpp:1122
+SOURCE_REF=src/server/http_server.cpp:1128
+SOURCE_REF=src/server/http_server.cpp:1140
+SOURCE_REF=src/server/http_server.cpp:3142
+SOURCE_REF=src/server/http_server.cpp:3153
+SOURCE_REF=src/server/http_server.cpp:3172
+SOURCE_REF=src/server/http_server.cpp:3180
+SOURCE_REF=src/server/http_server.cpp:3190
+SOURCE_REF=src/server/http_server.cpp:3193
+SOURCE_REF=src/server/http_server.cpp:3397
+SOURCE_REF=src/server/http_server.cpp:3398
+SOURCE_REF=include/extensa/models/qwen4_moe/engine.hpp:644
+SOURCE_REF=include/extensa/models/qwen4_moe/engine.hpp:1365
+SOURCE_REF=src/main.cpp:26
+SOURCE_REF=src/main.cpp:289
+CATEGORY=SERVER_OPTIONS
+ENTRIES=14
+SOURCE_REF=src/main.cpp:209
+SOURCE_REF=src/main.cpp:210
+SOURCE_REF=src/main.cpp:211
+SOURCE_REF=src/main.cpp:212
+SOURCE_REF=src/main.cpp:213
+SOURCE_REF=src/main.cpp:1454
+SOURCE_REF=src/main.cpp:1476
+SOURCE_REF=src/main.cpp:1511
+SOURCE_REF=src/main.cpp:1549
+SOURCE_REF=src/main.cpp:1554
+SOURCE_REF=src/main.cpp:1556
+SOURCE_REF=src/main.cpp:1580
+SOURCE_REF=src/main.cpp:1598
+SOURCE_REF=src/main.cpp:1600
+CATEGORY=SERVER_DISPATCH
+ENTRIES=6
+SOURCE_REF=src/main.cpp:1011
+SOURCE_REF=src/main.cpp:1639
+SOURCE_REF=src/main.cpp:1727
+SOURCE_REF=src/main.cpp:1750
+SOURCE_REF=src/main.cpp:1802
+SOURCE_REF=src/main.cpp:1804
+METRIC_FIELD=kv_page_tokens
+METRIC_FIELD=kv_vram_cap_pages
+MANIFEST_SHA256=e774617897c40c22e6951b122e90f8048aa506cee91cd0d7bbd290b6d6dba9bc
+ORIGINAL_ANALYSIS_STATUS=PASS
+RECOVERY_STATUS=PASS
+STEP_STATUS=PASS
+NEXT_ACTION=DESIGN_ISOLATED_API_TELEMETRY_TEST
+RAW_SOURCE_PUBLISHED=0
+SECURITY_FILTER_DISABLED=0
 ENGINE_MODIFIED=0
 NEW_INFERENCE_STARTED=0
 API_SERVER_STARTED=0
 LLAMA_CPP_START_REQUESTED=0
 TRAINING_STARTED=0
 V87_STARTED=0
-STEP_STATUS=PASS
-NEXT_ACTION=SELECT_NATIVE_TELEMETRY_INTERFACE
