@@ -1,468 +1,130 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-25T17:17:03Z
-SOURCE_COMMIT=4e2f37e95fd44dfed18bc910e98827e71b73e811
+TIMESTAMP_UTC=2026-12-25T17:18:07Z
+SOURCE_COMMIT=3e15259ae391842adc6b9b0a6898bb7e92f18003
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZ-TENSA-07D-01-INSTRUMENTATION-INVENTORY
+STEP_ID=KUZ-TENSA-07D-02A-EXTERNAL-PROBES
 GIT_PREFLIGHT=PASS
 ENGINE_REFERENCE_INTEGRITY=PASS
 EXCLUSIVE_STATE=PASS
-SOURCE_FILES_SCANNED=58
-
-=== KV_VRAM ===
-MATCH_COUNT=48
-src/models/qwen4_moe/engine_cache.cpp:341
-src/models/qwen4_moe/engine_cache.cpp:359
-src/models/qwen4_moe/engine_cache.cpp:598
-src/models/qwen4_moe/engine_init.cpp:259
-src/models/qwen4_moe/engine_init.cpp:260
-src/models/qwen4_moe/engine_init.cpp:481
-src/models/qwen4_moe/engine_init.cpp:482
-src/models/qwen4_moe/engine_init.cpp:614
-src/models/qwen4_moe/engine_init.cpp:615
-src/models/qwen4_moe/engine_init.cpp:616
-src/models/qwen4_moe/engine_init.cpp:618
-src/models/qwen4_moe/engine_init.cpp:619
-src/models/qwen4_moe/engine_init.cpp:632
-src/models/qwen4_moe/engine_init.cpp:635
-src/models/qwen4_moe/engine_init.cpp:1351
-src/models/qwen4_moe/engine_init.cpp:1357
-src/models/qwen4_moe/engine_init.cpp:1362
-src/models/qwen4_moe/engine_init.cpp:1375
-src/models/qwen4_moe/engine_init.cpp:1386
-src/models/qwen4_moe/engine_init.cpp:1435
-src/models/qwen4_moe/engine_init.cpp:1456
-src/models/qwen4_moe/engine_init.cpp:1461
-src/models/qwen4_moe/engine_init.cpp:1502
-src/models/qwen4_moe/engine_init.cpp:1519
-src/models/qwen4_moe/engine_init.cpp:1558
-src/models/qwen4_moe/engine_init.cpp:1565
-src/models/qwen4_moe/engine_init.cpp:1566
-src/models/qwen4_moe/engine_init.cpp:1579
-src/models/qwen4_moe/engine_init.cpp:1580
-src/models/qwen4_moe/engine_init.cpp:1644
-src/models/qwen4_moe/engine_init.cpp:1726
-src/models/qwen4_moe/engine_init.cpp:1729
-src/models/qwen4_moe/engine_init.cpp:1731
-src/models/qwen4_moe/engine_init.cpp:1739
-src/models/qwen4_moe/engine_init.cpp:1740
-src/models/qwen4_moe/engine_init.cpp:1741
-src/models/qwen4_moe/engine_init.cpp:1760
-src/models/qwen4_moe/engine_init.cpp:1761
-src/models/qwen4_moe/engine_init.cpp:1770
-src/models/qwen4_moe/engine_init.cpp:1799
-src/models/qwen4_moe/engine_init.cpp:1974
-src/models/qwen4_moe/engine_init.cpp:1980
-src/models/qwen4_moe/engine_init.cpp:1984
-src/models/qwen4_moe/engine_init.cpp:1991
-src/models/qwen4_moe/engine_init.cpp:2002
-src/models/qwen4_moe/engine_init.cpp:2022
-src/models/qwen4_moe/engine_init.cpp:2023
-src/models/qwen4_moe/engine_init.cpp:2211
-
-=== KV_HOST ===
-MATCH_COUNT=31
-src/models/qwen4_moe/engine_cache.cpp:759
-src/models/qwen4_moe/engine_cache.cpp:876
-src/models/qwen4_moe/engine_init.cpp:249
-src/models/qwen4_moe/engine_init.cpp:258
-src/models/qwen4_moe/engine_init.cpp:641
-src/models/qwen4_moe/engine_init.cpp:642
-src/models/qwen4_moe/engine_init.cpp:644
-src/models/qwen4_moe/engine_init.cpp:646
-src/models/qwen4_moe/engine_init.cpp:1100
-src/models/qwen4_moe/engine_init.cpp:1101
-src/models/qwen4_moe/engine_init.cpp:1102
-src/models/qwen4_moe/engine_init.cpp:1103
-src/models/qwen4_moe/engine_init.cpp:1105
-src/models/qwen4_moe/engine_init.cpp:1777
-src/models/qwen4_moe/engine_init.cpp:1780
-src/models/qwen4_moe/engine_init.cpp:1784
-src/models/qwen4_moe/engine_init.cpp:1849
-src/models/qwen4_moe/engine_init.cpp:1855
-src/models/qwen4_moe/engine_init.cpp:1921
-src/models/qwen4_moe/engine_init.cpp:1922
-src/models/qwen4_moe/engine_init.cpp:1923
-src/models/qwen4_moe/engine_init.cpp:1924
-src/models/qwen4_moe/engine_init.cpp:1934
-src/models/qwen4_moe/engine_init.cpp:1945
-src/models/qwen4_moe/engine_init.cpp:1953
-src/models/qwen4_moe/engine_init.cpp:1959
-src/models/qwen4_moe/engine_init.cpp:1968
-src/models/qwen4_moe/engine_init.cpp:1993
-src/models/qwen4_moe/engine_init.cpp:2007
-src/models/qwen4_moe/engine_init.cpp:2021
-src/models/qwen4_moe/engine_init.cpp:2026
-
-=== KV_NVME ===
-MATCH_COUNT=25
-src/models/qwen4_moe/engine_decode.cpp:207
-src/models/qwen4_moe/engine_decode.cpp:216
-src/models/qwen4_moe/engine_decode.cpp:219
-src/models/qwen4_moe/engine_decode.cpp:802
-src/models/qwen4_moe/engine_decode.cpp:2967
-src/models/qwen4_moe/engine_decode.cpp:2993
-src/models/qwen4_moe/engine_decode.cpp:3031
-src/models/qwen4_moe/engine_init.cpp:638
-src/models/qwen4_moe/engine_init.cpp:1326
-src/models/qwen4_moe/engine_init.cpp:1452
-src/models/qwen4_moe/engine_init.cpp:1783
-src/models/qwen4_moe/engine_init.cpp:1853
-src/models/qwen4_moe/engine_init.cpp:1911
-src/models/qwen4_moe/engine_prefill.cpp:91
-src/models/qwen4_moe/engine_prefill.cpp:93
-src/models/qwen4_moe/engine_prefill.cpp:102
-src/models/qwen4_moe/engine_prefill.cpp:105
-src/models/qwen4_moe/engine_prefill.cpp:2287
-src/models/qwen4_moe/engine_prefill.cpp:2311
-src/models/qwen4_moe/engine_prefill.cpp:2432
-src/models/qwen4_moe/engine_prefill.cpp:2476
-src/models/qwen4_moe/engine_prefill.cpp:2578
-src/models/qwen4_moe/engine_prefill.cpp:2624
-src/models/qwen4_moe/engine_prefill.cpp:2692
-src/models/qwen4_moe/engine_prefill.cpp:2716
-
-=== KV_EVICTION ===
-MATCH_COUNT=31
-src/core/radix_prefix_cache.cpp:1525
-src/models/qwen4_moe/engine_cache.cpp:339
-src/models/qwen4_moe/engine_init.cpp:256
-src/models/qwen4_moe/engine_init.cpp:623
-src/models/qwen4_moe/engine_init.cpp:625
-src/models/qwen4_moe/engine_init.cpp:647
-src/models/qwen4_moe/engine_init.cpp:1156
-src/models/qwen4_moe/engine_init.cpp:1334
-src/models/qwen4_moe/engine_init.cpp:1474
-src/models/qwen4_moe/engine_init.cpp:1515
-src/models/qwen4_moe/engine_init.cpp:1681
-src/models/qwen4_moe/engine_init.cpp:1716
-src/models/qwen4_moe/engine_init.cpp:1765
-src/models/qwen4_moe/engine_init.cpp:1777
-src/models/qwen4_moe/engine_init.cpp:1783
-src/models/qwen4_moe/engine_init.cpp:1792
-src/models/qwen4_moe/engine_init.cpp:1795
-src/models/qwen4_moe/engine_init.cpp:1799
-src/models/qwen4_moe/engine_init.cpp:1839
-src/models/qwen4_moe/engine_init.cpp:1850
-src/models/qwen4_moe/engine_init.cpp:1855
-src/models/qwen4_moe/engine_init.cpp:1890
-src/models/qwen4_moe/engine_init.cpp:1891
-src/models/qwen4_moe/engine_init.cpp:1897
-src/models/qwen4_moe/engine_init.cpp:1898
-src/models/qwen4_moe/engine_init.cpp:1908
-src/models/qwen4_moe/engine_init.cpp:1991
-src/models/qwen4_moe/engine_init.cpp:2019
-src/models/qwen4_moe/engine_prefill.cpp:91
-src/models/qwen4_moe/engine_prefill_cache.cpp:95
-src/server/http_server.cpp:3051
-
-=== KV_COUNTERS ===
-MATCH_COUNT=135
-src/core/radix_prefix_cache.cpp:140
-src/core/radix_prefix_cache.cpp:151
-src/core/radix_prefix_cache.cpp:177
-src/core/radix_prefix_cache.cpp:179
-src/core/radix_prefix_cache.cpp:180
-src/core/radix_prefix_cache.cpp:186
-src/core/radix_prefix_cache.cpp:193
-src/core/radix_prefix_cache.cpp:225
-src/core/radix_prefix_cache.cpp:226
-src/core/radix_prefix_cache.cpp:254
-src/core/radix_prefix_cache.cpp:255
-src/core/radix_prefix_cache.cpp:474
-src/core/radix_prefix_cache.cpp:475
-src/core/radix_prefix_cache.cpp:496
-src/core/radix_prefix_cache.cpp:550
-src/core/radix_prefix_cache.cpp:652
-src/core/radix_prefix_cache.cpp:863
-src/core/radix_prefix_cache.cpp:1157
-src/core/radix_prefix_cache.cpp:1161
-src/core/radix_prefix_cache.cpp:1248
-src/core/radix_prefix_cache.cpp:1252
-src/core/radix_prefix_cache.cpp:1312
-src/core/radix_prefix_cache.cpp:1427
-src/core/radix_prefix_cache.cpp:1428
-src/core/radix_prefix_cache.cpp:1432
-src/core/radix_prefix_cache.cpp:1435
-src/core/radix_prefix_cache.cpp:1449
-src/core/radix_prefix_cache.cpp:1500
-src/core/radix_prefix_cache.cpp:1591
-src/core/radix_prefix_cache.cpp:1619
-src/core/radix_prefix_cache.cpp:1665
-src/core/radix_prefix_cache.cpp:1707
-src/core/radix_prefix_cache.cpp:1775
-src/core/radix_prefix_cache.cpp:1778
-src/core/radix_prefix_cache.cpp:1792
-src/core/radix_prefix_cache.cpp:1860
-src/core/radix_prefix_cache.cpp:1913
-src/core/radix_prefix_cache.cpp:1942
-src/core/radix_prefix_cache.cpp:1951
-src/core/radix_prefix_cache.cpp:1955
-src/core/radix_prefix_cache.cpp:1957
-src/core/radix_prefix_cache.cpp:1964
-src/core/radix_prefix_cache.cpp:1970
-src/core/radix_prefix_cache.cpp:2047
-src/core/radix_prefix_cache.cpp:2050
-src/core/radix_prefix_cache.cpp:2051
-src/core/radix_prefix_cache.cpp:2054
-src/core/radix_prefix_cache.cpp:2101
-src/core/radix_prefix_cache.cpp:2104
-src/core/radix_prefix_cache.cpp:2106
-src/core/radix_prefix_cache.cpp:2244
-src/core/radix_prefix_cache.cpp:2283
-src/core/radix_prefix_cache.cpp:2284
-src/core/radix_prefix_cache.cpp:2288
-src/core/radix_prefix_cache.cpp:2315
-src/core/radix_prefix_cache.cpp:2354
-src/core/radix_prefix_cache.cpp:2355
-src/core/radix_prefix_cache.cpp:2381
-src/core/radix_prefix_cache.cpp:2400
-src/core/radix_prefix_cache.cpp:2401
-ADDITIONAL_MATCHES_OMITTED=1
-
-=== MEMORY_TRANSFER ===
-MATCH_COUNT=42
-src/core/memory.cu:248
-src/core/memory.cu:281
-src/core/memory.cu:402
-src/core/memory.cu:562
-src/core/memory.cu:576
-src/core/memory.cu:577
-src/core/memory.cu:579
-src/core/memory.cu:581
-src/core/memory.cu:584
-src/core/memory.cu:601
-src/core/memory.cu:771
-src/core/memory.cu:772
-src/core/memory.cu:802
-src/core/memory.cu:829
-src/core/memory.cu:830
-src/core/memory.cu:881
-src/core/memory.cu:993
-src/core/memory.cu:994
-src/core/memory.cu:1021
-src/core/memory.cu:1222
-src/core/memory.cu:1225
-src/core/memory.cu:1232
-src/core/memory.cu:1236
-src/core/memory.cu:1238
-src/core/memory.cu:1242
-src/core/memory.cu:1244
-src/core/memory.cu:1248
-src/core/memory.cu:1250
-src/core/memory.cu:1309
-src/core/memory.cu:1314
-src/core/memory.cu:1320
-src/models/qwen4_moe/weights.cpp:1896
-src/ops/gemm.cu:1755
-src/ops/gemm.cu:1756
-src/ops/gemm.cu:1797
-src/ops/gemm.cu:1798
-src/ops/gemm.cu:1855
-src/ops/gemv_q6_lmhead.cu:2144
-src/ops/gemv_q6_lmhead.cu:2147
-src/ops/gemv_q6_lmhead.cu:2154
-src/ops/gemv_q6_lmhead.cu:2286
-src/ops/gemv_sm61.cu:2564
-
-=== PCIE ===
-MATCH_COUNT=10
-src/models/qwen4_moe/config.cpp:269
-src/models/qwen4_moe/engine_decode.cpp:1555
-src/models/qwen4_moe/engine_decode.cpp:1562
-src/models/qwen4_moe/engine_decode.cpp:1567
-src/models/qwen4_moe/engine_init.cpp:538
-src/models/qwen4_moe/engine_init.cpp:541
-src/models/qwen4_moe/engine_init.cpp:559
-src/models/qwen4_moe/engine_init.cpp:762
-src/models/qwen4_moe/engine_init.cpp:766
-src/models/qwen4_moe/engine_prefill.cpp:470
-
-=== PROFILING ===
-MATCH_COUNT=0
-
-=== CACHE ===
-MATCH_COUNT=73
-src/core/radix_prefix_cache.cpp:1
-src/core/radix_prefix_cache.cpp:661
-src/core/radix_prefix_cache.cpp:666
-src/core/radix_prefix_cache.cpp:672
-src/core/radix_prefix_cache.cpp:689
-src/core/radix_prefix_cache.cpp:692
-src/core/radix_prefix_cache.cpp:700
-src/core/radix_prefix_cache.cpp:706
-src/main.cpp:7
-src/main.cpp:564
-src/main.cpp:686
-src/main.cpp:693
-src/main.cpp:723
-src/main.cpp:738
-src/main.cpp:739
-src/main.cpp:741
-src/main.cpp:841
-src/main.cpp:842
-src/main.cpp:916
-src/main.cpp:918
-src/main.cpp:1038
-src/main.cpp:1039
-src/main.cpp:1043
-src/main.cpp:1045
-src/main.cpp:1048
-src/main.cpp:1051
-src/main.cpp:1052
-src/main.cpp:1054
-src/main.cpp:1057
-src/main.cpp:1104
-src/main.cpp:1174
-src/main.cpp:1179
-src/main.cpp:1193
-src/main.cpp:1199
-src/main.cpp:1200
-src/main.cpp:1286
-src/main.cpp:1288
-src/main.cpp:1445
-src/main.cpp:1446
-src/main.cpp:1597
-src/main.cpp:1599
-src/main.cpp:1712
-src/main.cpp:1715
-src/main.cpp:1720
-src/main.cpp:1721
-src/main.cpp:1722
-src/main.cpp:1724
-src/main.cpp:1792
-src/main.cpp:1809
-src/models/qwen4_moe/engine_cache.cpp:244
-src/models/qwen4_moe/engine_cache.cpp:269
-src/models/qwen4_moe/engine_cache.cpp:558
-src/models/qwen4_moe/engine_decode.cpp:404
-src/models/qwen4_moe/engine_decode.cpp:469
-src/models/qwen4_moe/engine_decode.cpp:480
-src/models/qwen4_moe/engine_decode.cpp:1087
-src/models/qwen4_moe/engine_decode.cpp:1393
-src/models/qwen4_moe/engine_decode.cpp:1403
-src/models/qwen4_moe/engine_decode.cpp:2699
-src/models/qwen4_moe/engine_init.cpp:1121
-ADDITIONAL_MATCHES_OMITTED=1
-
-SOURCE_INSTRUMENTATION_INVENTORY=PASS
-=== GPU TELEMETRY ===
-name, memory.total [MiB], memory.used [MiB], temperature.gpu, pcie.link.gen.current, pcie.link.width.current, power.draw [W]
-NVIDIA GeForce RTX 5060 Laptop GPU, 8151 MiB, 2 MiB, 40, 4, 4, 9.79 W
-=== PCIE MONITORING CAPABILITIES ===
-
-    GPU statistics are displayed in scrolling format with one line
-    per sampling interval. Metrics to be monitored can be adjusted
-    based on the width of terminal window. Monitoring is limited to
-    a maximum of 16 devices. If no devices are specified, then up to
-    first 16 supported devices under natural enumeration (starting
-    with GPU index 0) are used for monitoring purpose.
-    It is supported on Tesla, GRID, Quadro and limited GeForce products
-    for Kepler or newer GPUs under x64 and ppc64 bare metal Linux.
-    Note: On MIG-enabled GPUs, querying the utilization of encoder,
-    decoder, jpeg, ofa, gpu, and memory is not currently supported.
-
-    Usage: nvidia-smi dmon [options]
-
-    Options include:
-    [-i | --id]:          Comma separated Enumeration index, PCI bus ID or UUID
-    [-d | --delay]:       Collection delay/interval in seconds [default=1sec]
-    [-c | --count]:       Collect specified number of samples and exit
-    [-s | --select]:      One or more metrics [default=puc]
-                          Can be any of the following:
-                              p - Power Usage and Temperature
-                              u - Utilization
-                              c - Proc and Mem Clocks
-                              v - Power and Thermal Violations
-                              m - FB, Bar1 and CC Protected Memory
-                              e - ECC Errors and PCIe Replay errors
-                              t - PCIe Rx and Tx Throughput
-    [N/A | --gpm-metrics]: Comma-separated list of GPM metrics (no space in between) to watch
-                           Available metrics:
-                               Graphics Activity           = 1
-                               SM Activity                 = 2
-                               SM Occupancy                = 3
-                               Integer Activity            = 4
-                               Tensor Activity             = 5
-                               DFMA Tensor Activity        = 6
-                               HMMA Tensor Activity        = 7
-                               IMMA Tensor Activity        = 9
-                               DRAM Activity               = 10
-                               FP64 Activity               = 11
-                               FP32 Activity               = 12
-                               FP16 Activity               = 13
-                               PCIe TX                     = 20
-                               PCIe RX                     = 21
-                               NVDEC 0-7 Activity          = 30-37
-                               NVJPG 0-7 Activity          = 40-47
-                               NVOFA 0 Activity            = 50
-                               NVLink Total RX             = 60
-                               NVLink Total TX             = 61
-                               NVLink L0-17 RX             = 62,64,66,...,96
-                               NVLink L0-17 TX             = 63,65,67,...,97
-                               C2C TOTAL TX                = 100
-                               C2C TOTAL RX                = 101
-                               C2C DATA TX                 = 102
-                               C2C DATA RX                 = 103
-                               C2C LINK0-13 TOTAL TX       = 104,108,112,...,156
-                               C2C LINK0-13 TOTAL RX       = 105,109,113,...,157
-                               C2C LINK0-13 DATA TX        = 106,110,114,...,158
-                               C2C LINK0-13 DATA RX        = 107,111,115,...,159
-                               HOSTMEM CACHE HIT           = 160
-                               HOSTMEM CACHE MISS          = 161
-                               PEERMEM CACHE HIT           = 162
-                               PEERMEM CACHE MISS          = 163
-                               DRAM CACHE HIT              = 164
-                               DRAM CACHE MISS             = 165
-                               NVENC 0-3 Activity          = 166-169
-                               GR0-7 CTXSW CYCLES ELAPSED  = 170,175,180,...,205
-                               GR0-7 CTXSW CYCLES ACTIVE   = 171,176,181,...,206
-                               GR0-7 CTXSW REQUESTS        = 172,177,182,...,207
-                               GR0-7 CTXSW ACTIVE AVERAGE  = 173,178,183,...,208
-                               GR0-7 CTXSW ACTIVE PERCENT  = 174,179,184,...,209
-
-    [N/A | --gpm-options]: options of which level of GPM metrics to monitor:
-                              d  - Display Device level GPM Metrics only
-                              m  - Display MIG level GPM Metrics only
-                              dm - Display both Device and MIG level GPM Metrics only
-                              md - Display both Device and MIG level GPM Metrics only
-    [-o | --options]:     One or more from the following:
-                              D - Include Date (YYYYMMDD) in scrolling output
-                              T - Include Time (HH:MM:SS) in scrolling output
-    [-f | --filename]:    Log to a specified file, rather than to stdout
-    [-h | --help]:        Display help information
-    [N/A | --format]:     Output format specifiers:
-                               csv - Format dmon output as a CSV
-                               nounit - Remove units line from dmon output
-                               noheader - Remove heading line from dmon output
+PROBE_PATH=/opt/KUZ-TENSA/logs/20261225T171747Z-07D-02A-2FIkhF
+=== GPU PCIE POWER PROBE ===
+# gpu    pwr  gtemp  mtemp     sm    mem    enc    dec    jpg    ofa   mclk   pclk  rxpci  txpci     fb   bar1   ccpm
+# Idx      W      C      C      %      %      %      %      %      %    MHz    MHz   MB/s   MB/s     MB     MB     MB
+    0      9     39      -     25      0      0      0      0      0   9001    225      0      2      2      2      0
+    0      8     39      -     25      0      0      0      0      0   9001   1455      0      0      2      2      0
+    0      8     39      -      0      0      0      0      0      0   9001   1545      0      1      2      2      0
+    0      7     39      -      0      0      0      0      0      0   9001   1552      0      0      2      2      0
+    0      7     39      -      0      0      0      0      0      0   9001   1552      0      1      2      2      0
+=== GPU QUERY PROBE ===
+memory.total [MiB], memory.used [MiB], temperature.gpu, power.draw [W], utilization.gpu [%], utilization.memory [%], pcie.link.gen.current, pcie.link.width.current
+8151 MiB, 2 MiB, 40, 7.17 W, 0 %, 0 %, 4, 4
+=== RAM PROBE ===
+--procs-- -----------------------mémoire--------------------- -échange- -----io---- -système- ----------cpu----------
+   r    b         swpd        libre       tampon        cache   si   so    bi    bo   in   cs  us  sy  id  wa  st  gu
+   0    0            0     22755344        63248      8763344    0    0 60372   341 1503    0   2   0  98   0   0   0
+   0    0            0     22755168        63248      8763404    0    0     0     0  206  173   0   0 100   0   0   0
+   0    0            0     22755168        63248      8763404    0    0     0     0  140  143   0   0 100   0   0   0
+   0    0            0     22755168        63248      8763404    0    0     0     0  141  142   0   0 100   0   0   0
+   0    0            0     22755168        63248      8763404    0    0     0    12  164  148   0   0 100   0   0   0
+=== NVME IO PROBE ===
+Linux 7.0.0-38-generic (fhc2) 	25/12/2026 	_x86_64_	(20 CPU)
 
 
-=== SYSTEM INSTRUMENTATION ===
-vmstat=AVAILABLE
-iostat=AVAILABLE
-pidstat=AVAILABLE
-perf=AVAILABLE
-nvme=NOT_INSTALLED
-nsys=AVAILABLE
-ncu=AVAILABLE
-=== MEMORY ===
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+nvme0n1          0,00      0,00     0,00   0,00    0,00     0,00   15,00    460,00    86,00  85,15    2,07    30,67    0,00      0,00     0,00   0,00    0,00     0,00    5,00    1,20    0,04   3,30
+
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+nvme0n1          0,00      0,00     0,00   0,00    0,00     0,00    1,00      8,00     1,00  50,00    2,00     8,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,20
+
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+nvme0n1          0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+nvme0n1          0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+nvme0n1          0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+
+
+=== PROCESS TELEMETRY ===
+Linux 7.0.0-38-generic (fhc2) 	25/12/2026 	_x86_64_	(20 CPU)
+
+18:18:03      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+18:18:04        0      6787      0,00      0,00   15592    9292   0,03  bash
+
+18:18:03      UID       PID   kB_rd/s   kB_wr/s kB_ccwr/s iodelay  Command
+18:18:04        0      6787      0,00      0,00      0,00       0  bash
+
+18:18:04      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+18:18:05        0      6787      0,00      0,00   15592    9292   0,03  bash
+
+18:18:04      UID       PID   kB_rd/s   kB_wr/s kB_ccwr/s iodelay  Command
+18:18:05        0      6787      0,00      0,00      0,00       0  bash
+
+18:18:05      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+18:18:06        0      6787      0,00      0,00   15592    9292   0,03  bash
+
+18:18:05      UID       PID   kB_rd/s   kB_wr/s kB_ccwr/s iodelay  Command
+18:18:06        0      6787      0,00      0,00      0,00       0  bash
+
+Moyenne :    UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+Moyenne :      0      6787      0,00      0,00   15592    9292   0,03  bash
+
+Moyenne :    UID       PID   kB_rd/s   kB_wr/s kB_ccwr/s iodelay  Command
+Moyenne :      0      6787      0,00      0,00      0,00       0  bash
+=== KERNEL MEMORY COUNTERS ===
 MemTotal:       32539552 kB
-MemAvailable:   31091020 kB
+MemAvailable:   31091408 kB
 Unevictable:       10548 kB
 Mlocked:               0 kB
 SwapTotal:       8388604 kB
 SwapFree:        8388604 kB
-=== STORAGE ===
-Sys. de fichiers Taille Utilisé Dispo Uti% Monté sur
-/dev/nvme0n1p2     937G    104G  786G  12% /
-=== FINAL VERIFICATION ===
-ENGINE_BINARY_UNCHANGED=PASS
+Dirty:              7476 kB
+Writeback:             0 kB
+=== BLOCK DEVICE INVENTORY ===
+NAME        TYPE   SIZE ROTA TRAN
+nvme0n1     disk 953,9G    0 nvme
+├─nvme0n1p1 part     1G    0 nvme
+└─nvme0n1p2 part 952,8G    0 nvme
+=== NVIDIA PROFILER VERSIONS ===
+NVIDIA Nsight Systems version 2025.6.3.541-256337736014v0
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2026 NVIDIA Corporation
+Version 2026.1.1.0 (build 37634170) (public-release)
+DMON_GPU=AVAILABLE
+DMON_PWR=AVAILABLE
+DMON_GTEMP=AVAILABLE
+DMON_MTEMP=UNAVAILABLE
+DMON_SM=AVAILABLE
+DMON_MEM=AVAILABLE
+DMON_ENC=AVAILABLE
+DMON_DEC=AVAILABLE
+DMON_JPG=AVAILABLE
+DMON_OFA=AVAILABLE
+DMON_MCLK=AVAILABLE
+DMON_PCLK=AVAILABLE
+DMON_RXPCI=AVAILABLE
+DMON_TXPCI=AVAILABLE
+DMON_FB=AVAILABLE
+DMON_BAR1=AVAILABLE
+DMON_CCPM=AVAILABLE
+PROBE_FILES_VERIFIED=PASS
+GPU_DMON_SAMPLE_COUNT=5
+EXTERNAL_PROBE_EXECUTION=PASS
+2ac56dd137cb54f0d33d26d504ed920ad1125a46ad459ba0fb290df128e2cd2f  SHA256SUMS
+PROBE_ARTIFACT_INTEGRITY=PASS
 ENGINE_SOURCE_UNCHANGED=PASS
+ENGINE_BINARY_UNCHANGED=PASS
+EXTERNAL_PROBE_QUALIFICATION=PASS
 LLAMA_CPP_ACTIVE=0
 LLAMA_CPP_ENABLED=0
-INSTRUMENTATION_INVENTORY=PASS
 EXIT_CODE=0
 ENGINE_MODIFIED=0
 NEW_INFERENCE_STARTED=0
@@ -470,4 +132,4 @@ LLAMA_CPP_START_REQUESTED=0
 TRAINING_STARTED=0
 V87_STARTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=DESIGN_KV_INSTRUMENTATION
+NEXT_ACTION=QUALIFY_NATIVE_KV_COUNTERS
