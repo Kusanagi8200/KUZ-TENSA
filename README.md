@@ -10,6 +10,15 @@
 Experimental local MoE inference laboratory within THE KUZ NETWORK. Evaluates Extensa independently of the existing llama.cpp infrastructure.
 
 
+---
+
+#### **`TABLE OF CONTENTS`**
+
+Select a section to expand or collapse its contents. All sections are closed by default.
+
+<details>
+<summary><strong><code>LATEST VALIDATED CONTEXT CAPACITY (2026-12-25)</code></strong></summary>
+
 <!-- KUZ-TENSA-07C-FINAL-START -->
 
 
@@ -55,6 +64,12 @@ See docs/BENCHMARKS.md and docs/QUALIFICATION.md.
 <!-- KUZ-TENSA-07C-FINAL-END -->
 
 
+
+</details>
+
+<details>
+<summary><strong><code>FIRST VALIDATED RESULTS (2026-12-24)</code></strong></summary>
+
 ---
 
 #### **`FIRST VALIDATED RESULTS (2026-12-24)`**
@@ -75,6 +90,12 @@ Qwen4-35B-A3B NVFP4 with DFlash2 on an RTX 5060 Laptop GPU (8151 MiB), 32 GB sys
 The first response was truncated by its token budget, including reasoning tokens. Functional response quality and reproducible benchmark performance remain unqualified. The 140-150 tok/s decode target was not reached in this first run. Existing llama.cpp service was restored and its health endpoint passed.
 
 
+
+</details>
+
+<details>
+<summary><strong><code>EXTENDED INFERENCE (STEP 06D, 2026-12-24)</code></strong></summary>
+
 ---
 
 #### **`EXTENDED INFERENCE (STEP 06D, 2026-12-24)`**
@@ -89,6 +110,12 @@ The first response was truncated by its token budget, including reasoning tokens
 
 Decode increased by 15.51%, under different cache conditions. Both runs exhausted their token budgets. The extended French response remains incomplete and contains technical inaccuracies. Runtime PASS; functional qualification PARTIAL. The 140-150 tok/s target remained unverified at this checkpoint. The subsequent controlled response completed successfully; see below.
 
+
+
+</details>
+
+<details>
+<summary><strong><code>CONTROLLED RESPONSE (06D-04/05, 2026-12-25)</code></strong></summary>
 
 ---
 
@@ -105,6 +132,12 @@ Decode increased by 15.51%, under different cache conditions. Both runs exhauste
 
 KV INT8 and DFlash2 ON confirmed. All six requested French sections and final marker present. Functional qualification PASS for this CLI sample; technical accuracy PARTIAL, word limit not verified, API reasoning separation untested. Production service restored and HTTP health PASS. Subsequent controlled benchmark below.
 
+
+
+</details>
+
+<details>
+<summary><strong><code>CONTROLLED DFLASH2 ABBA BENCHMARK (07A, 2026-12-25)</code></strong></summary>
 
 ---
 
@@ -123,6 +156,12 @@ Eight successful runs (A/B/B/A/A/B/B/A), A=OFF, B=ON. Same binary, model, 107 pr
 
 Native paired percentage statistic: +102.74%; aggregate decode time reduction 50.29%. DFlash2: 4179 rounds, 4006 accepted / 9941 drafted tokens (40.30%), 1.959 output tokens/round, 16.568 ms/round. Acceptance ranged 34.2-45.1%. Production restoration and HTTP health PASS. Performance qualification PASS for this workload; scientific qualification PARTIAL. Output equivalence, strict determinism, energy, A/A noise and multi-prompt generalization untested. OS cache not purged; temperature and power sampled before/after, not continuously. No universal speedup claim.
 
+
+
+</details>
+
+<details>
+<summary><strong><code>KV INT8/INT4 QUALIFICATION (07B, 2026-12-25)</code></strong></summary>
 
 ---
 
@@ -154,6 +193,12 @@ KLD level 1: same prompt file, DFlash2 absent, INT8 comparative reference (not f
 Native eval_kld.py exit 1, reported limit 0.025. Export and calculation PASS; numerical gate FAIL on this sample, scientific qualification PARTIAL. Keep INT8 + DFlash2 ON, context 16384 as experimental reference. KLD level 2 deferred by operator; no general rejection of INT4 for long contexts. Production restoration and HTTP health PASS. No training, V87 or integration authorized.
 
 
+
+</details>
+
+<details>
+<summary><strong><code>CONTEXT QUALIFICATION (07C, 2026-12-25)</code></strong></summary>
+
 ---
 
 #### **`CONTEXT QUALIFICATION (07C, 2026-12-25)`**
@@ -176,6 +221,12 @@ The first controlled 16K context sweep completed successfully with
 Production restoration, HTTP health, artifact integrity and
 experimental unit cleanup all passed.
 
+
+
+</details>
+
+<details>
+<summary><strong><code>16K EXECUTION RESULTS</code></strong></summary>
 
 ---
 
@@ -202,6 +253,12 @@ extraction. GPU memory measurements are global device measurements.
 No measured NVMe KV spill or general long-context performance claim.
 
 
+
+</details>
+
+<details>
+<summary><strong><code>DOCUMENTATION</code></strong></summary>
+
 ---
 
 #### **`DOCUMENTATION`**
@@ -220,6 +277,12 @@ No measured NVMe KV spill or general long-context performance claim.
 Upstream: https://github.com/dialectmaterial/extensa (Apache-2.0). Models: RadixArk/Qwen4-35B-A3B-NVFP4 and RadixArk/Qwen4-35B-A3B-Dflash2. Model licensing must be reviewed independently.
 
 No production integration, training or Mini-Kuzai V87 launch is authorized.
+
+
+</details>
+
+<details>
+<summary><strong><code>NATIVE API AND KV TELEMETRY / NATIVE API BENCHMARK RESULTS (07D)</code></strong></summary>
 
 ---
 
@@ -283,6 +346,12 @@ comparison between context sizes.
 <!-- KUZ-TENSA-07D-FINAL-END -->
 
 
+
+</details>
+
+<details>
+<summary><strong><code>PRODUCTION THROUGHPUT - 2026-12-26</code></strong></summary>
+
 ---
 
 <!-- KUZ-TENSA-PRODUCTION-PEAK-001-START -->
@@ -303,6 +372,12 @@ Production PID unchanged; three valid measured samples; no configuration modific
 
 <!-- KUZ-TENSA-PRODUCTION-PEAK-001-END -->
 
+
+</details>
+
+<details>
+<summary><strong><code>COGNITIVE QUALIFICATION - 2026-12-26</code></strong></summary>
+
 ---
 
 <!-- KUZ-TENSA-COGNITIVE-BENCHMARK-START -->
@@ -314,6 +389,9 @@ The exploratory local cognitive tests scored 21/24 (standard), 19/24 (advanced) 
 See [cognitive qualification, full score matrix and task specifications](docs/COGNITIVE-BENCHMARKS.md). Cognitive quality and throughput are reported separately.
 
 <!-- KUZ-TENSA-COGNITIVE-BENCHMARK-END -->
+
+
+</details>
 
 ---
 
