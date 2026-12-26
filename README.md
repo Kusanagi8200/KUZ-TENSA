@@ -9,6 +9,10 @@
 
 Experimental local MoE inference laboratory within THE KUZ NETWORK. Evaluates Extensa independently of the existing llama.cpp infrastructure.
 
+<p align="center">
+  <img src="KUZ-TENSA.jpeg" alt="KUZ-TENSA - Extensa v0.8.2 and Qwen4-35B-A3B local inference" width="100%">
+</p>
+
 
 ---
 
