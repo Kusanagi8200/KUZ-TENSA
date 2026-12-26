@@ -298,4 +298,16 @@ No training, BLIND access or V87 start. See [BENCHMARKS.md](BENCHMARKS.md#produc
 
 ---
 
+<!-- KUZ-TENSA-COGNITIVE-BENCHMARK-START -->
+
+#### **`COGNITIVE EVALUATION CHECKPOINT - 2026-12-26`**
+
+Local 001/002/004 exploratory cognitive scores: 21/24, 19/24, 20/24. BENCHMARK-004 used the same bundled questionnaire across KUZAI-CHAT and six external web interfaces; local scored 83.3% on that set. Mistral score provisional; provider modes and backend versions not fully controlled; no claim of general model equivalence.
+
+See [COGNITIVE-BENCHMARKS.md](COGNITIVE-BENCHMARKS.md) for scores, protocol, task specifications and limitations. Preserve deterministic resource-scheduling, JSON validation and transaction-reconciliation guards. Documentation only: no training, BLIND access, service restart or V87 start requested by this checkpoint. The prior global infrastructure closure remains the last separately attested system-state receipt.
+
+<!-- KUZ-TENSA-COGNITIVE-BENCHMARK-END -->
+
+---
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

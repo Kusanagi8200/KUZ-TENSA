@@ -305,4 +305,16 @@ Production PID unchanged; three valid measured samples; no configuration modific
 
 ---
 
+<!-- KUZ-TENSA-COGNITIVE-BENCHMARK-START -->
+
+#### **`COGNITIVE QUALIFICATION - 2026-12-26`**
+
+The exploratory local cognitive tests scored 21/24 (standard), 19/24 (advanced) and 20/24 (new bundled 004 web-interface questionnaire). In the 004 seven-candidate exercise, KUZAI-CHAT / Qwen4-35B-A3B scored 83.3%, tied with Grok 4.5 and Qwen4-Max on this particular test; Claude Sonnet 5.6 scored 23/24 under strict format scoring. These are manual, small-sample, non-standardized scores, with different provider modes and incomplete Mistral evidence. They are not a universal model ranking or a controlled quantization comparison.
+
+See [cognitive qualification, full score matrix and task specifications](docs/COGNITIVE-BENCHMARKS.md). Cognitive quality and throughput are reported separately.
+
+<!-- KUZ-TENSA-COGNITIVE-BENCHMARK-END -->
+
+---
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

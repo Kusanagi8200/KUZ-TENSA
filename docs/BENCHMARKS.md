@@ -288,6 +288,14 @@ The loopback OpenAI-compatible SSE API received one request at a time. Temperatu
 
 <!-- KUZ-TENSA-PRODUCTION-PEAK-001-END -->
 
+<!-- KUZ-TENSA-COGNITIVE-BENCHMARK-START -->
+
+## COGNITIVE QUALIFICATION - 2026-12-26
+
+The separate [cognitive qualification report](COGNITIVE-BENCHMARKS.md) records the local 001 and 002 sequential API tests, preliminary cross-model exercise 003, and 004 seven-candidate web-interface campaign. Local 004: 20/24 (83.3%), manual scoring. The local 002 effective aggregate API throughput was 170.46 tok/s (4,834 reported completion tokens in 28.359 s summed request time); this is not a native decode measurement and is not directly comparable with the production peak workload or the external web responses. No comparable external web timing or 004 local token timing is available.
+
+<!-- KUZ-TENSA-COGNITIVE-BENCHMARK-END -->
+
 **THE KUZ NETWORK**
 
 BUILD LOCAL. KEEP CONTROL. OWN THE STACK.
