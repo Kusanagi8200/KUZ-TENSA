@@ -261,6 +261,33 @@ Raw source excerpts remain local.
 
 <!-- KUZ-TENSA-07D-FINAL-END -->
 
+<!-- KUZ-TENSA-PRODUCTION-PEAK-001-START -->
+
+### Production API throughput - 2026-12-26
+
+STEP_ID: `EXTENSA-PRODUCTION-PEAK-001`. Operator-supplied FHC2 terminal result, 2026-12-26. Extensa production service with Qwen4-35B-A3B-NVFP4, DFlash2, reference INT8 KV and configured context capacity 16384; RTX 5060 Laptop 8 GB VRAM, Intel Core i9-13900H, 32 GB RAM. The experiment did not change service parameters.
+
+The loopback OpenAI-compatible SSE API received one request at a time. Temperature 0; thinking disabled. The warmup and peak prompts requested a repeated four-word sequence, while the natural prompt requested long technical prose about Linux, networking, storage and local AI. Warmup: 128-token cap; peaks: 1536; natural: 1024. All four requests ended at their token caps, and each native request counter advanced by one.
+
+| Run | Completion tokens | Total seconds | TTFT ms | Effective API tok/s | SSE decode estimate tok/s | DFlash2 acceptance % |
+|---|---:|---:|---:|---:|---:|---:|
+| Warmup (excluded from peak summary) | 128 | 0.79 | 264.01 | 162.38 | 242.29 | 97.98 |
+| Peak 1 | 1536 | 5.77 | 28.00 | 266.17 | 267.30 | 99.83 |
+| Peak 2 | 1536 | 5.78 | 34.08 | 265.80 | 267.20 | 99.83 |
+| Natural text | 1024 | 8.72 | 210.65 | 117.46 | 120.25 | 50.72 |
+
+- Maximum effective API throughput: **266.17 tok/s**; synthetic replicate mean 265.99 tok/s (computed from rounded rates).
+- Maximum SSE decode estimate: **267.30 tok/s**.
+- Native decode rate: N/A (no native timing supplied by API).
+- Valid measured samples: 3 (warmup excluded).
+- DFlash2 acceptance: computed from accepted/drafted native counter deltas for each request.
+- Effective throughput: API-reported completion tokens divided by full request wall time. SSE estimate uses the first and last generated fragments; chunk boundaries need not correspond to individual tokens.
+- Cache state: one warmup, followed by two identical synthetic prompts. No cache purge or independent A/B control. Synthetic 99.83% draft acceptance is deliberately atypical and does not establish a general generation speed.
+- Natural text was a single run without quality or reasoning evaluation. Workloads, cache states, output lengths and tokenizers must be matched for causal or cross-model comparisons. Native log-based decode measurements and this API-effective metric are distinct.
+- Service PID unchanged; STEP_STATUS=PASS; TRAINING_STARTED=0; V87_STARTED=0. No deployment, restart or BLIND access was performed.
+
+<!-- KUZ-TENSA-PRODUCTION-PEAK-001-END -->
+
 **THE KUZ NETWORK**
 
 BUILD LOCAL. KEEP CONTROL. OWN THE STACK.

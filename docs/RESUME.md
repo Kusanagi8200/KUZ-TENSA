@@ -282,4 +282,20 @@ Raw source excerpts remain local.
 
 <!-- KUZ-TENSA-07D-FINAL-END -->
 
+<!-- KUZ-TENSA-PRODUCTION-PEAK-001-START -->
+
+#### **`CURRENT PRODUCTION CHECKPOINT - 2026-12-26`**
+
+Extensa / Qwen4-35B-A3B is the active FHC2 production inference backend on loopback port 8087, with DFlash2, INT8 KV and 16384 configured context capacity. Previous temporary-API and llama.cpp restoration notes above describe historical experiments.
+
+PRE-V87-02I final infrastructure qualification passed: agents, training telemetry, monitor, CUDA, services, timers and local/remote/external mirrors were verified. The model was not restarted by the subsequent peak throughput test.
+
+`EXTENSA-PRODUCTION-PEAK-001` observed 266.17 and 265.80 effective API tok/s on two warm, deliberately repetitive 1536-token requests with 99.83% DFlash2 acceptance, and 117.46 effective API tok/s on one 1024-token natural-prose request (50.72% acceptance). Maximum post-first-fragment SSE estimate 267.30 tok/s; native decode rate unavailable. These are exploratory observations, not matched-workload cross-model benchmarks.
+
+No training, BLIND access or V87 start. See [BENCHMARKS.md](BENCHMARKS.md#production-api-throughput-2026-12-26) for details.
+
+<!-- KUZ-TENSA-PRODUCTION-PEAK-001-END -->
+
+---
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

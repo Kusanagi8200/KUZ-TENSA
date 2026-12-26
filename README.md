@@ -285,4 +285,24 @@ comparison between context sizes.
 
 ---
 
+<!-- KUZ-TENSA-PRODUCTION-PEAK-001-START -->
+
+#### **`PRODUCTION THROUGHPUT - 2026-12-26`**
+
+FHC2 production observation: Extensa / Qwen4-35B-A3B-NVFP4, DFlash2, reference INT8 KV, RTX 5060 Laptop 8 GB VRAM and 32 GB RAM. Direct loopback OpenAI-compatible SSE API, temperature 0, thinking disabled, one request at a time.
+
+| Workload | Completion tokens | Effective API tok/s | SSE decode estimate tok/s | DFlash2 acceptance |
+|---|---:|---:|---:|---:|
+| Synthetic peak 1 | 1536 | 266.17 | 267.30 | 99.83% |
+| Synthetic peak 2 | 1536 | 265.80 | 267.20 | 99.83% |
+| Natural technical prose | 1024 | 117.46 | 120.25 | 50.72% |
+
+**266.17 tok/s** is the maximum effective API throughput observed for a deliberately predictable sequence. It is not nominal chat speed or a native decode measurement. The natural-prose observation is 117.46 tok/s. Native decode timing was unavailable. The two synthetic runs were warm-cache observations, not a cold/warm or DFlash2 A/B experiment.
+
+Production PID unchanged; three valid measured samples; no configuration modification, restart, training or V87 start. See [detailed production results](docs/BENCHMARKS.md#production-api-throughput-2026-12-26).
+
+<!-- KUZ-TENSA-PRODUCTION-PEAK-001-END -->
+
+---
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
