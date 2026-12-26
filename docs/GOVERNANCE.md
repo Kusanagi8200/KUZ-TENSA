@@ -4,8 +4,6 @@ Experimental project only. No modification of existing applications, CUDA, drive
 
 Before modifying existing files: timestamped backup, integrity verification, abort on failure. No force push. Keep models, credentials, raw logs and machine-specific caches out of Git. Public reports contain sanitized measurements only. Review upstream and model licenses before redistribution.
 
-**THE KUZ NETWORK**
+---
 
-BUILD LOCAL. KEEP CONTROL. OWN THE STACK.
-
-https://github.com/Kusanagi8200
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

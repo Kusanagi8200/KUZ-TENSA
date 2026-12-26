@@ -4,8 +4,6 @@ Local repository: /root/GitHub-KUZ-TENSA/KUZ-TENSA. Shared publisher: /usr/local
 
 Before publication check repository, branch, status, diff, tests and remote synchronization. Stop on failure. Remote documentation updates must be pulled before subsequent local report publication.
 
-**THE KUZ NETWORK**
+---
 
-BUILD LOCAL. KEEP CONTROL. OWN THE STACK.
-
-https://github.com/Kusanagi8200
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

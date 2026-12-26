@@ -296,8 +296,6 @@ The separate [cognitive qualification report](COGNITIVE-BENCHMARKS.md) records t
 
 <!-- KUZ-TENSA-COGNITIVE-BENCHMARK-END -->
 
-**THE KUZ NETWORK**
+---
 
-BUILD LOCAL. KEEP CONTROL. OWN THE STACK.
-
-https://github.com/Kusanagi8200
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

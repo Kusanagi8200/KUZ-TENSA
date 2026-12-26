@@ -293,8 +293,6 @@ or factual qualification.
 
 <!-- KUZ-TENSA-07D-FINAL-END -->
 
-**THE KUZ NETWORK**
+---
 
-BUILD LOCAL. KEEP CONTROL. OWN THE STACK.
-
-https://github.com/Kusanagi8200
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

@@ -16,8 +16,6 @@ Isolated root: /opt/KUZ-TENSA. Source: extensa/; dependencies: deps/root/; model
 
 The scripts are reconstructed from successful terminal procedures, not independently executed as repository files. No automatic installation or deployment is configured.
 
-**THE KUZ NETWORK**
+---
 
-BUILD LOCAL. KEEP CONTROL. OWN THE STACK.
-
-https://github.com/Kusanagi8200
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

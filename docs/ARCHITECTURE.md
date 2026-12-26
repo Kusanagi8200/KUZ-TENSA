@@ -6,8 +6,6 @@ First inference: 3274/10240 GPU expert slots, SC6 packed 10235/10240 experts, fi
 
 Existing llama.cpp uses port 8080. Reserved experimental API port 8087 was available during preflight; Extensa API has not yet been qualified. No permanent Extensa service exists.
 
-**THE KUZ NETWORK**
+---
 
-BUILD LOCAL. KEEP CONTROL. OWN THE STACK.
-
-https://github.com/Kusanagi8200
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
