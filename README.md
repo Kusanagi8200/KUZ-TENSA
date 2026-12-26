@@ -7,7 +7,9 @@
 
 #### **`BUILD LOCAL. KEEP CONTROL. OWN THE STACK.`**
 
-Experimental local MoE inference laboratory within THE KUZ NETWORK. Evaluates Extensa independently of the existing llama.cpp infrastructure.
+KUZ-TENSA is the shared local inference engine of THE KUZ NETWORK, powered by Extensa v0.8.2 and Qwen4-35B-A3B NVFP4. It combines mixture-of-experts execution, DFlash2 speculative decoding, INT8 KV cache and GPU expert caching on an NVIDIA GeForce RTX 5060 Laptop GPU with 8 GB VRAM and 32 GB system RAM.
+
+The engine provides an OpenAI-compatible API with REST, streaming and tool calling for the KUZAI ecosystem. The deployed context capacity is 16,384 tokens, with up to 131,072 tokens experimentally qualified. Performance, resource efficiency and reproducible inference qualification remain core development objectives.
 
 <p align="center">
   <img src="KUZ-TENSA.jpeg" alt="KUZ-TENSA - Extensa v0.8.2 and Qwen4-35B-A3B local inference" width="100%">
